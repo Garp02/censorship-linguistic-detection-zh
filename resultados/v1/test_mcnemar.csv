@@ -1,0 +1,2 @@
+modelo_a,modelo_b,solo_a_acierta,solo_b_acierta,p_valor
+dispersa:svm:caracteres,densa:preentrenado:palabras,50,23,0.0021

@@ -1,0 +1,4 @@
+grupo,n,censurados,dispersa:svm:caracteres,dispersa:lr:caracteres,dispersa:nb:caracteres,densa:preentrenado:palabras,densa:fasttext:caracteres,densa:word2vec:palabras,base:lr:longitud,base:mayoritaria:-
+corta,107,39,0.828,0.837,0.764,0.686,0.782,0.641,0.389,0.389
+larga,106,60,0.767,0.777,0.786,0.676,0.67,0.653,0.361,0.303
+media,104,50,0.777,0.767,0.786,0.74,0.681,0.626,0.474,0.342

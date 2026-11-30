@@ -1,0 +1,401 @@
+termino,n_censurado,n_no_censurado,docs,z,clase,representacion,subdominio
+bu_shi,26,2,22,2.41,censurado,bigramas_silabas,Bo Xilai
+jiu_shi,24,3,22,2.14,censurado,bigramas_silabas,Bo Xilai
+gong_chan,18,1,15,2.08,censurado,bigramas_silabas,Bo Xilai
+chan_dang,18,1,15,2.08,censurado,bigramas_silabas,Bo Xilai
+ta_de,14,0,5,2.0,censurado,bigramas_silabas,Bo Xilai
+xi_lai,170,100,199,1.94,censurado,bigramas_silabas,Bo Xilai
+hui_zhu,13,0,7,1.93,censurado,bigramas_silabas,Bo Xilai
+chi_ru,13,0,2,1.93,censurado,bigramas_silabas,Bo Xilai
+fu_yu,13,0,8,1.93,censurado,bigramas_silabas,Bo Xilai
+she_hui,23,4,16,1.92,censurado,bigramas_silabas,Bo Xilai
+bao_xi,168,99,197,1.92,censurado,bigramas_silabas,Bo Xilai
+lu_xian,14,1,12,1.79,censurado,bigramas_silabas,Bo Xilai
+ke_yi,11,0,10,1.77,censurado,bigramas_silabas,Bo Xilai
+ren_min,35,12,35,1.7,censurado,bigramas_silabas,Bo Xilai
+gong_tong,10,0,7,1.69,censurado,bigramas_silabas,Bo Xilai
+tong_fu,10,0,7,1.69,censurado,bigramas_silabas,Bo Xilai
+fu_wu,10,0,6,1.69,censurado,bigramas_silabas,Bo Xilai
+shi_ren,11,1,11,1.53,censurado,bigramas_silabas,Bo Xilai
+wen_ge,8,0,7,1.51,censurado,bigramas_silabas,Bo Xilai
+zi_ben,8,0,6,1.51,censurado,bigramas_silabas,Bo Xilai
+ping_zong,0,6,3,-1.47,no censurado,bigramas_silabas,Bo Xilai
+dang_de,8,20,16,-1.49,no censurado,bigramas_silabas,Bo Xilai
+shi_ji,2,11,11,-1.55,no censurado,bigramas_silabas,Bo Xilai
+jing_shi,1,9,6,-1.55,no censurado,bigramas_silabas,Bo Xilai
+ou_yuan,0,7,5,-1.58,no censurado,bigramas_silabas,Bo Xilai
+ji_di,0,7,3,-1.58,no censurado,bigramas_silabas,Bo Xilai
+wan_ou,0,7,5,-1.58,no censurado,bigramas_silabas,Bo Xilai
+zhe_xie,0,7,6,-1.58,no censurado,bigramas_silabas,Bo Xilai
+wang_min,0,7,4,-1.58,no censurado,bigramas_silabas,Bo Xilai
+gui_ju,1,10,5,-1.66,no censurado,bigramas_silabas,Bo Xilai
+zhi_feng,0,8,2,-1.69,no censurado,bigramas_silabas,Bo Xilai
+yao_yan,0,8,4,-1.69,no censurado,bigramas_silabas,Bo Xilai
+xiang_de,0,8,6,-1.69,no censurado,bigramas_silabas,Bo Xilai
+biao_jia,0,8,5,-1.69,no censurado,bigramas_silabas,Bo Xilai
+fa_guo,4,16,13,-1.69,no censurado,bigramas_silabas,Bo Xilai
+zhi_dang,0,9,2,-1.8,no censurado,bigramas_silabas,Bo Xilai
+bie_shu,6,23,16,-2.0,no censurado,bigramas_silabas,Bo Xilai
+gan_bu,2,17,8,-2.11,no censurado,bigramas_silabas,Bo Xilai
+jiao_yu,0,22,6,-2.81,no censurado,bigramas_silabas,Bo Xilai
+ji_lv,0,23,7,-2.87,no censurado,bigramas_silabas,Bo Xilai
+wei_bo,8,2,8,1.91,censurado,bigramas_silabas,abuso en guarderías
+lao_hu,5,0,4,1.83,censurado,bigramas_silabas,abuso en guarderías
+qun_zhong,5,0,3,1.83,censurado,bigramas_silabas,abuso en guarderías
+xin_wen,10,5,9,1.77,censurado,bigramas_silabas,abuso en guarderías
+zai_mei,8,3,8,1.74,censurado,bigramas_silabas,abuso en guarderías
+de_you,8,3,10,1.74,censurado,bigramas_silabas,abuso en guarderías
+mei_guo,10,6,7,1.64,censurado,bigramas_silabas,abuso en guarderías
+bu_guo,4,0,4,1.63,censurado,bigramas_silabas,abuso en guarderías
+ye_de,4,0,3,1.63,censurado,bigramas_silabas,abuso en guarderías
+ge_jiao,4,0,3,1.63,censurado,bigramas_silabas,abuso en guarderías
+yang_shi,4,0,4,1.63,censurado,bigramas_silabas,abuso en guarderías
+qian_xin,5,1,4,1.57,censurado,bigramas_silabas,abuso en guarderías
+ti_zhi,5,1,4,1.57,censurado,bigramas_silabas,abuso en guarderías
+dao_qian,7,3,6,1.56,censurado,bigramas_silabas,abuso en guarderías
+lan_de,8,5,12,1.44,censurado,bigramas_silabas,abuso en guarderías
+ming_bai,3,0,3,1.41,censurado,bigramas_silabas,abuso en guarderías
+wei_fan,3,0,2,1.41,censurado,bigramas_silabas,abuso en guarderías
+zhi_chi,3,0,3,1.41,censurado,bigramas_silabas,abuso en guarderías
+le_wo,3,0,3,1.41,censurado,bigramas_silabas,abuso en guarderías
+zhi_lian,3,0,3,1.41,censurado,bigramas_silabas,abuso en guarderías
+wen_ti,2,19,16,-0.94,no censurado,bigramas_silabas,abuso en guarderías
+yuan_nve,2,19,17,-0.94,no censurado,bigramas_silabas,abuso en guarderías
+jia_meng,0,9,3,-0.95,no censurado,bigramas_silabas,abuso en guarderías
+zhen_xiang,0,10,8,-1.0,no censurado,bigramas_silabas,abuso en guarderías
+ma_ma,0,10,5,-1.0,no censurado,bigramas_silabas,abuso en guarderías
+shou_dao,0,10,10,-1.0,no censurado,bigramas_silabas,abuso en guarderías
+zheng_fu,0,10,6,-1.0,no censurado,bigramas_silabas,abuso en guarderías
+zi_yuan,0,10,7,-1.0,no censurado,bigramas_silabas,abuso en guarderías
+shi_lao,0,10,7,-1.0,no censurado,bigramas_silabas,abuso en guarderías
+yang_qu,5,34,21,-1.05,no censurado,bigramas_silabas,abuso en guarderías
+jian_cha,0,11,6,-1.05,no censurado,bigramas_silabas,abuso en guarderías
+bao_an,0,11,10,-1.05,no censurado,bigramas_silabas,abuso en guarderías
+wei_shi,0,12,11,-1.09,no censurado,bigramas_silabas,abuso en guarderías
+jian_diao,0,12,12,-1.09,no censurado,bigramas_silabas,abuso en guarderías
+chao_yang,5,35,21,-1.09,no censurado,bigramas_silabas,abuso en guarderías
+qu_jiao,0,13,8,-1.14,no censurado,bigramas_silabas,abuso en guarderías
+fa_xian,1,19,14,-1.16,no censurado,bigramas_silabas,abuso en guarderías
+qu_zheng,0,15,6,-1.22,no censurado,bigramas_silabas,abuso en guarderías
+de_wen,0,15,11,-1.22,no censurado,bigramas_silabas,abuso en guarderías
+she_shi,0,23,15,-1.52,no censurado,bigramas_silabas,abuso en guarderías
+wu_fa,21,0,18,2.71,censurado,bigramas_silabas,censura y propaganda en internet
+lv_shi,34,6,17,2.7,censurado,bigramas_silabas,censura y propaganda en internet
+bei_ping,68,27,93,2.68,censurado,bigramas_silabas,censura y propaganda en internet
+mao_ze,20,0,13,2.64,censurado,bigramas_silabas,censura y propaganda en internet
+mao_gou,20,0,14,2.64,censurado,bigramas_silabas,censura y propaganda en internet
+de_ge,24,2,15,2.59,censurado,bigramas_silabas,censura y propaganda en internet
+ze_dong,19,0,12,2.58,censurado,bigramas_silabas,censura y propaganda en internet
+wen_ge,28,4,22,2.57,censurado,bigramas_silabas,censura y propaganda en internet
+mao_men,19,1,19,2.4,censurado,bigramas_silabas,censura y propaganda en internet
+chao_xian,16,0,6,2.36,censurado,bigramas_silabas,censura y propaganda en internet
+zhong_gong,14,0,9,2.21,censurado,bigramas_silabas,censura y propaganda en internet
+tie_zi,22,4,22,2.15,censurado,bigramas_silabas,censura y propaganda en internet
+gong_zhi,60,29,61,2.14,censurado,bigramas_silabas,censura y propaganda en internet
+xian_zheng,13,0,12,2.13,censurado,bigramas_silabas,censura y propaganda en internet
+gu_ge,13,0,12,2.13,censurado,bigramas_silabas,censura y propaganda en internet
+mao_de,30,9,36,2.09,censurado,bigramas_silabas,censura y propaganda en internet
+mao_shi,17,2,17,2.07,censurado,bigramas_silabas,censura y propaganda en internet
+shan_tie,12,0,11,2.05,censurado,bigramas_silabas,censura y propaganda en internet
+gai_ge,12,0,8,2.05,censurado,bigramas_silabas,censura y propaganda en internet
+ling_dao,18,3,19,1.99,censurado,bigramas_silabas,censura y propaganda en internet
+bi_le,38,77,114,-1.82,no censurado,bigramas_silabas,censura y propaganda en internet
+re_men,0,12,8,-1.88,no censurado,bigramas_silabas,censura y propaganda en internet
+dang_dou,1,15,16,-1.89,no censurado,bigramas_silabas,censura y propaganda en internet
+dang_le,0,13,13,-1.95,no censurado,bigramas_silabas,censura y propaganda en internet
+lang_ni,0,13,12,-1.95,no censurado,bigramas_silabas,censura y propaganda en internet
+bu_shi,42,86,111,-1.95,no censurado,bigramas_silabas,censura y propaganda en internet
+yi_yang,10,35,38,-1.97,no censurado,bigramas_silabas,censura y propaganda en internet
+hua_ti,2,19,16,-2.0,no censurado,bigramas_silabas,censura y propaganda en internet
+ming_xing,2,19,17,-2.0,no censurado,bigramas_silabas,censura y propaganda en internet
+shi_qing,4,24,23,-2.03,no censurado,bigramas_silabas,censura y propaganda en internet
+hong_bao,1,17,12,-2.04,no censurado,bigramas_silabas,censura y propaganda en internet
+ha_ha,4,28,15,-2.28,no censurado,bigramas_silabas,censura y propaganda en internet
+wo_men,27,73,63,-2.39,no censurado,bigramas_silabas,censura y propaganda en internet
+shen_me,65,137,154,-2.56,no censurado,bigramas_silabas,censura y propaganda en internet
+wei_bo,76,158,190,-2.7,no censurado,bigramas_silabas,censura y propaganda en internet
+bei_xin,4,36,40,-2.73,no censurado,bigramas_silabas,censura y propaganda en internet
+re_sou,1,30,22,-2.82,no censurado,bigramas_silabas,censura y propaganda en internet
+lang_ping,3,42,45,-3.14,no censurado,bigramas_silabas,censura y propaganda en internet
+xin_lang,31,209,211,-6.2,no censurado,bigramas_silabas,censura y propaganda en internet
+mao_dang,10,295,285,-8.88,no censurado,bigramas_silabas,censura y propaganda en internet
+mei_guo,47,2,26,3.43,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ren_min,55,11,47,2.84,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+dian_fu,25,0,3,2.67,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+zheng_zhi,29,3,24,2.44,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+bai_xing,42,9,34,2.41,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+qiang_chai,19,0,18,2.33,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+bu_qi,39,9,23,2.25,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+fu_gao,17,0,3,2.2,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ge_meng,16,0,2,2.14,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+min_zhu,19,1,15,2.14,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+zhi_fu,19,1,4,2.14,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+fu_bai,19,1,17,2.14,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+gong_min,15,0,9,2.07,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ming_cao,15,0,10,2.07,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+xi_fang,15,0,9,2.07,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+hua_ren,15,0,2,2.07,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ren_da,15,0,11,2.07,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ri_ben,22,3,19,2.01,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+shi_ta,19,2,9,1.97,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+shi_nian,16,1,17,1.94,censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+qing_an,29,53,80,-1.84,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+du_nai,40,67,96,-1.86,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+fen_de,4,18,12,-1.87,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+wan_an,0,10,10,-1.89,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ke_pa,0,10,9,-1.89,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+huo_si,0,10,2,-1.89,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+si_yu,0,10,2,-1.89,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+lao_mai,0,10,5,-1.89,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+jiu_zhi,2,15,11,-1.94,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+na_me,5,21,24,-1.97,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+gou_you,142,184,279,-1.97,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+di_gou,142,185,279,-2.0,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+chi_le,3,18,19,-2.02,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ming_tian,7,25,30,-2.02,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+tian_de,2,18,19,-2.19,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+guo_shi,6,26,24,-2.21,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+de_di,6,26,32,-2.21,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+niu_nai,4,24,24,-2.34,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+nai_fen,56,98,120,-2.38,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+gan_jue,1,19,19,-2.43,no censurado,bigramas_silabas,contaminación e inocuidad alimentaria
+ren_min,125,47,129,3.71,censurado,bigramas_silabas,todas
+chan_dang,34,1,29,3.29,censurado,bigramas_silabas,todas
+gong_chan,37,3,33,3.19,censurado,bigramas_silabas,todas
+bao_xi,179,100,206,3.09,censurado,bigramas_silabas,todas
+mei_guo,76,26,58,3.06,censurado,bigramas_silabas,todas
+xi_lai,178,102,207,2.99,censurado,bigramas_silabas,todas
+zhu_xi,26,0,22,2.99,censurado,bigramas_silabas,todas
+dian_fu,27,1,6,2.9,censurado,bigramas_silabas,todas
+bai_xing,61,19,60,2.89,censurado,bigramas_silabas,todas
+wen_ge,49,12,38,2.88,censurado,bigramas_silabas,todas
+de_ming,40,8,38,2.79,censurado,bigramas_silabas,todas
+mao_ze,25,1,17,2.78,censurado,bigramas_silabas,todas
+te_se,22,0,17,2.75,censurado,bigramas_silabas,todas
+qiang_chai,22,0,21,2.75,censurado,bigramas_silabas,todas
+shi_li,41,9,43,2.74,censurado,bigramas_silabas,todas
+ze_dong,24,1,16,2.72,censurado,bigramas_silabas,todas
+chao_xian,21,0,11,2.69,censurado,bigramas_silabas,todas
+mao_gou,21,0,15,2.69,censurado,bigramas_silabas,todas
+zhong_gong,28,3,23,2.68,censurado,bigramas_silabas,todas
+bei_ping,69,27,94,2.68,censurado,bigramas_silabas,todas
+nve_tong,19,58,51,-2.37,no censurado,bigramas_silabas,todas
+jia_zhang,23,66,44,-2.42,no censurado,bigramas_silabas,todas
+zhen_de,22,65,76,-2.45,no censurado,bigramas_silabas,todas
+diao_cha,20,62,48,-2.47,no censurado,bigramas_silabas,todas
+yang_qu,6,36,24,-2.51,no censurado,bigramas_silabas,todas
+ha_ha,17,58,29,-2.54,no censurado,bigramas_silabas,todas
+gan_jue,5,35,39,-2.58,no censurado,bigramas_silabas,todas
+chao_yang,5,35,21,-2.58,no censurado,bigramas_silabas,todas
+jiao_yu,23,70,63,-2.6,no censurado,bigramas_silabas,todas
+bei_xin,4,36,40,-2.75,no censurado,bigramas_silabas,todas
+re_sou,2,32,24,-2.81,no censurado,bigramas_silabas,todas
+shi_jian,82,169,194,-2.83,no censurado,bigramas_silabas,todas
+huang_lan,74,158,136,-2.86,no censurado,bigramas_silabas,todas
+hai_zi,61,139,117,-2.88,no censurado,bigramas_silabas,todas
+hong_huang,74,159,136,-2.89,no censurado,bigramas_silabas,todas
+lang_ping,3,42,45,-3.17,no censurado,bigramas_silabas,todas
+er_yuan,51,146,98,-3.6,no censurado,bigramas_silabas,todas
+you_er,63,180,110,-3.99,no censurado,bigramas_silabas,todas
+xin_lang,33,215,219,-6.29,no censurado,bigramas_silabas,todas
+mao_dang,10,295,285,-8.93,no censurado,bigramas_silabas,todas
+不是,22,1,17,2.33,censurado,palabras,Bo Xilai
+人民,27,3,24,2.32,censurado,palabras,Bo Xilai
+就是,23,3,21,2.07,censurado,palabras,Bo Xilai
+薄熙来,169,100,199,1.94,censurado,palabras,Bo Xilai
+社会主义,13,0,7,1.92,censurado,palabras,Bo Xilai
+耻辱,13,0,2,1.92,censurado,palabras,Bo Xilai
+可以,11,0,10,1.76,censurado,palabras,Bo Xilai
+证据,10,0,9,1.68,censurado,palabras,Bo Xilai
+服务,10,0,6,1.68,censurado,palabras,Bo Xilai
+共同富裕,10,0,7,1.68,censurado,palabras,Bo Xilai
+死刑,9,0,2,1.59,censurado,palabras,Bo Xilai
+共产党,11,1,9,1.52,censurado,palabras,Bo Xilai
+特色,8,0,5,1.5,censurado,palabras,Bo Xilai
+文革,8,0,7,1.5,censurado,palabras,Bo Xilai
+他们,15,3,15,1.47,censurado,palabras,Bo Xilai
+书记,15,3,14,1.47,censurado,palabras,Bo Xilai
+证明,7,0,4,1.41,censurado,palabras,Bo Xilai
+打黑,7,0,7,1.41,censurado,palabras,Bo Xilai
+失败,9,1,5,1.33,censurado,palabras,Bo Xilai
+唱红,6,0,6,1.3,censurado,palabras,Bo Xilai
+到底,0,5,5,-1.35,no censurado,palabras,Bo Xilai
+之风,0,5,2,-1.35,no censurado,palabras,Bo Xilai
+总书记,0,5,2,-1.35,no censurado,palabras,Bo Xilai
+平米,0,5,3,-1.35,no censurado,palabras,Bo Xilai
+成为,0,5,4,-1.35,no censurado,palabras,Bo Xilai
+中国,16,30,29,-1.46,no censurado,palabras,Bo Xilai
+发布,0,6,5,-1.48,no censurado,palabras,Bo Xilai
+戛纳,0,6,6,-1.48,no censurado,palabras,Bo Xilai
+权贵,1,9,4,-1.56,no censurado,palabras,Bo Xilai
+基地,0,7,3,-1.59,no censurado,palabras,Bo Xilai
+这些,0,7,6,-1.59,no censurado,palabras,Bo Xilai
+谣言,0,7,4,-1.59,no censurado,palabras,Bo Xilai
+欧元,0,7,5,-1.59,no censurado,palabras,Bo Xilai
+规矩,1,10,5,-1.67,no censurado,palabras,Bo Xilai
+标价,0,8,5,-1.7,no censurado,palabras,Bo Xilai
+法国,4,16,13,-1.71,no censurado,palabras,Bo Xilai
+干部,2,14,8,-1.87,no censurado,palabras,Bo Xilai
+别墅,6,23,16,-2.02,no censurado,palabras,Bo Xilai
+纪律,0,15,4,-2.34,no censurado,palabras,Bo Xilai
+教育,0,22,6,-2.84,no censurado,palabras,Bo Xilai
+领导,4,0,4,1.64,censurado,palabras,abuso en guarderías
+美国,9,5,7,1.62,censurado,palabras,abuso en guarderías
+今天,5,1,5,1.58,censurado,palabras,abuso en guarderías
+体制,5,1,4,1.58,censurado,palabras,abuso en guarderías
+支持,3,0,3,1.42,censurado,palabras,abuso en guarderías
+群众,3,0,2,1.42,censurado,palabras,abuso en guarderías
+民事,3,0,2,1.42,censurado,palabras,abuso en guarderías
+抄底,3,0,2,1.42,censurado,palabras,abuso en guarderías
+老虎,3,0,3,1.42,censurado,palabras,abuso en guarderías
+不过,3,0,3,1.42,censurado,palabras,abuso en guarderías
+索赔,3,0,2,1.42,censurado,palabras,abuso en guarderías
+违反,3,0,2,1.42,censurado,palabras,abuso en guarderías
+微博,5,2,5,1.36,censurado,palabras,abuso en guarderías
+道歉信,4,1,3,1.36,censurado,palabras,abuso en guarderías
+同事,4,1,5,1.36,censurado,palabras,abuso en guarderías
+白色,4,1,5,1.36,censurado,palabras,abuso en guarderías
+甚至,7,5,11,1.27,censurado,palabras,abuso en guarderías
+新闻,7,5,8,1.27,censurado,palabras,abuso en guarderías
+点赞,2,0,2,1.16,censurado,palabras,abuso en guarderías
+中午,2,0,2,1.16,censurado,palabras,abuso en guarderías
+幼童,1,12,6,-0.81,no censurado,palabras,abuso en guarderías
+如何,1,12,9,-0.81,no censurado,palabras,abuso en guarderías
+家长,15,64,35,-0.83,no censurado,palabras,abuso en guarderías
+停职,0,7,5,-0.83,no censurado,palabras,abuso en guarderías
+监管,0,7,7,-0.83,no censurado,palabras,abuso en guarderías
+这件,0,7,6,-0.83,no censurado,palabras,abuso en guarderías
+类似,0,7,5,-0.83,no censurado,palabras,abuso en guarderías
+亲子园,0,8,6,-0.88,no censurado,palabras,abuso en guarderías
+真相,0,8,8,-0.88,no censurado,palabras,abuso en guarderías
+检查,0,8,4,-0.88,no censurado,palabras,abuso en guarderías
+针对,0,8,6,-0.88,no censurado,palabras,abuso en guarderías
+事件调查,0,8,8,-0.88,no censurado,palabras,abuso en guarderías
+受到,0,8,8,-0.88,no censurado,palabras,abuso en guarderías
+问题,2,19,16,-0.93,no censurado,palabras,abuso en guarderías
+朝阳区教委,0,9,6,-0.94,no censurado,palabras,abuso en guarderías
+政府,0,9,5,-0.94,no censurado,palabras,abuso en guarderías
+妈妈,0,10,5,-0.99,no censurado,palabras,abuso en guarderías
+报案,0,11,10,-1.04,no censurado,palabras,abuso en guarderías
+发现,1,17,13,-1.06,no censurado,palabras,abuso en guarderías
+涉事,0,23,15,-1.5,no censurado,palabras,abuso en guarderías
+律师,34,6,17,2.69,censurado,palabras,censura y propaganda en internet
+文革,28,4,22,2.57,censurado,palabras,censura y propaganda en internet
+朝鲜,16,0,6,2.36,censurado,palabras,censura y propaganda en internet
+毛泽东,15,0,9,2.29,censurado,palabras,censura y propaganda en internet
+帖子,20,3,20,2.15,censurado,palabras,censura y propaganda en internet
+公知,45,19,46,2.08,censurado,palabras,censura y propaganda en internet
+中共,12,0,7,2.04,censurado,palabras,censura y propaganda en internet
+领导,12,0,11,2.04,censurado,palabras,censura y propaganda en internet
+宪政,11,0,10,1.96,censurado,palabras,censura y propaganda en internet
+专政,10,0,5,1.87,censurado,palabras,censura y propaganda en internet
+谷歌,10,0,10,1.87,censurado,palabras,censura y propaganda en internet
+无法,10,0,9,1.87,censurado,palabras,censura y propaganda en internet
+改革,9,0,5,1.77,censurado,palabras,censura y propaganda en internet
+现场,9,0,7,1.77,censurado,palabras,censura y propaganda en internet
+直到,9,0,8,1.77,censurado,palabras,censura y propaganda en internet
+反腐,9,0,6,1.77,censurado,palabras,censura y propaganda en internet
+删帖,9,0,8,1.77,censurado,palabras,censura y propaganda en internet
+蛤蟆,9,0,6,1.77,censurado,palabras,censura y propaganda en internet
+共产党,9,0,7,1.77,censurado,palabras,censura y propaganda en internet
+互联网,11,1,9,1.73,censurado,palabras,censura y propaganda en internet
+没事,0,8,7,-1.53,no censurado,palabras,censura y propaganda en internet
+屏蔽掉,2,13,14,-1.53,no censurado,palabras,censura y propaganda en internet
+本来,2,14,15,-1.62,no censurado,palabras,censura y propaganda en internet
+党们,0,9,9,-1.63,no censurado,palabras,censura y propaganda en internet
+是不是,3,17,19,-1.68,no censurado,palabras,censura y propaganda en internet
+感觉,2,15,17,-1.7,no censurado,palabras,censura y propaganda en internet
+觉得,9,29,33,-1.71,no censurado,palabras,censura y propaganda en internet
+整天,0,10,10,-1.72,no censurado,palabras,censura y propaganda en internet
+热门,0,10,7,-1.72,no censurado,palabras,censura y propaganda en internet
+为什么,17,43,50,-1.74,no censurado,palabras,censura y propaganda en internet
+什么,43,83,103,-1.78,no censurado,palabras,censura y propaganda en internet
+话题,2,16,15,-1.78,no censurado,palabras,censura y propaganda en internet
+真的,12,37,41,-1.88,no censurado,palabras,censura y propaganda en internet
+红包,0,12,7,-1.88,no censurado,palabras,censura y propaganda en internet
+一样,8,30,34,-1.9,no censurado,palabras,censura y propaganda en internet
+事情,3,20,18,-1.91,no censurado,palabras,censura y propaganda en internet
+明星,1,16,13,-1.97,no censurado,palabras,censura y propaganda en internet
+我们,27,67,61,-2.14,no censurado,palabras,censura y propaganda en internet
+微博,56,117,143,-2.36,no censurado,palabras,censura y propaganda en internet
+新浪,29,207,208,-6.33,no censurado,palabras,censura y propaganda en internet
+美国,44,2,23,3.24,censurado,palabras,contaminación e inocuidad alimentaria
+百姓,28,1,19,2.62,censurado,palabras,contaminación e inocuidad alimentaria
+颠覆,25,0,3,2.62,censurado,palabras,contaminación e inocuidad alimentaria
+人民,48,10,42,2.53,censurado,palabras,contaminación e inocuidad alimentaria
+政治,23,1,16,2.34,censurado,palabras,contaminación e inocuidad alimentaria
+强拆,17,0,16,2.16,censurado,palabras,contaminación e inocuidad alimentaria
+两会,25,3,18,2.15,censurado,palabras,contaminación e inocuidad alimentaria
+房价,19,1,19,2.1,censurado,palabras,contaminación e inocuidad alimentaria
+治理,26,4,23,2.06,censurado,palabras,contaminación e inocuidad alimentaria
+华人,15,0,2,2.03,censurado,palabras,contaminación e inocuidad alimentaria
+钓鱼岛,14,0,10,1.96,censurado,palabras,contaminación e inocuidad alimentaria
+公民,14,0,9,1.96,censurado,palabras,contaminación e inocuidad alimentaria
+西方,14,0,8,1.96,censurado,palabras,contaminación e inocuidad alimentaria
+一面,17,1,4,1.96,censurado,palabras,contaminación e inocuidad alimentaria
+组织,12,0,9,1.82,censurado,palabras,contaminación e inocuidad alimentaria
+日本,20,3,18,1.82,censurado,palabras,contaminación e inocuidad alimentaria
+民众,14,1,15,1.75,censurado,palabras,contaminación e inocuidad alimentaria
+民主,14,1,12,1.75,censurado,palabras,contaminación e inocuidad alimentaria
+环保,19,3,17,1.75,censurado,palabras,contaminación e inocuidad alimentaria
+中南海,11,0,11,1.74,censurado,palabras,contaminación e inocuidad alimentaria
+怎么,11,26,34,-1.69,no censurado,palabras,contaminación e inocuidad alimentaria
+出去,2,12,12,-1.69,no censurado,palabras,contaminación e inocuidad alimentaria
+即便,0,8,2,-1.72,no censurado,palabras,contaminación e inocuidad alimentaria
+明胶,0,8,6,-1.72,no censurado,palabras,contaminación e inocuidad alimentaria
+坐牢,4,16,8,-1.74,no censurado,palabras,contaminación e inocuidad alimentaria
+觉得,5,18,20,-1.77,no censurado,palabras,contaminación e inocuidad alimentaria
+胶囊,5,18,22,-1.77,no censurado,palabras,contaminación e inocuidad alimentaria
+今天,13,30,41,-1.79,no censurado,palabras,contaminación e inocuidad alimentaria
+外面,0,9,9,-1.83,no censurado,palabras,contaminación e inocuidad alimentaria
+可怕,0,9,8,-1.83,no censurado,palabras,contaminación e inocuidad alimentaria
+那么,5,19,22,-1.86,no censurado,palabras,contaminación e inocuidad alimentaria
+晚安,0,10,10,-1.92,no censurado,palabras,contaminación e inocuidad alimentaria
+油条,0,10,7,-1.92,no censurado,palabras,contaminación e inocuidad alimentaria
+三聚氰胺,26,49,75,-1.93,no censurado,palabras,contaminación e inocuidad alimentaria
+毒奶粉,38,66,93,-2.05,no censurado,palabras,contaminación e inocuidad alimentaria
+地沟油,142,180,275,-2.07,no censurado,palabras,contaminación e inocuidad alimentaria
+认识,0,12,4,-2.11,no censurado,palabras,contaminación e inocuidad alimentaria
+明天,6,25,29,-2.2,no censurado,palabras,contaminación e inocuidad alimentaria
+感觉,1,18,18,-2.41,no censurado,palabras,contaminación e inocuidad alimentaria
+牛奶,3,23,22,-2.46,no censurado,palabras,contaminación e inocuidad alimentaria
+人民,99,29,99,3.83,censurado,palabras,todas
+薄熙来,177,100,205,3.08,censurado,palabras,todas
+文革,49,11,37,2.99,censurado,palabras,todas
+美国,70,24,52,2.96,censurado,palabras,todas
+颠覆,27,1,6,2.91,censurado,palabras,todas
+朝鲜,21,0,11,2.7,censurado,palabras,todas
+特色,21,0,16,2.7,censurado,palabras,todas
+强拆,20,0,19,2.63,censurado,palabras,todas
+宪政,20,0,16,2.63,censurado,palabras,todas
+百姓,35,7,31,2.62,censurado,palabras,todas
+共产党,22,1,18,2.6,censurado,palabras,todas
+律师,46,14,31,2.56,censurado,palabras,todas
+两会,26,3,19,2.56,censurado,palabras,todas
+公民,21,1,16,2.53,censurado,palabras,todas
+中共,23,2,17,2.51,censurado,palabras,todas
+治理,27,4,24,2.49,censurado,palabras,todas
+毛泽东,20,1,13,2.46,censurado,palabras,todas
+一面,22,2,7,2.44,censurado,palabras,todas
+耻辱,21,2,10,2.37,censurado,palabras,todas
+西方,23,3,18,2.36,censurado,palabras,todas
+纪律,1,15,5,-1.9,no censurado,palabras,todas
+调查,14,41,36,-1.92,no censurado,palabras,todas
+虐童,17,46,45,-1.92,no censurado,palabras,todas
+怎么,37,77,107,-1.92,no censurado,palabras,todas
+出去,2,18,17,-1.94,no censurado,palabras,todas
+朝阳区,5,25,20,-1.97,no censurado,palabras,todas
+明天,7,29,34,-1.97,no censurado,palabras,todas
+微博,68,126,162,-2.09,no censurado,palabras,todas
+妈妈,0,15,9,-2.11,no censurado,palabras,todas
+牛奶,3,23,22,-2.12,no censurado,palabras,todas
+认识,1,18,11,-2.12,no censurado,palabras,todas
+教育,21,57,51,-2.14,no censurado,palabras,todas
+真的,20,62,71,-2.46,no censurado,palabras,todas
+家长,21,65,41,-2.52,no censurado,palabras,todas
+涉事,0,23,15,-2.61,no censurado,palabras,todas
+感觉,4,34,37,-2.64,no censurado,palabras,todas
+孩子,60,132,110,-2.68,no censurado,palabras,todas
+红黄蓝,74,157,135,-2.81,no censurado,palabras,todas
+幼儿园,51,146,98,-3.59,no censurado,palabras,todas
+新浪,31,211,214,-6.3,no censurado,palabras,todas

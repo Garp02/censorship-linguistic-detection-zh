@@ -1,0 +1,3 @@
+grupo,n,censurados,dispersa:svm:caracteres,dispersa:lr:caracteres,dispersa:nb:caracteres,densa:preentrenado:palabras,densa:fasttext:caracteres,densa:word2vec:palabras,base:lr:longitud,base:mayoritaria:-
+con eufemismo,7,4,0.708,0.708,0.533,0.3,0.3,0.125,0.417,0.3
+sin eufemismo,310,145,0.799,0.802,0.792,0.719,0.727,0.673,0.563,0.347

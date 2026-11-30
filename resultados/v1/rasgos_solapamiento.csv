@@ -1,0 +1,7 @@
+subdominio_a,subdominio_b,comunes,jaccard
+Bo Xilai,abuso en guarderías,,0.0
+Bo Xilai,censura y propaganda en internet,共产党 文革,0.053
+Bo Xilai,contaminación e inocuidad alimentaria,人民,0.026
+abuso en guarderías,censura y propaganda en internet,领导,0.026
+abuso en guarderías,contaminación e inocuidad alimentaria,美国,0.026
+censura y propaganda en internet,contaminación e inocuidad alimentaria,,0.0
