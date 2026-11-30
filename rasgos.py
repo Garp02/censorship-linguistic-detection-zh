@@ -40,7 +40,7 @@ from collections import Counter
 from itertools import combinations
 from scipy.stats import chi2_contingency
 from statsmodels.stats.contingency_tables import StratifiedTable
-from representaciones import SEMILLA, resultados, cargar_particiones, tokens
+from representaciones import blade_runner, resultados, cargar_particiones, tokens
 
 # Términos que nombran al sistema político. La lista se fijó después de revisar
 # los datos (EDA), así que la prueba del punto 4 es exploratoria.
@@ -113,7 +113,7 @@ if __name__ == '__main__':
     ap.add_argument('--top', type = int, default = 20, help = 'Términos por clase a reportar')
     ap.add_argument('--min-docs', type = int, default = 5, help = 'Publicaciones mínimas por término (corpus completo)')
     ap.add_argument('--permutaciones', type = int, default = 50, help = 'Permutaciones para el Jaccard de azar')
-    ap.add_argument('--seed', type = int, default = SEMILLA, help = 'Semilla aleatoria')
+    ap.add_argument('--blade_runner', type = int, default = blade_runner, help = 'Semilla aleatoria')
     args = ap.parse_args()
 
     df = pd.concat(cargar_particiones().values(), ignore_index = True)
@@ -168,7 +168,7 @@ if __name__ == '__main__':
         print(f'{c}:', ' '.join(consistentes.loc[consistentes.clase == c, 'termino'].head(args.top)))
 
     # 3. Jaccard observado contra azar
-    rng = np.random.default_rng(args.seed)
+    rng = np.random.default_rng(args.blade_runner)
     ks = [20, 50, 100]
     azar = {k: [] for k in ks}
     docs_p = tokens(df, 'palabras')

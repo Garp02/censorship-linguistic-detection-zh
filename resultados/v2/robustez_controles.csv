@@ -1,0 +1,7 @@
+control,f1_media,f1_desv
+solo bandera U+200B,0.773,0.015
+caracteres sobre texto_original (con U+200B),0.85,0.019
+caracteres sobre texto_zh (sin U+200B),0.813,0.02
+mejor disperso,0.804,0.017
+mejor disperso sin términos de plataforma,0.791,0.013
+regla de palabras políticas,0.517,0.029

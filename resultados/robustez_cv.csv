@@ -1,6 +1,6 @@
 modelo,config,f1_media,f1_desv,pliegues
-dispersa:svm:caracteres,"{""ngramas"": [1, 3], ""C"": 1.0}",0.801,0.022,15
-lenguaje:lm:caracteres,"{""n"": 2, ""k"": 1.0}",0.761,0.023,15
-densa:preentrenado:palabras,"{""C"": 0.01}",0.75,0.024,15
-base:lr:longitud,{},0.568,0.018,15
-base:mayoritaria:-,{},0.347,0.0,15
+dispersa:lr:silabas,"{""ngramas"": [1, 3], ""C"": 100.0}",0.798,0.016,15
+lenguaje:lm:caracteres,"{""n"": 2, ""k"": 0.5}",0.757,0.011,15
+densa:preentrenado:caracteres,"{""C"": 0.01}",0.727,0.018,15
+base:lr:longitud,{},0.562,0.015,15
+base:mayoritaria:-,{},0.347,0.001,15

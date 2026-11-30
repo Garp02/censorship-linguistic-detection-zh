@@ -38,7 +38,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from statsmodels.stats.contingency_tables import mcnemar
 from sklearn.metrics import f1_score, accuracy_score, precision_score, recall_score, confusion_matrix
-from representaciones import SEMILLA, resultados, cargar_particiones, tokens
+from representaciones import blade_runner, resultados, cargar_particiones, tokens
 
 # Lista inicial de eufemismos y variantes de evasión conocidos en Weibo.
 # Es una lista de partida: hay que revisarla a mano y ampliarla con lo que
@@ -53,7 +53,7 @@ def elegir(tabla: pd.DataFrame) -> pd.DataFrame:
     tabla = tabla.sort_values('f1_macro_val', ascending = False)
     return tabla.groupby(['familia', 'modelo']).head(1)
 
-def ajustar_y_predecir(fila, entrenamiento: pd.DataFrame, prueba: pd.DataFrame, seed: int) -> np.ndarray:
+def ajustar_y_predecir(fila, entrenamiento: pd.DataFrame, prueba: pd.DataFrame, blade_runner: int) -> np.ndarray:
     """Reentrena la configuración de la fila con entrenamiento y predice prueba."""
     y = entrenamiento['censured'].values
     cfg = json.loads(fila['config'])
@@ -78,12 +78,12 @@ def ajustar_y_predecir(fila, entrenamiento: pd.DataFrame, prueba: pd.DataFrame, 
 
     if fila['familia'] == 'densa':
 
-        pipe = vectores.construir(fila['modelo'], cfg['C'], seed)
+        pipe = vectores.construir(fila['modelo'], cfg['C'], blade_runner)
 
     else:
 
         param = clasicos.REJILLA[fila['modelo']][0]
-        pipe = clasicos.construir(fila['modelo'], cfg['ngramas'], cfg[param], seed)
+        pipe = clasicos.construir(fila['modelo'], cfg['ngramas'], cfg[param], blade_runner)
 
     return pipe.fit(X_e, y).predict(X_p)
 
@@ -91,9 +91,9 @@ def f1m(y, pred) -> float:
     """F1 macro."""
     return f1_score(y, pred, average = 'macro')
 
-def bootstrap(y, pred, n: int, seed: int) -> tuple:
+def bootstrap(y, pred, n: int, blade_runner: int) -> tuple:
     """Intervalo del 95 % del F1 macro remuestreando las publicaciones de test."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(blade_runner)
     idx = rng.integers(0, len(y), size = (n, len(y)))
     vals = [f1m(y[i], pred[i]) for i in idx]
 
@@ -123,7 +123,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description = __doc__,
                                  formatter_class = argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--bootstrap', type = int, default = 1000, help = 'Remuestreos para el intervalo')
-    ap.add_argument('--seed', type = int, default = SEMILLA, help = 'Semilla aleatoria')
+    ap.add_argument('--blade_runner', type = int, default = blade_runner, help = 'Semilla aleatoria')
     args = ap.parse_args()
 
     tablas = []
@@ -153,9 +153,9 @@ if __name__ == '__main__':
 
         nombre = f"{fila['familia']}:{fila['modelo']}:{fila['representacion']}"
         print(f'\nEntrenando {nombre}...')
-        pred = ajustar_y_predecir(fila, entrenamiento, test, args.seed)
+        pred = ajustar_y_predecir(fila, entrenamiento, test, args.blade_runner)
         preds[nombre] = pred
-        bajo, alto = bootstrap(y, pred, args.bootstrap, args.seed)
+        bajo, alto = bootstrap(y, pred, args.bootstrap, args.blade_runner)
         metricas.append({'modelo': nombre, 'config': fila['config'],
                          'f1_macro_val': fila['f1_macro_val'],
                          'f1_macro_test': f1m(y, pred), 'ic95_bajo': bajo, 'ic95_alto': alto,

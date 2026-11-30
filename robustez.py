@@ -32,7 +32,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import RepeatedStratifiedKFold
 from sklearn.feature_extraction.text import TfidfVectorizer
 from evaluacion import elegir, ajustar_y_predecir
-from representaciones import SEMILLA, resultados, cargar_particiones
+from representaciones import blade_runner, resultados, cargar_particiones
 
 PLATAFORMA = r'新浪微博|新浪|微博|转发|分享|网页链接'
 
@@ -45,17 +45,17 @@ def f1m(y, pred) -> float:
     """F1 macro."""
     return f1_score(y, pred, average = 'macro')
 
-def validacion_cruzada(fila, df: pd.DataFrame, cv, seed: int) -> list:
+def validacion_cruzada(fila, df: pd.DataFrame, cv, blade_runner: int) -> list:
     """F1 macro de la configuración de la fila en cada pliegue."""
     y = df['censured'].values
 
-    return [f1m(y[i_te], ajustar_y_predecir(fila, df.iloc[i_tr], df.iloc[i_te], seed))
+    return [f1m(y[i_te], ajustar_y_predecir(fila, df.iloc[i_tr], df.iloc[i_te], blade_runner))
             for i_tr, i_te in cv.split(df, y)]
 
-def caracteres_crudos(seed: int):
+def caracteres_crudos(blade_runner: int):
     """n-gramas de caracteres (1 a 3) sobre la cadena completa, sin tokenizar."""
     return make_pipeline(TfidfVectorizer(analyzer = 'char', ngram_range = (1, 3), min_df = 2, sublinear_tf = True),
-                         LogisticRegression(C = 10, max_iter = 3000, random_state = seed))
+                         LogisticRegression(C = 10, max_iter = 3000, random_state = blade_runner))
 
 # %% Main
 if __name__ == '__main__':
@@ -63,7 +63,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description = __doc__,
                                  formatter_class = argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--repeticiones', type = int, default = 3, help = 'Repeticiones de la validación cruzada')
-    ap.add_argument('--seed', type = int, default = SEMILLA, help = 'Semilla aleatoria')
+    ap.add_argument('--blade_runner', type = int, default = blade_runner, help = 'Semilla aleatoria')
     args = ap.parse_args()
 
     tablas = [pd.read_csv(resultados / n) for n in ['clasicos_val.csv', 'vectores_val.csv', 'lenguaje_val.csv']]
@@ -76,7 +76,7 @@ if __name__ == '__main__':
     p = cargar_particiones()
     tv = pd.concat([p['train'], p['val']], ignore_index = True)
     y = tv['censured'].values
-    cv = RepeatedStratifiedKFold(n_splits = 5, n_repeats = args.repeticiones, random_state = args.seed)
+    cv = RepeatedStratifiedKFold(n_splits = 5, n_repeats = args.repeticiones, random_state = args.blade_runner)
     resultados.mkdir(exist_ok = True)
     print(f'train + val: {len(tv)} publicaciones')
 
@@ -86,14 +86,14 @@ if __name__ == '__main__':
     for _, fila in pd.concat([mejores, elegidos[elegidos['familia'] == 'base']]).iterrows():
 
         nombre = f"{fila['familia']}:{fila['modelo']}:{fila['representacion']}"
-        s = validacion_cruzada(fila, tv, cv, args.seed)
+        s = validacion_cruzada(fila, tv, cv, args.blade_runner)
         filas.append({'modelo': nombre, 'config': fila['config'], 'f1_media': np.mean(s), 'f1_desv': np.std(s), 'pliegues': len(s)})
         print(f'{nombre:<40} F1 macro = {np.mean(s):.3f} ± {np.std(s):.3f}')
 
     tabla_cv = pd.DataFrame(filas).round(3)
 
     # 2 y 3. Controles (5 pliegues, una repetición)
-    cv1 = RepeatedStratifiedKFold(n_splits = 5, n_repeats = 1, random_state = args.seed)
+    cv1 = RepeatedStratifiedKFold(n_splits = 5, n_repeats = 1, random_state = args.blade_runner)
     bandera = tv['texto_original'].str.contains('​', regex = False).astype(int).values.reshape(-1, 1)
     sin_plataforma = tv.assign(texto_zh = tv['texto_zh'].str.replace(PLATAFORMA, '', regex = True))
     regla = tv['texto_zh'].apply(lambda s: int(any(w in s for w in POLITICAS))).values
@@ -110,11 +110,11 @@ if __name__ == '__main__':
                             ('texto_zh', 'caracteres sobre texto_zh (sin U+200B)')]:
 
             X = tv[col].values
-            controles[nombre].append(f1m(y[i_te], caracteres_crudos(args.seed).fit(X[i_tr], y[i_tr]).predict(X[i_te])))
+            controles[nombre].append(f1m(y[i_te], caracteres_crudos(args.blade_runner).fit(X[i_tr], y[i_tr]).predict(X[i_te])))
 
-        controles['mejor disperso'].append(f1m(y[i_te], ajustar_y_predecir(disperso, tv.iloc[i_tr], tv.iloc[i_te], args.seed)))
+        controles['mejor disperso'].append(f1m(y[i_te], ajustar_y_predecir(disperso, tv.iloc[i_tr], tv.iloc[i_te], args.blade_runner)))
         controles['mejor disperso sin términos de plataforma'].append(
-            f1m(y[i_te], ajustar_y_predecir(disperso, sin_plataforma.iloc[i_tr], sin_plataforma.iloc[i_te], args.seed)))
+            f1m(y[i_te], ajustar_y_predecir(disperso, sin_plataforma.iloc[i_tr], sin_plataforma.iloc[i_te], args.blade_runner)))
         controles['regla de palabras políticas'].append(f1m(y[i_te], regla[i_te]))
 
     tabla_ctrl = pd.DataFrame([{'control': k, 'f1_media': np.mean(v), 'f1_desv': np.std(v)} for k, v in controles.items()]).round(3)
@@ -132,7 +132,7 @@ if __name__ == '__main__':
         for t in sorted(tv['tema'].unique()):
 
             m = (tv['tema'] == t).values
-            pred = ajustar_y_predecir(fila, tv[~m], tv[m], args.seed)
+            pred = ajustar_y_predecir(fila, tv[~m], tv[m], args.blade_runner)
             filas.append({'modelo': nombre, 'tema_fuera': t, 'publicaciones': m.sum(), 'f1_macro': f1m(y[m], pred)})
 
     tabla_temas = pd.DataFrame(filas).round(3)

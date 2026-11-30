@@ -36,7 +36,7 @@ from sklearn.preprocessing import StandardScaler
 from gensim.models import Word2Vec, FastText
 from sklearn.linear_model import LogisticRegression
 from sklearn.base import BaseEstimator, TransformerMixin
-from representaciones import SEMILLA, resultados, cargar_particiones, tokens
+from representaciones import blade_runner, resultados, cargar_particiones, tokens
 
 ARCHIVO = Path('cc.zh.300.vec')
 CACHE = Path('cc.zh.300.kv')
@@ -48,7 +48,7 @@ COMBINACIONES = {
     'word2vec': ['palabras', 'caracteres', 'silabas'],
     'fasttext': ['palabras', 'caracteres', 'silabas']}
 
-VALORES_C = [0.001, 0.01, 0.1, 1.0]
+VALORES_C = [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
 
 _wv = None # vectores preentrenados, se cargan una sola vez
 
@@ -79,13 +79,13 @@ class Promedio(BaseEstimator, TransformerMixin):
     """Promedia los vectores de los tokens de cada publicación."""
 
     def __init__(self, tipo = 'word2vec', dim = 100, ventana = 5, min_count = 2,
-                 epocas = 30, seed = SEMILLA):
+                 epocas = 30, blade_runner = blade_runner):
         self.tipo = tipo
         self.dim = dim
         self.ventana = ventana
         self.min_count = min_count
         self.epocas = epocas
-        self.seed = seed
+        self.blade_runner = blade_runner
 
     def fit(self, X, y = None):
 
@@ -99,7 +99,7 @@ class Promedio(BaseEstimator, TransformerMixin):
             clase = Word2Vec if self.tipo == 'word2vec' else FastText
             modelo = clase(sentences = list(X), vector_size = self.dim, window = self.ventana,
                            min_count = self.min_count, sg = 1, epochs = self.epocas,
-                           seed = self.seed, workers = 1)
+                           seed = self.blade_runner, workers = 1)
             self.wv_ = modelo.wv
 
         self.dim_ = self.wv_.vector_size
@@ -129,10 +129,10 @@ class Promedio(BaseEstimator, TransformerMixin):
 
         return salida
 
-def construir(tipo: str, C: float, seed: int = SEMILLA):
+def construir(tipo: str, C: float, blade_runner: int = blade_runner):
     """Pipeline sin ajustar: promedio de vectores + escalado + regresión logística."""
-    return make_pipeline(Promedio(tipo = tipo, seed = seed), StandardScaler(),
-                         LogisticRegression(C = C, max_iter = 3000, random_state = seed))
+    return make_pipeline(Promedio(tipo = tipo, blade_runner = blade_runner), StandardScaler(),
+                         LogisticRegression(C = C, max_iter = 3000, random_state = blade_runner))
 
 def cobertura(X, wv) -> float:
     """Porcentaje de tokens que están en el vocabulario de wv."""
@@ -145,7 +145,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description = __doc__,
                                  formatter_class = argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--tipos', nargs = '+', default = list(COMBINACIONES), choices = list(COMBINACIONES))
-    ap.add_argument('--seed', type = int, default = SEMILLA, help = 'Semilla aleatoria')
+    ap.add_argument('--blade_runner', type = int, default = blade_runner, help = 'Semilla aleatoria')
     args = ap.parse_args()
 
     p = cargar_particiones()
@@ -167,13 +167,13 @@ if __name__ == '__main__':
                 print(f'{rep}: {cobertura(X_va, preentrenados()):.1f} % de tokens de val en el vocabulario')
 
             # Los vectores no dependen de C: se calculan una vez y se reutilizan
-            prom = Promedio(tipo = tipo, seed = args.seed).fit(X_tr)
+            prom = Promedio(tipo = tipo, blade_runner = args.blade_runner).fit(X_tr)
             V_tr, V_va = prom.transform(X_tr), prom.transform(X_va)
 
             for C in VALORES_C:
 
                 clf = make_pipeline(StandardScaler(),
-                                    LogisticRegression(C = C, max_iter = 3000, random_state = args.seed))
+                                    LogisticRegression(C = C, max_iter = 3000, random_state = args.blade_runner))
                 f1 = f1_score(y_va, clf.fit(V_tr, y_tr).predict(V_va), average = 'macro')
                 filas.append({'familia': 'densa', 'representacion': rep, 'modelo': tipo,
                               'config': json.dumps({'C': C}), 'f1_macro_val': f1})

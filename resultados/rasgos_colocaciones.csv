@@ -1,78 +1,78 @@
 tipo,nodo,clase,termino,mi
-bigrama,,censurado,限制·华人,11.19
+bigrama,,censurado,限制·华人,11.2
 bigrama,,censurado,敏感·词,11.1
 bigrama,,censurado,正·能量,10.77
-bigrama,,censurado,命·操,10.61
-bigrama,,censurado,爱国·贼,10.01
+bigrama,,censurado,命·操,10.62
+bigrama,,censurado,爱国·贼,10.02
 bigrama,,censurado,月·日,9.93
 bigrama,,censurado,自干·五,9.88
 bigrama,,censurado,非·组织,9.62
 bigrama,,censurado,傻·逼,9.6
 bigrama,,censurado,致富·搞,9.53
-bigrama,,censurado,政治·活动,8.83
-bigrama,,censurado,个·梦,8.71
-bigrama,,censurado,红黄蓝·幼儿园,8.46
-bigrama,,censurado,可以·忍,8.24
-bigrama,,censurado,组织·政治,7.9
-bigrama,,censurado,雾·霾,7.27
+bigrama,,censurado,政治·活动,8.85
+bigrama,,censurado,个·梦,8.74
+bigrama,,censurado,红黄蓝·幼儿园,8.47
+bigrama,,censurado,可以·忍,8.23
+bigrama,,censurado,组织·政治,7.92
+bigrama,,censurado,雾·霾,7.26
 bigrama,,censurado,世界·上,7.14
 bigrama,,censurado,也·管,7.12
-bigrama,,censurado,白·五毛,6.98
 bigrama,,censurado,不是·为了,6.87
-colocativo,五毛,censurado,培训,5.5
-colocativo,五毛,censurado,自由派,5.09
-colocativo,五毛,censurado,白,4.95
-colocativo,五毛,censurado,粉红,4.67
-colocativo,五毛,censurado,走狗,4.35
-colocativo,五毛,censurado,一批,4.35
-colocativo,五毛,censurado,狗,4.25
-colocativo,五毛,censurado,评员,3.67
-colocativo,五毛,censurado,左,3.5
-colocativo,五毛,censurado,公知,3.38
-colocativo,政府,censurado,治理,4.64
-colocativo,政府,censurado,舔,4.64
-colocativo,政府,censurado,给,2.75
-colocativo,政府,censurado,霾,1.6
+bigrama,,censurado,走·到,6.79
+colocativo,五毛,censurado,培训,5.51
+colocativo,五毛,censurado,自由派,5.1
+colocativo,五毛,censurado,白,4.93
+colocativo,五毛,censurado,粉红,4.68
+colocativo,五毛,censurado,一批,4.36
+colocativo,五毛,censurado,走狗,4.36
+colocativo,五毛,censurado,狗,4.26
+colocativo,五毛,censurado,评员,3.68
+colocativo,五毛,censurado,左,3.51
+colocativo,五毛,censurado,公知,3.39
+colocativo,政府,censurado,治理,4.65
+colocativo,政府,censurado,舔,4.65
+colocativo,政府,censurado,给,2.76
+colocativo,政府,censurado,霾,1.59
 colocativo,政府,censurado,在,0.79
 colocativo,政府,censurado,的,0.76
 colocativo,政府,censurado,是,0.51
 bigrama,,no censurado,自干·五,10.99
-bigrama,,no censurado,小·粉红,10.3
+bigrama,,no censurado,小·粉红,10.29
 bigrama,,no censurado,热·搜,9.84
 bigrama,,no censurado,非·组织,9.71
-bigrama,,no censurado,家长·反映,9.14
+bigrama,,no censurado,家长·反映,9.13
 bigrama,,no censurado,月·日,8.99
-bigrama,,no censurado,死·于,8.7
-bigrama,,no censurado,虐童·事件,8.34
-bigrama,,no censurado,或·死,8.3
-bigrama,,no censurado,周永康·薄熙来,8.21
+bigrama,,no censurado,死·于,8.69
+bigrama,,no censurado,或·死,8.34
+bigrama,,no censurado,虐童·事件,8.33
+bigrama,,no censurado,周永康·薄熙来,8.2
 bigrama,,no censurado,雾·霾,7.41
 bigrama,,no censurado,新天地·幼儿园,7.34
+bigrama,,no censurado,年·月,7.32
 bigrama,,no censurado,这个·世界,7.3
-bigrama,,no censurado,年·月,7.3
 bigrama,,no censurado,红黄蓝·幼儿园,7.05
 bigrama,,no censurado,五毛·党,6.99
-bigrama,,no censurado,幼儿园·虐童,6.59
 bigrama,,no censurado,不·坐牢,6.59
-bigrama,,no censurado,会·不会,6.55
-bigrama,,no censurado,霾·天,6.34
+bigrama,,no censurado,幼儿园·虐童,6.59
+bigrama,,no censurado,会·不会,6.54
+bigrama,,no censurado,霾·天,6.33
 colocativo,五毛,no censurado,党们,5.17
-colocativo,五毛,no censurado,党,4.95
+colocativo,五毛,no censurado,党,4.96
 colocativo,五毛,no censurado,编辑,4.17
 colocativo,五毛,no censurado,水军,3.76
-colocativo,五毛,no censurado,自干,3.36
-colocativo,五毛,no censurado,粉红,3.3
+colocativo,五毛,no censurado,自干,3.37
 colocativo,五毛,no censurado,变成,3.3
+colocativo,五毛,no censurado,粉红,3.3
 colocativo,五毛,no censurado,连,2.96
-colocativo,五毛,no censurado,好多,2.95
 colocativo,五毛,no censurado,成,2.95
-colocativo,政府,no censurado,乳,7.74
-colocativo,政府,no censurado,解决不了,7.52
-colocativo,政府,no censurado,房,7.42
+colocativo,五毛,no censurado,好多,2.95
+colocativo,政府,no censurado,乳,7.73
+colocativo,政府,no censurado,解决不了,7.51
+colocativo,政府,no censurado,房,7.41
 colocativo,政府,no censurado,朝阳区,6.09
 colocativo,政府,no censurado,更是,6.0
-colocativo,政府,no censurado,官员,5.54
-colocativo,政府,no censurado,为,2.78
+colocativo,政府,no censurado,官员,5.53
+colocativo,政府,no censurado,为,2.79
 colocativo,政府,no censurado,和,1.81
-colocativo,政府,no censurado,有,1.06
-colocativo,政府,no censurado,是,0.59
+colocativo,政府,no censurado,有,1.07
+colocativo,政府,no censurado,是,0.6

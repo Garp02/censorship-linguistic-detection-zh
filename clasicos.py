@@ -30,7 +30,7 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
-from representaciones import SEMILLA, resultados, identidad, cargar_particiones, tokens
+from representaciones import blade_runner, resultados, identidad, cargar_particiones, tokens
 
 # Rango de n-gramas a probar por representación. Las sílabas sueltas pierden
 # mucha información (EDA), por eso se prueban solo con bigramas y trigramas.
@@ -44,7 +44,7 @@ NGRAMAS = {
 REJILLA = {
     'nb': ('alpha', [0.1, 0.5, 1.0, 2.0, 5.0]),
     'lr': ('C', [1.0, 10.0, 100.0, 1000.0]),
-    'svm': ('C', [0.1, 1.0, 10.0])}
+    'svm': ('C', [0.1, 1.0, 10.0, 100.0])}
 
 # %% Funciones
 def vectorizador(modelo: str, ngramas: tuple, min_df: int = 2):
@@ -55,11 +55,11 @@ def vectorizador(modelo: str, ngramas: tuple, min_df: int = 2):
     return clase(tokenizer = identidad, preprocessor = identidad, token_pattern = None,
                  lowercase = False, ngram_range = tuple(ngramas), min_df = min_df, **extra)
 
-def construir(modelo: str, ngramas: tuple, valor: float, seed: int = SEMILLA):
+def construir(modelo: str, ngramas: tuple, valor: float, blade_runner: int = blade_runner):
     """Pipeline sin ajustar: vectorizador + clasificador."""
     if modelo == 'nb': clf = MultinomialNB(alpha = valor)
-    elif modelo == 'lr': clf = LogisticRegression(C = valor, max_iter = 3000, random_state = seed)
-    elif modelo == 'svm': clf = LinearSVC(C = valor, random_state = seed)
+    elif modelo == 'lr': clf = LogisticRegression(C = valor, max_iter = 3000, random_state = blade_runner)
+    elif modelo == 'svm': clf = LinearSVC(C = valor, random_state = blade_runner)
     else: raise ValueError(f'Modelo desconocido: {modelo}')
 
     return make_pipeline(vectorizador(modelo, ngramas), clf)
@@ -88,7 +88,7 @@ if __name__ == '__main__':
     ap.add_argument('--representaciones', nargs = '+',
                     default = ['palabras', 'caracteres', 'silabas', 'bigramas_silabas'])
     ap.add_argument('--salida', default = 'clasicos_val.csv', help = 'Nombre del CSV en resultados/')
-    ap.add_argument('--seed', type = int, default = SEMILLA, help = 'Semilla aleatoria')
+    ap.add_argument('--blade_runner', type = int, default = blade_runner, help = 'Semilla aleatoria')
     args = ap.parse_args()
 
     p = cargar_particiones()
@@ -108,7 +108,7 @@ if __name__ == '__main__':
 
             for valor in valores:
 
-                pipe = construir(modelo, ngramas, valor, args.seed).fit(X_tr, y_tr)
+                pipe = construir(modelo, ngramas, valor, args.blade_runner).fit(X_tr, y_tr)
                 f1 = f1_score(y_va, pipe.predict(X_va), average = 'macro')
                 config = {'ngramas': list(ngramas), param: valor}
                 filas.append({'familia': 'dispersa', 'representacion': rep, 'modelo': modelo,

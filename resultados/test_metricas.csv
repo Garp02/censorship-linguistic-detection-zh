@@ -1,10 +1,10 @@
 modelo,config,f1_macro_val,f1_macro_test,ic95_bajo,ic95_alto,exactitud,precision_censurado,exhaustividad_censurado
-dispersa:lr:caracteres,"{""ngramas"": [1, 3], ""C"": 10.0}",0.782,0.8,0.754,0.845,0.801,0.799,0.772
-dispersa:svm:caracteres,"{""ngramas"": [1, 3], ""C"": 1.0}",0.789,0.797,0.752,0.842,0.798,0.789,0.779
-lenguaje:lm:caracteres,"{""n"": 2, ""k"": 1.0}",0.751,0.793,0.747,0.834,0.795,0.813,0.732
-dispersa:nb:palabras,"{""ngramas"": [1, 2], ""alpha"": 0.5}",0.778,0.775,0.729,0.819,0.776,0.767,0.752
-densa:preentrenado:palabras,"{""C"": 0.01}",0.749,0.737,0.689,0.786,0.738,0.72,0.725
-densa:word2vec:palabras,"{""C"": 0.01}",0.684,0.711,0.655,0.759,0.713,0.707,0.664
-densa:fasttext:palabras,"{""C"": 0.1}",0.711,0.71,0.655,0.759,0.713,0.71,0.658
-base:lr:longitud,{},0.552,0.56,0.504,0.615,0.562,0.534,0.53
-base:mayoritaria:-,{},0.348,0.346,0.323,0.369,0.53,0.0,0.0
+dispersa:lr:silabas,"{""ngramas"": [1, 3], ""C"": 100.0}",0.804,0.789,0.74,0.832,0.791,0.813,0.727
+dispersa:nb:caracteres,"{""ngramas"": [1, 2], ""alpha"": 2.0}",0.764,0.782,0.732,0.828,0.785,0.811,0.713
+dispersa:svm:silabas,"{""ngramas"": [1, 3], ""C"": 10.0}",0.804,0.78,0.733,0.824,0.782,0.8,0.72
+lenguaje:lm:caracteres,"{""n"": 2, ""k"": 0.5}",0.769,0.746,0.697,0.795,0.753,0.821,0.613
+densa:preentrenado:caracteres,"{""C"": 0.01}",0.745,0.742,0.693,0.789,0.744,0.748,0.693
+densa:word2vec:palabras,"{""C"": 0.1}",0.705,0.681,0.63,0.732,0.687,0.704,0.587
+densa:fasttext:palabras,"{""C"": 10.0}",0.71,0.656,0.599,0.71,0.661,0.669,0.567
+base:lr:longitud,{},0.547,0.579,0.524,0.639,0.582,0.564,0.527
+base:mayoritaria:-,{},0.347,0.344,0.319,0.365,0.525,0.0,0.0
