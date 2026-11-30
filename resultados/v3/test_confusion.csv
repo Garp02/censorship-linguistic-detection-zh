@@ -1,0 +1,10 @@
+modelo,verdaderos_no_censurados,falsos_censurados,falsos_no_censurados,verdaderos_censurados
+dispersa:lr:silabas,141,25,41,109
+dispersa:svm:silabas,139,27,42,108
+lenguaje:lm:caracteres,146,20,58,92
+dispersa:nb:caracteres,141,25,43,107
+densa:preentrenado:caracteres,131,35,46,104
+densa:fasttext:palabras,124,42,65,85
+densa:word2vec:palabras,129,37,62,88
+base:lr:longitud,105,61,71,79
+base:mayoritaria:-,166,0,150,0

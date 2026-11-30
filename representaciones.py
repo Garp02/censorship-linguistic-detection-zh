@@ -23,7 +23,7 @@ jieba.setLogLevel(60)
 
 carpeta = Path('particiones')
 resultados = Path('resultados')
-blade_runner = 2029 # semilla aleatoria de todo el proyecto
+blade_runner = 2049 # semilla aleatoria de todo el proyecto
 
 HAN = re.compile(r'^[\u4e00-\u9fff]+$')
 SILABA = re.compile(r'[a-z]+[1-5]?')

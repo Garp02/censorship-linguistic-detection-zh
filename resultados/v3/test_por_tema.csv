@@ -1,0 +1,9 @@
+grupo,n,censurados,dispersa:lr:silabas,dispersa:svm:silabas,lenguaje:lm:caracteres,dispersa:nb:caracteres,densa:preentrenado:caracteres,densa:fasttext:palabras,densa:word2vec:palabras,base:lr:longitud,base:mayoritaria:-
+boxilai,30,19,0.73,0.73,0.744,0.689,0.574,0.603,0.574,0.389,0.268
+censored,61,29,0.785,0.785,0.651,0.781,0.767,0.627,0.631,0.627,0.344
+ditch-oil,38,18,0.693,0.661,0.661,0.717,0.568,0.521,0.512,0.658,0.345
+fifty-cent,77,37,0.883,0.896,0.828,0.792,0.792,0.674,0.727,0.555,0.342
+kindergarten,22,8,0.656,0.542,0.389,0.389,0.618,0.4,0.511,0.364,0.389
+melamine,9,3,1.0,0.883,0.75,0.862,0.679,0.75,0.75,0.649,0.4
+poisonous-milk-powder,10,3,0.6,0.6,0.867,0.867,0.762,0.6,0.67,0.792,0.412
+smog,69,33,0.75,0.75,0.781,0.825,0.79,0.757,0.743,0.619,0.343

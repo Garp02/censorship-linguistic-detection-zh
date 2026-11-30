@@ -4,15 +4,15 @@ Este documento ordena las etapas para responder P1, P2 y P3. Cada etapa tiene su
 
 ## Reglas generales
 
-- **Semilla.** Todos los scripts y notebooks usan `blade_runner = 2029`, definida en `representaciones.py` (en los scripts se cambia con `--blade_runner`). El EDA la define por su cuenta para no cargar el diccionario de usuario de jieba. Hasta v2 la semilla era 43.
+- **Semilla.** Todos los scripts y notebooks usan `blade_runner = 2049`, definida en `representaciones.py` (en los scripts se cambia con `--blade_runner`). El EDA la define por su cuenta para no cargar el diccionario de usuario de jieba. Hasta v2 la semilla era 43 y en v3 fue 2029 (ver [Uso de test](#uso-de-test)).
 - **Métrica principal.** F1 macro. Las clases están casi balanceadas (47 % censurado), pero el F1 macro castiga igual los errores de ambas clases.
 - **Uso de las particiones.**
   - `train`: ajustar vectorizadores, vectores y modelos.
   - `val`: elegir representación, modelo e hiperparámetros.
   - `train + val`: controles de robustez con validación cruzada (etapa 8).
-  - `test`: solo en la etapa 9 y en `analisis_final.ipynb`. Ya se usó tres veces; ver [Uso de test](#uso-de-test).
+  - `test`: solo en la etapa 9 y en `analisis_final.ipynb`. Ya se usó cuatro veces; ver [Uso de test](#uso-de-test).
 - **Sin fuga.** Todo lo que aprende de los datos (vocabulario, IDF, Word2Vec, escalado, modelos de lenguaje) se ajusta solo con los datos de entrenamiento de cada etapa.
-- **Resultados.** Todos los CSV de salida van a `resultados/`. Las evaluaciones anteriores quedaron archivadas en `resultados/v1/` y `resultados/v2/`.
+- **Resultados.** Todos los CSV de salida van a `resultados/`. Las evaluaciones anteriores quedaron archivadas en `resultados/v1/`, `resultados/v2/` y `resultados/v3/`.
 
 ## Diagrama
 
@@ -64,7 +64,7 @@ python consolidacion.py
 python particion.py corpus_zh.csv --salida particiones
 ```
 
-Resultado: 1491 / 320 / 320 publicaciones con la semilla `blade_runner` (2029), estratificadas por clase y tema. Después de `fuga.py --excluir` quedan 1491 / 318 / 316.
+Resultado: 1491 / 320 / 320 publicaciones con la semilla `blade_runner` (2049), estratificadas por clase y tema. Después de `fuga.py --excluir` quedan 1491 / 316 / 316 (2123 en total).
 
 ### 2. Casi duplicados entre particiones
 
@@ -76,8 +76,8 @@ python fuga.py --umbral 0.9 --excluir  # quita los casi duplicados de val y test
 ```
 
 - **Salida:** `resultados/casi_duplicados.csv`.
-- **Hecho (30/11/2026, semilla 2029):** los 6 pares (2 en val y 4 en test, con similitud de 0.94 a 0.99) eran la misma publicación reenviada con un prefijo o firma distinta, así que se excluyeron. Val quedó en 318 y test en 316. Uno de los pares de val tenía la etiqueta contraria a su copia en train.
-- **Con la semilla 43 (v1 y v2):** fueron 7 pares (4 en val y 3 en test); val quedó en 316 y test en 317.
+- **Hecho (30/11/2026, semilla 2049):** los 8 pares (4 en val y 4 en test, con similitud de 0.91 a 1.00) eran la misma publicación reenviada con un prefijo o una firma distinta (参考阅读, 【历史上的今天】, 【新民谣】…), así que se excluyeron. Val y test quedaron en 316. Tres pares (2 en val y 1 en test) tenían la etiqueta contraria a su copia en train.
+- **Con otras semillas:** con 43 (v1 y v2) fueron 7 pares y quedaron 316 en val y 317 en test; con 2029 (v3), 6 pares y quedaron 318 y 316.
 - Si se regeneran las particiones con `particion.py`, hay que volver a correr `fuga.py --excluir`.
 
 ### 3. Traducción al inglés (descartada)
@@ -96,17 +96,17 @@ python clasicos.py
 - **Modelos:** Naive Bayes multinomial (conteos), regresión logística y SVM lineal (TF-IDF sublineal), con una rejilla pequeña de hiperparámetros.
 - **Líneas base:** clase mayoritaria y regresión logística con solo log(longitud).
 - **Salida:** `resultados/clasicos_val.csv`.
-- **Qué revisar:** si el mejor valor de un hiperparámetro queda en el borde de la rejilla, ampliar `REJILLA` y volver a correr. Con la semilla 2029, SVM sobre sílabas elegía C = 10, el borde superior; se amplió la rejilla de SVM a C = 100 y la elección no cambió (C = 10 ahora queda dentro). Las configuraciones elegidas para test quedan dentro de la rejilla.
+- **Qué revisar:** si el mejor valor de un hiperparámetro queda en el borde de la rejilla, ampliar `REJILLA` y volver a correr. En v3 (semilla 2029), SVM sobre sílabas elegía C = 10, el borde superior, y se amplió la rejilla de SVM a C = 100. Con la semilla 2049, las configuraciones elegidas para test quedan dentro de la rejilla; LR sobre palabras sigue en el borde (C = 1000), pero no es la mejor de su modelo.
 - **Resultado (val):**
 
 | Modelo | Mejor representación | F1 macro en val |
 |---|---|---|
-| LR | sílabas sin tono 1-3 (C = 100) | 0.804 |
-| SVM | sílabas sin tono 1-3 (C = 10) | 0.804 |
-| NB | caracteres 1-2 (alpha = 2) | 0.764 |
-| Solo longitud | - | 0.547 |
+| LR | sílabas sin tono 1-3 (C = 10) | 0.8343 |
+| SVM | sílabas sin tono 1-3 (C = 1) | 0.8341 |
+| NB | sílabas sin tono 1-3 (alpha = 0.5) | 0.815 |
+| Solo longitud | - | 0.582 |
 
-Con la semilla 2029, las sílabas sin tono con n-gramas de 1 a 3 superan a los caracteres (LR 0.784, SVM 0.778) y a las palabras (LR 0.763). Las diferencias entre las mejores representaciones son pequeñas, del orden de la variación entre particiones (ver [Uso de test](#uso-de-test)).
+Los tres modelos eligen sílabas sin tono con n-gramas de 1 a 3. Superan a los caracteres (LR 0.825, SVM 0.821, NB 0.814) y a las palabras (NB 0.790, LR 0.770). Con la semilla 2029 también ganaban las sílabas en LR y SVM; con la 43 ganaban los caracteres. Las diferencias entre las mejores representaciones son pequeñas, del orden de la variación entre particiones (ver [Uso de test](#uso-de-test)).
 
 ### 5. Modelo de lenguaje por clase (P1)
 
@@ -117,7 +117,7 @@ python lenguaje.py
 - **Qué hace:** un modelo de n-gramas de caracteres por clase, con suavizado add-k. Cada publicación va a la clase con mayor log P(c) + log P(texto | c). Con unigramas equivale a Naive Bayes sobre caracteres.
 - **Rejilla:** n de 1 a 3; k de 0.01 a 5.
 - **Salida:** `resultados/lenguaje_val.csv`.
-- **Resultado (val):** el mejor es n = 2, k = 0.5 (0.769). Los trigramas empeoran (0.690 a 0.722): con 1491 publicaciones hay demasiados contextos sin observar y add-k no alcanza.
+- **Resultado (val):** el mejor es n = 1, k = 0.5 (0.759), que equivale a Naive Bayes sobre caracteres. Los bigramas llegan a 0.737 y los trigramas van de 0.679 a 0.737: con 1491 publicaciones hay demasiados contextos sin observar y add-k no alcanza. Con las semillas 43 y 2029 ganaban los bigramas.
 
 ### 6. Vectores de palabras (P2)
 
@@ -132,13 +132,12 @@ python vectores.py --tipos word2vec fasttext   # sin el preentrenado
 - **Representaciones:** palabras, caracteres y sílabas sin tono. En sílabas, dos homófonos comparten vector.
 - **Clasificador:** promedio de vectores, escalado y regresión logística. Un promedio ponderado por TF-IDF o un promedio con máximo no mejoran (se probó en la revisión).
 - **Salida:** `resultados/vectores_val.csv`. La primera corrida crea `cc.zh.300.kv` (unos 600 MB, ya está en `.gitignore`).
-- **Rejilla de C:** de 0.001 a 100. Con la semilla 2029, FastText entrenado elegía el borde superior (C = 1 y luego C = 10); se amplió hasta C = 100 y C = 10 queda dentro. Entre C = 1 y C = 100 el F1 cambia menos de 0.003.
+- **Rejilla de C:** de 0.001 a 100. En v3 (semilla 2029), FastText entrenado elegía el borde superior y se amplió hasta C = 100. Con la semilla 2049, Word2Vec sobre sílabas elige C = 100, el borde, pero empata exactamente con C = 10 (0.7324): la curva ya está en una meseta y ampliar la rejilla no cambiaría la elección.
 - **Resultado (val):**
-  - El preentrenado sobre caracteres llega a 0.745; sobre palabras, a 0.710.
-  - FastText entrenado sobre palabras, a 0.710.
-  - Word2Vec sobre palabras, a 0.705.
-  - Sobre sílabas, a 0.679 como máximo.
-- **Para P2:** el corpus es muy pequeño para entrenar vectores propios: FastText entrenado cambia hasta 0.05 de F1 con solo cambiar la semilla. Además, el 7.7 % de los tokens de palabras de val no está en el vocabulario del preentrenado, y son justo los términos del tema (五毛, 地沟油, 红黄蓝, 毒奶粉).
+  - El preentrenado sobre palabras llega a 0.774; sobre caracteres, a 0.747.
+  - Word2Vec sobre sílabas, a 0.732; sobre palabras, a 0.722.
+  - FastText entrenado sobre sílabas, a 0.729; sobre palabras, a 0.707.
+- **Para P2:** el corpus es muy pequeño para entrenar vectores propios: FastText entrenado cambia hasta 0.05 de F1 con solo cambiar la semilla. Además, el 7.4 % de los tokens de palabras de val no está en el vocabulario del preentrenado, y son justo los términos del tema (五毛, 地沟油, 红黄蓝, 毒奶粉).
 
 ### 7. Rasgos discriminativos (P3)
 
@@ -146,14 +145,14 @@ python vectores.py --tipos word2vec fasttext   # sin el preentrenado
 python rasgos.py --top 20 --permutaciones 50
 ```
 
-Es descriptivo y usa el corpus completo (las tres particiones, 2125 publicaciones).
+Es descriptivo y usa el corpus completo (las tres particiones, 2123 publicaciones).
 
 - **Razón de Naive Bayes:** λ(w) = log P(w | censurado) − log P(w | no censurado), con suavizado de Laplace, sobre palabras y bigramas de sílabas, global y por categoría. Reemplaza al log-odds, que no se vio en el curso.
 - **Términos consistentes:** los que apuntan a la misma clase en todas las categorías donde aparecen (al menos 3).
   - Censurado: 特色, 共产党, 主席, 中共, 毛, 公民, 文革, 依法治国, 体制, 权力, 贪腐, 人民, 民众, 百姓.
   - No censurado: 这件, 真的, 道德, 行为, 伤害, 幼儿园, 底线, 生活, 市场, 怎么.
-- **Jaccard contra azar:** el solapamiento de las listas entre categorías es pequeño (0.017 a 0.026), pero mayor que el percentil 95 del azar (0.011 a 0.018). Los términos son sobre todo propios de cada tema, con un núcleo común pequeño.
-- **Del tema al sistema:** las publicaciones con términos sistémicos tienen más probabilidad de estar censuradas dentro de cada categoría (CMH, OR = 3.37, p < 0.001), con un efecto distinto por categoría (p de homogeneidad < 0.001). La lista se fijó después de ver los datos; es exploratorio.
+- **Jaccard contra azar:** el solapamiento de las listas entre categorías es pequeño (0.017 a 0.028), pero mayor que el percentil 95 del azar (0.009 a 0.018). Los términos son sobre todo propios de cada tema, con un núcleo común pequeño.
+- **Del tema al sistema:** las publicaciones con términos sistémicos tienen más probabilidad de estar censuradas dentro de cada categoría (CMH, OR = 3.36, p < 0.001), con un efecto distinto por categoría (p de homogeneidad < 0.001). La lista se fijó después de ver los datos; es exploratorio.
 - **Colocaciones:** información mutua de bigramas (mínimo 10 apariciones) y colocativos de 五毛 y 政府. 五毛 aparece junto a 走狗, 狗, 自由派 y 公知 en las censuradas, y junto a 党, 水军 y 编辑 en las no censuradas.
 - **POS:** proporción por clase, chi cuadrado y V de Cramér. La V global es de 0.03 (efecto muy pequeño); la más alta es la de Bo Xilai (0.11).
 - **Salidas:** `rasgos_lambda.csv`, `rasgos_consistentes.csv`, `rasgos_jaccard.csv`, `rasgos_sistema.csv`, `rasgos_colocaciones.csv`, `rasgos_pos.csv`, `rasgos_pos_pruebas.csv`.
@@ -171,17 +170,17 @@ Usa solo train + val y las mismas configuraciones que `evaluacion.py` lleva a te
 
 | Modelo | F1 macro |
 |---|---|
-| LR de sílabas | 0.798 ± 0.016 |
-| Modelo de lenguaje | 0.757 ± 0.011 |
-| FastText preentrenado (caracteres) | 0.727 ± 0.018 |
-| Solo longitud | 0.562 ± 0.015 |
+| LR de sílabas | 0.795 ± 0.017 |
+| FastText preentrenado (palabras) | 0.743 ± 0.021 |
+| Modelo de lenguaje | 0.743 ± 0.019 |
+| Solo longitud | 0.557 ± 0.020 |
 
 - **Sesgos de captura:**
   - La bandera U+200B sola llega a 0.775.
-  - Los caracteres sobre el texto crudo (con U+200B) llegan a 0.852, frente a 0.810 sin él.
-  - Borrar los términos de plataforma no cambia el mejor modelo (0.796 en ambos casos).
-- **Regla de palabras políticas:** 0.511, por debajo de la longitud sola.
-- **Dejar un tema fuera:** los tres modelos bajan a 0.45-0.53 en boxilai, a 0.48-0.57 en kindergarten, a 0.50-0.63 en fifty-cent y a 0.53-0.67 en smog. Buena parte de lo que aprenden son pistas propias de cada tema. El modelo de lenguaje es el que menos cae en smog (0.669), fifty-cent (0.633) y melamine (0.806).
+  - Los caracteres sobre el texto crudo (con U+200B) llegan a 0.849, frente a 0.812 sin él.
+  - Borrar los términos de plataforma no cambia el mejor modelo (0.794 en ambos casos).
+- **Regla de palabras políticas:** 0.508, por debajo de la longitud sola.
+- **Dejar un tema fuera:** los tres modelos bajan a 0.44-0.51 en boxilai, a 0.53-0.58 en kindergarten, a 0.54-0.58 en fifty-cent y a 0.56-0.62 en smog. Buena parte de lo que aprenden son pistas propias de cada tema. Ningún modelo es siempre el más robusto: el preentrenado cae menos en smog (0.616) y boxilai (0.509); LR, en fifty-cent (0.577) y kindergarten (0.584).
 - **Salidas:** `robustez_cv.csv`, `robustez_controles.csv`, `robustez_temas.csv`.
 
 ### 9. Evaluación final en test (P1 y P2)
@@ -197,25 +196,25 @@ python evaluacion.py --bootstrap 1000
    - Matriz de confusión de cada modelo.
    - F1 macro por tema y por tercil de longitud.
    - F1 macro con y sin eufemismos de la lista.
-   - McNemar entre el mejor modelo disperso y el mejor denso (elegidos por val), para P2.
+   - McNemar entre el mejor modelo disperso y el mejor denso (elegidos por val), para P2. El 30/11/2026 se corrigió un error: la elección usaba el F1 de val redondeado a 3 decimales, y dos modelos casi empatados se desempataban de forma arbitraria. Ahora usa la tabla de val sin ese redondeo.
 - **Salidas:** `test_metricas.csv`, `test_confusion.csv`, `test_por_tema.csv`, `test_por_longitud.csv`, `test_eufemismos.csv`, `test_mcnemar.csv`, `test_predicciones.csv`.
-- **Resultado (test, v3):**
+- **Resultado (test, v4):**
 
 | Modelo | F1 macro | IC 95 % |
 |---|---|---|
-| LR, sílabas | 0.789 | 0.740-0.832 |
-| NB, caracteres | 0.782 | 0.732-0.828 |
-| SVM, sílabas | 0.780 | 0.733-0.824 |
-| Modelo de lenguaje | 0.746 | 0.697-0.795 |
-| FastText preentrenado, caracteres | 0.742 | 0.693-0.789 |
-| Word2Vec | 0.681 | 0.630-0.732 |
-| FastText entrenado | 0.656 | 0.599-0.710 |
-| Solo longitud | 0.579 | 0.524-0.639 |
-| Clase mayoritaria | 0.344 | 0.319-0.365 |
+| SVM, sílabas | 0.806 | 0.758-0.848 |
+| LR, sílabas | 0.793 | 0.742-0.837 |
+| NB, sílabas | 0.745 | 0.696-0.788 |
+| FastText preentrenado, palabras | 0.732 | 0.680-0.776 |
+| Modelo de lenguaje | 0.730 | 0.679-0.777 |
+| Word2Vec, sílabas | 0.694 | 0.645-0.745 |
+| FastText entrenado, sílabas | 0.647 | 0.594-0.698 |
+| Solo longitud | 0.577 | 0.521-0.629 |
+| Clase mayoritaria | 0.347 | 0.325-0.372 |
 
-  - McNemar entre LR de sílabas y el preentrenado de caracteres: p = 0.058 (35 publicaciones que solo acierta LR frente a 20 que solo acierta el preentrenado). La diferencia no es significativa al 5 %.
+  - McNemar entre LR de sílabas (el mejor disperso en val: 0.8343 frente a 0.8341 de SVM) y el preentrenado de palabras: p = 0.032 (45 publicaciones que solo acierta LR frente a 26 que solo acierta el preentrenado). La diferencia es significativa al 5 %.
 - **Cuidado:**
-  - Solo 6 publicaciones de test tienen un eufemismo de la lista, todas censuradas, así que su F1 macro no se puede calcular; ese desglose no permite concluir nada.
+  - Solo 12 publicaciones de test tienen un eufemismo de la lista (9 censuradas); ese desglose no permite concluir nada.
   - Los temas melamine y poisonous-milk-powder tienen unas 10 publicaciones en test; su F1 por tema es muy inestable.
 
 ### 10. Reporte y README
@@ -238,19 +237,20 @@ python evaluacion.py --bootstrap 1000
   - El control del U+200B y de los términos de plataforma.
   - Los casi duplicados con etiqueta contraria.
   - La comparación con Ng et al.: 0.64 de exactitud sin rasgos de tema, línea base humana de 63.5 %.
-- **Matrices y curvas (`analisis_final.ipynb`, parte 1):** una matriz de confusión por modelo, curvas ROC y de precisión-exhaustividad de todos los modelos y la tabla de F1 macro, AUC y AP. LR de sílabas tiene AUC de 0.871 y SVM de 0.867; el mejor denso, 0.806. Con todos los umbrales, la diferencia de P2 sí es consistente aunque McNemar no la declare significativa.
-- **Análisis de errores (`analisis_final.ipynb`, parte 2):** 66 errores de 316 (25 FP y 41 FN). Kindergarten tiene AUC de 0.562 dentro del tema (casi azar), y 26 de los 66 errores los cometen los 7 modelos. Las sílabas confunden homófonos (过敏 suma como 国民).
-- **README:** actualizado (30/11/2026): origen 2012-2017, temas y categorías de Ng et al., partición con semilla `blade_runner` (2029) y `fuga.py --excluir`, traducción descartada y resultados de v3.
+- **Matrices y curvas (`analisis_final.ipynb`, parte 1):** una matriz de confusión por modelo, curvas ROC y de precisión-exhaustividad de todos los modelos y la tabla de F1 macro, AUC y AP. SVM de sílabas tiene AUC de 0.875 y LR de 0.873; el mejor denso, 0.821.
+- **Análisis de errores (`analisis_final.ipynb`, parte 2):** del mejor modelo en val (LR de sílabas), no del mejor en test. 65 errores de 316 (29 FP y 36 FN). El término de cada tema funciona como intercepto: boxilai queda casi todo arriba del umbral y kindergarten casi todo abajo. Ditch-oil tiene el AUC más bajo dentro del tema (0.659), y 22 de los 65 errores los cometen los 7 modelos. Las sílabas confunden homófonos (专治 suma como 专制).
+- **README:** actualizado (30/11/2026): origen 2012-2017, temas y categorías de Ng et al., partición con semilla `blade_runner` (2049) y `fuga.py --excluir`, traducción descartada y uso de test.
 
 ## Uso de test
 
-Test se evaluó tres veces. Hay que decirlo en el reporte.
+Test se evaluó cuatro veces. Hay que decirlo en el reporte.
 
 | Versión | Fecha | Motivo | Archivos |
 |---|---|---|---|
 | v1 | 29/11/2026 | Primera evaluación. | `resultados/v1/` |
 | v2 | 29/11/2026 | Se corrigió un error de preprocesamiento (el filtro de palabras de 2 o más caracteres perdía el 38.6 % de los tokens), se agregó el diccionario de usuario de jieba y se agregó el modelo de lenguaje por clase. | `resultados/v2/` |
-| v3 | 30/11/2026 | Se cambió la semilla de 43 a 2029 (`blade_runner`), lo que genera otra partición y otro test. Se ampliaron las rejillas de SVM y de los vectores porque dos configuraciones quedaban en el borde. | `resultados/` |
+| v3 | 30/11/2026 | Se cambió la semilla de 43 a 2029 (`blade_runner`) por un malentendido: la semilla acordada era 2049. Genera otra partición y otro test. Se ampliaron las rejillas de SVM y de los vectores porque dos configuraciones quedaban en el borde. | `resultados/v3/` |
+| v4 | 30/11/2026 | Semilla 2049, la acordada. Otra partición y otro test. Se corrigió la elección de modelos para McNemar (usaba el F1 de val redondeado). | `resultados/` |
 
 Lo que cambió de v1 a v2:
 - **Modelos de caracteres:** no cambian, porque no usan jieba (LR 0.800, SVM 0.797).
@@ -268,7 +268,26 @@ Lo que cambió de v2 a v3:
 - **Vectores:** el preentrenado elige caracteres y sube de 0.737 a 0.742; Word2Vec baja de 0.711 a 0.681 y FastText entrenado de 0.710 a 0.656.
 - **McNemar:** el p-valor pasa de 0.023 a 0.058; la ventaja del mejor disperso sobre el mejor denso ya no es significativa al 5 % con un solo umbral.
 
-El cambio de semilla se decidió después de ver los resultados de v2. Las conclusiones de P1 y P2 no cambian (los modelos dispersos siguen arriba y los vectores no los superan), pero los números de un solo test dependen de la partición: entre v2 y v3, el F1 macro de cada modelo cambia entre 0.005 y 0.054.
+Lo que cambió de v3 a v4:
+- **Partición:** con la semilla 2049, train, val y test vuelven a ser otros. De las 316 publicaciones del test nuevo, 35 estaban en el test de v2 y 45 en el de v3; el resto se usó antes para entrenar o elegir modelos.
+- **Mejor representación:** LR y SVM siguen eligiendo sílabas sin tono; NB también pasa a sílabas. En test, SVM sube de 0.780 a 0.806 y LR de 0.789 a 0.793; NB baja de 0.782 a 0.745.
+- **Modelo de lenguaje:** elige unigramas (n = 1) y baja de 0.746 a 0.730.
+- **Vectores:** el preentrenado vuelve a elegir palabras (0.732); Word2Vec y FastText entrenado eligen sílabas (0.694 y 0.647).
+- **McNemar:** con la elección corregida compara LR de sílabas con el preentrenado de palabras: p = 0.032. La ventaja del mejor disperso sobre el mejor denso vuelve a ser significativa al 5 %. En v3, LR y SVM empataban exactamente en val (0.8041), así que la elección no cambia con la corrección; en v2, SVM era claramente el mejor en val.
+
+Los cambios de semilla se decidieron después de ver los resultados de v2. Las conclusiones de P1 y P2 no cambian entre v2, v3 y v4: los modelos dispersos siguen arriba y los vectores no los superan. Lo que sí depende de la partición son los números de un solo test y el p-valor de McNemar (0.023, 0.058 y 0.032). Entre las tres particiones, el F1 macro en test de un mismo modelo varía:
+
+| Modelo | v2 (43) | v3 (2029) | v4 (2049) | Rango |
+|---|---|---|---|---|
+| LR | 0.800 | 0.789 | 0.793 | 0.011 |
+| SVM | 0.797 | 0.780 | 0.806 | 0.026 |
+| NB | 0.775 | 0.782 | 0.745 | 0.037 |
+| Modelo de lenguaje | 0.793 | 0.746 | 0.730 | 0.063 |
+| FastText preentrenado | 0.737 | 0.742 | 0.732 | 0.010 |
+| Word2Vec | 0.711 | 0.681 | 0.694 | 0.030 |
+| FastText entrenado | 0.710 | 0.656 | 0.647 | 0.063 |
+
+LR y el preentrenado son los más estables; el modelo de lenguaje y FastText entrenado, los que más dependen de la partición.
 
 ## Estructura final esperada
 
@@ -286,7 +305,7 @@ evaluacion.py         P1 y P2, evaluación final en test
 eda.ipynb             análisis exploratorio
 analisis_final.ipynb  matrices de confusión, curvas ROC y PR, y análisis de errores en test
 particiones/          train.csv, val.csv, test.csv
-resultados/           CSV de cada etapa (v1/ y v2/: evaluaciones anteriores en test)
+resultados/           CSV de cada etapa (v1/, v2/ y v3/: evaluaciones anteriores en test)
 ```
 
 ## Orden de ejecución completo

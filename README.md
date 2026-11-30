@@ -44,9 +44,9 @@ Todo el análisis se hace directamente sobre el texto chino. Se descartó trabaj
 
 **Limpieza.** `consolidacion.py` une los 16 CSV, quita el espacio de ancho cero (U+200B) y los espacios de los extremos, elimina textos vacíos, elimina los textos con etiquetas contradictorias y conserva una sola copia de cada duplicado. El corpus consolidado tiene 2,131 publicaciones (46.9 % censuradas). El U+200B aparece en el 60.4 % de las no censuradas y en el 2.2 % de las censuradas, así que se quita del texto y solo se usa como control.
 
-**Partición.** Aleatoria estratificada por clase y tema (70/15/15). `fuga.py --excluir` quitó de val y test 6 casi duplicados de publicaciones de train. Quedan 1,491 / 318 / 316 publicaciones en train / val / test.
+**Partición.** Aleatoria estratificada por clase y tema (70/15/15). `fuga.py --excluir` quitó de val y test 8 casi duplicados de publicaciones de train. Quedan 1,491 / 316 / 316 publicaciones en train / val / test.
 
-**Semilla.** Todo lo aleatorio (partición, modelos, validación cruzada, bootstrap y permutaciones) usa la semilla `blade_runner = 2029`, definida en `representaciones.py`. Las evaluaciones v1 y v2 usaron la semilla 43.
+**Semilla.** Todo lo aleatorio (partición, modelos, validación cruzada, bootstrap y permutaciones) usa la semilla `blade_runner = 2049`, definida en `representaciones.py`. Las evaluaciones v1 y v2 usaron la semilla 43 y la v3, la 2029.
 
 ## Estructura
 
@@ -64,7 +64,7 @@ evaluacion.py         P1 y P2, evaluación final en test
 eda.ipynb             análisis exploratorio
 analisis_final.ipynb  matrices de confusión, curvas ROC y PR, y análisis de errores en test
 particiones/          train.csv, val.csv, test.csv
-resultados/           CSV de cada etapa (v1/ y v2/: evaluaciones anteriores en test)
+resultados/           CSV de cada etapa (v1/, v2/ y v3/: evaluaciones anteriores en test)
 ```
 
 El orden de ejecución, las decisiones de cada etapa y los resultados están en `pipeline.md`. El vector preentrenado `cc.zh.300.vec` (FastText de Common Crawl) se descarga aparte y no está en el repositorio.
@@ -75,7 +75,7 @@ El orden de ejecución, las decisiones de cada etapa y los resultados están en 
 - Las clases vienen de fuentes distintas, por lo que hay diferencias de captura que no dependen del contenido (el U+200B, términos de plataforma). Se controlan en `robustez.py`.
 - La partición es aleatoria porque los CSV no traen fecha; puede haber fuga temporal.
 - Los datos de 2012 a 2017 podrían no reflejar los criterios de censura actuales.
-- El conjunto de test se evaluó tres veces, la última con otra partición por el cambio de semilla (ver «Uso de test» en `pipeline.md`). Entre particiones, el F1 macro de un mismo modelo cambia hasta 0.05.
+- El conjunto de test se evaluó cuatro veces; las dos últimas, con otras particiones por los cambios de semilla (ver «Uso de test» en `pipeline.md`). Entre particiones, el F1 macro en test de un mismo modelo cambia hasta 0.06, y el p-valor de McNemar entre el mejor modelo disperso y el mejor denso, entre 0.023 y 0.058.
 - Los resultados no se extienden a otros temas ni a otras plataformas: al dejar un tema fuera del entrenamiento, el desempeño cae mucho.
 - Los textos pertenecen a personas reales: los usuarios se anonimizan y no se publican identificadores.
 - El sistema es un instrumento de análisis; no se propone como herramienta de filtrado o vigilancia.

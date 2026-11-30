@@ -186,10 +186,13 @@ if __name__ == '__main__':
     print('\n== F1 macro con y sin eufemismos ==')
     print(eufemismos.to_string(index = False))
 
-    # McNemar: mejor disperso contra mejor denso (P2), elegidos por F1 en val, no en test
-    por_val = metricas.sort_values('f1_macro_val', ascending = False)
-    mejor = {f: por_val[por_val['modelo'].str.startswith(f + ':')].iloc[0]['modelo']
-             for f in ['dispersa', 'densa'] if por_val['modelo'].str.startswith(f + ':').any()}
+    # McNemar: mejor disperso contra mejor denso (P2), elegidos por F1 en val, no en test.
+    # Se usa la tabla de val sin el redondeo a 3 decimales de metricas: con el redondeo,
+    # dos modelos casi empatados en val se desempataban de forma arbitraria.
+    por_val = elegidos.sort_values('f1_macro_val', ascending = False, kind = 'mergesort')
+    por_val = por_val.assign(modelo = por_val['familia'] + ':' + por_val['modelo'] + ':' + por_val['representacion'])
+    mejor = {f: por_val[por_val['familia'] == f].iloc[0]['modelo']
+             for f in ['dispersa', 'densa'] if (por_val['familia'] == f).any()}
     pruebas = []
 
     if len(mejor) == 2:

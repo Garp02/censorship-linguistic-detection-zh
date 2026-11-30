@@ -1,2 +1,2 @@
 modelo_a,modelo_b,solo_a_acierta,solo_b_acierta,p_valor
-dispersa:lr:silabas,densa:preentrenado:caracteres,35,20,0.0581
+dispersa:lr:silabas,densa:preentrenado:palabras,45,26,0.0319
