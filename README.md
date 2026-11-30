@@ -9,57 +9,78 @@ Autor(es):
 
 Detección y análisis lingüístico de publicaciones censuradas en redes sociales chinas (Sina Weibo). Se trata de un problema de clasificación binaria (censurado / no censurado) acompañado de un análisis de los rasgos léxicos y gramaticales más discriminativos.
 
-El corpus está en chino y el análisis principal se hace sobre el texto chino. Como comparación de control, las publicaciones se traducen automáticamente al inglés con el modelo `Helsinki-NLP/opus-mt-zh-en`, disponible en Hugging Face bajo licencia CC-BY-4.0. La traducción no se usa para el análisis léxico porque pierde términos de censura y nombres propios.
+Todo el análisis se hace directamente sobre el texto chino. Se descartó trabajar con una traducción automática: en una revisión manual de 30 publicaciones traducidas con `Helsinki-NLP/opus-mt-zh-en`, los términos de censura (五毛 se tradujo como "gulls" o "five-moys"), los nombres propios (薄熙来 como "Bo Xi") y los eufemismos (地沟油 como "gutter oil" o "gullible oils") salieron mal traducidos, y son justo los rasgos que interesa estudiar.
 
 ## Objetivos
 
-- Evaluar qué tan bien distinguen los modelos TF-IDF, n-gramas, Naive Bayes y regresión logística frente a representaciones basadas en vectores de palabras (Word2Vec o FastText).
-
+- Evaluar qué tan bien distinguen los modelos clásicos (conteos, TF-IDF, n-gramas, Naive Bayes, regresión logística, SVM lineal y un modelo de lenguaje de n-gramas por clase) frente a representaciones basadas en vectores de palabras (Word2Vec y FastText).
 - Identificar los términos, n-gramas y categorías gramaticales (POS) asociados a cada clase, incluidos los eufemismos y las variantes de evasión.
 - Discutir la validez de la etiqueta "censurado" y las limitaciones del enfoque.
 
 ## Preguntas de investigación
 
 - **P1.** ¿Qué desempeño alcanzan los modelos clásicos en la detección de contenido censurado?
-
-- **P2.** ¿Mejoran los vectores de palabras los resultados frente a las 
-representaciones léxicas dispersas, sobre todo ante eufemismos y homófonos?
-
+- **P2.** ¿Mejoran los vectores de palabras los resultados frente a las representaciones léxicas dispersas, sobre todo ante eufemismos y homófonos?
 - **P3.** ¿Qué términos y categorías gramaticales distinguen a cada clase, y difieren entre subdominios?
 
 ## Datos
 
 | Fuente | Contenido |
 |---|---|
-| Corpus de Ng et al. (2018) | Muestra pequeña para pruebas y comparación; 8 temas en CSV |
+| Corpus de Ng et al. (2018) | 16 CSV: 8 temas, cada uno en versión censurada y no censurada |
 
-**Etiqueta de censura.** La etiqueta proviene de la plataforma (por ejemplo, "permission denied" en WeiboScope), no de anotación propia. Es un indicador indirecto y no una confirmación oficial de censura.
+**Origen.** Las publicaciones son de 2012 a 2017 y se recuperaron por búsqueda de palabra clave sobre ocho escándalos. Las no censuradas vienen de Sina Weibo y las censuradas de FreeWeibo y WeiboScope, que registran las publicaciones eliminadas por Weibo.
 
-**Muestra.** Se usa el corpus completo consolidado de 2,131 publicaciones.
+**Etiqueta de censura.** La etiqueta viene de la fuente (FreeWeibo o WeiboScope), no de anotación propia. Es un indicador indirecto y no una confirmación oficial de censura.
 
-**Traducción.** Se revisó a mano una muestra aleatoria de 30 traducciones. Mostró errores en términos de censura (五毛 se traduce como "gulls" o "five-moys"), nombres propios (薄熙来 como "Bo Xi") y eufemismos (地沟油 como "gutter oil" o "gullible oils"). Por eso el análisis principal se hace sobre el chino. Pendiente revisar homófonos y chino tradicional.
+**Temas y categorías.** El tema sale del nombre de cada archivo (`<tema>-<etiqueta>.csv`) y se agrupa en las cuatro categorías de Ng et al. (2018):
 
-**Dominio.** Las fuentes no traen etiqueta temática. El filtro de dominio político, económico y comercial se aplica con listas de términos en chino y se valida con una muestra anotada por los dos integrantes (kappa de Cohen).
+| Categoría | Temas | Publicaciones | Censuradas |
+|---|---|---|---|
+| Censura y propaganda en internet | censored, fifty-cent | 951 | 446 |
+| Contaminación e inocuidad alimentaria | smog, ditch-oil, melamine, poisonous-milk-powder | 834 | 375 |
+| Bo Xilai | boxilai | 200 | 125 |
+| Abuso en guarderías | kindergarten | 146 | 53 |
 
-**Partición.** Cronológica, no aleatoria, para evitar fuga temporal.
+**Limpieza.** `consolidacion.py` une los 16 CSV, quita el espacio de ancho cero (U+200B) y los espacios de los extremos, elimina textos vacíos, elimina los textos con etiquetas contradictorias y conserva una sola copia de cada duplicado. El corpus consolidado tiene 2,131 publicaciones (46.9 % censuradas). El U+200B aparece en el 60.4 % de las no censuradas y en el 2.2 % de las censuradas, así que se quita del texto y solo se usa como control.
+
+**Partición.** Aleatoria estratificada por clase y tema (70/15/15, semilla 43). `fuga.py --excluir` quitó de val y test 7 casi duplicados de publicaciones de train. Quedan 1,491 / 316 / 317 publicaciones en train / val / test.
+
+## Estructura
+
+```
+consolidacion.py      corpus depurado (corpus_zh.csv)
+particion.py          train / val / test
+representaciones.py   carga y tokenización (módulo común)
+fuga.py               casi duplicados entre particiones
+clasicos.py           P1, modelos dispersos, selección en val
+lenguaje.py           P1, modelo de lenguaje por clase, selección en val
+vectores.py           P2, vectores de palabras, selección en val
+rasgos.py             P3, análisis descriptivo
+robustez.py           controles con validación cruzada en train + val
+evaluacion.py         P1 y P2, evaluación final en test
+eda.ipynb             análisis exploratorio
+particiones/          train.csv, val.csv, test.csv
+resultados/           CSV de cada etapa (v1/: primera evaluación en test)
+```
+
+El orden de ejecución, las decisiones de cada etapa y los resultados están en `pipeline.md`. El vector preentrenado `cc.zh.300.vec` (FastText de Common Crawl) se descarga aparte y no está en el repositorio.
 
 ## Limitaciones y consideraciones éticas
 
-- La etiqueta de censura es una señal de la plataforma; una publicación puede desaparecer por spam, decisión del autor o moderación.
-
-- Los datos de 2012 podrían no reflejar los criterios de censura actuales.
-
-- La traducción automática puede borrar o alterar eufemismos y homófonos. En la revisión de muestra, los términos de censura y los nombres propios salieron mal traducidos, así que la traducción no es base del análisis. El modelo no fue entrenado con texto de redes sociales, por lo que su calidad en este dominio debe verificarse.
-
-- Los resultados no se extienden a otros temas ni a otras plataformas.
-
+- La etiqueta de censura es una señal de la fuente; una publicación puede desaparecer por spam, decisión del autor o moderación.
+- Las clases vienen de fuentes distintas, por lo que hay diferencias de captura que no dependen del contenido (el U+200B, términos de plataforma). Se controlan en `robustez.py`.
+- La partición es aleatoria porque los CSV no traen fecha; puede haber fuga temporal.
+- Los datos de 2012 a 2017 podrían no reflejar los criterios de censura actuales.
+- El conjunto de test se evaluó dos veces (ver «Uso de test» en `pipeline.md`).
+- Los resultados no se extienden a otros temas ni a otras plataformas: al dejar un tema fuera del entrenamiento, el desempeño cae mucho.
 - Los textos pertenecen a personas reales: los usuarios se anonimizan y no se publican identificadores.
-
 - El sistema es un instrumento de análisis; no se propone como herramienta de filtrado o vigilancia.
 
 ## Referencias
 
 - Bamman, D., O'Connor, B., & Smith, N. A. (2012). Censorship and deletion practices in Chinese social media. *First Monday*, 17(3).
+- Fu, K., Chan, C. H., & Chau, M. (2013). Assessing censorship on microblogs in China. *IEEE Internet Computing*, 17(3), 42–50.
 - King, G., Pan, J., & Roberts, M. E. (2013). How censorship in China allows government criticism but silences collective expression. *American Political Science Review*, 107(2), 326–343.
 - Ng, K. Y., Feldman, A., Peng, J., & Leberknight, C. (2018). Linguistic characteristics of censorable language on SinaWeibo. *Proceedings of the First Workshop on NLP for Internet Freedom*.
 - Arefi, M. N., et al. (2019). Assessing post deletion in Sina Weibo: Multi-modal classification of hot topics. *Proceedings of the Workshop on NLP for Internet Freedom*.
