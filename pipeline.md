@@ -304,6 +304,8 @@ robustez.py           controles con validación cruzada en train + val
 evaluacion.py         P1 y P2, evaluación final en test
 eda.ipynb             análisis exploratorio
 analisis_final.ipynb  matrices de confusión, curvas ROC y PR, y análisis de errores en test
+figuras.py            guarda en img/ las figuras de los dos notebooks
+img/                  figuras en PNG para el reporte y la presentación
 particiones/          train.csv, val.csv, test.csv
 resultados/           CSV de cada etapa (v1/, v2/ y v3/: evaluaciones anteriores en test)
 ```
@@ -322,4 +324,5 @@ python robustez.py
 python evaluacion.py
 jupyter execute --inplace eda.ipynb
 jupyter execute --inplace analisis_final.ipynb
+python figuras.py                          # figuras a img/ (dpi = 200)
 ```
