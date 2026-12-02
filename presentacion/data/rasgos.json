@@ -651,15 +651,15 @@
      "lambda": 3.15
     },
     {
+     "termino": "特色",
+     "lambda": 3.104
+    },
+    {
      "termino": "强拆",
      "lambda": 3.104
     },
     {
      "termino": "宪政",
-     "lambda": 3.104
-    },
-    {
-     "termino": "特色",
      "lambda": 3.104
     },
     {
@@ -671,19 +671,19 @@
      "lambda": 2.893
     },
     {
-     "termino": "主席",
-     "lambda": 2.832
-    },
-    {
      "termino": "钓鱼岛",
      "lambda": 2.832
     },
     {
-     "termino": "蛤蟆",
+     "termino": "主席",
+     "lambda": 2.832
+    },
+    {
+     "termino": "颠覆",
      "lambda": 2.698
     },
     {
-     "termino": "中南海",
+     "termino": "蛤蟆",
      "lambda": 2.698
     },
     {
@@ -691,7 +691,7 @@
      "lambda": 2.698
     },
     {
-     "termino": "颠覆",
+     "termino": "中南海",
      "lambda": 2.698
     },
     {
@@ -723,7 +723,7 @@
      "lambda": 2.457
     },
     {
-     "termino": "十年",
+     "termino": "谷歌",
      "lambda": 2.457
     }
    ],
@@ -745,23 +745,15 @@
      "lambda": -2.506
     },
     {
-     "termino": "没事",
-     "lambda": -2.425
-    },
-    {
      "termino": "报案",
      "lambda": -2.425
     },
     {
-     "termino": "油条",
-     "lambda": -2.338
+     "termino": "没事",
+     "lambda": -2.425
     },
     {
      "termino": "事件调查",
-     "lambda": -2.338
-    },
-    {
-     "termino": "检查",
      "lambda": -2.338
     },
     {
@@ -769,7 +761,15 @@
      "lambda": -2.338
     },
     {
-     "termino": "外面",
+     "termino": "检查",
+     "lambda": -2.338
+    },
+    {
+     "termino": "油条",
+     "lambda": -2.338
+    },
+    {
+     "termino": "从来不",
      "lambda": -2.243
     },
     {
@@ -777,7 +777,7 @@
      "lambda": -2.243
     },
     {
-     "termino": "舒服",
+     "termino": "外面",
      "lambda": -2.243
     },
     {
@@ -789,7 +789,7 @@
      "lambda": -2.243
     },
     {
-     "termino": "从来不",
+     "termino": "舒服",
      "lambda": -2.243
     },
     {
@@ -801,7 +801,7 @@
      "lambda": -2.138
     },
     {
-     "termino": "标价",
+     "termino": "收钱",
      "lambda": -2.138
     },
     {
@@ -833,11 +833,11 @@
      "lambda": 2.341
     },
     {
-     "termino": "服务",
+     "termino": "证据",
      "lambda": 2.297
     },
     {
-     "termino": "证据",
+     "termino": "服务",
      "lambda": 2.297
     },
     {
@@ -849,7 +849,7 @@
      "lambda": 2.096
     },
     {
-     "termino": "反",
+     "termino": "文革",
      "lambda": 2.096
     },
     {
@@ -857,12 +857,8 @@
      "lambda": 2.096
     },
     {
-     "termino": "文革",
+     "termino": "反",
      "lambda": 2.096
-    },
-    {
-     "termino": "打黑",
-     "lambda": 1.978
     },
     {
      "termino": "错",
@@ -873,23 +869,27 @@
      "lambda": 1.978
     },
     {
-     "termino": "已经",
+     "termino": "打黑",
+     "lambda": 1.978
+    },
+    {
+     "termino": "难道",
      "lambda": 1.845
     },
     {
-     "termino": "冤案",
+     "termino": "那",
      "lambda": 1.845
     },
     {
-     "termino": "唱红",
-     "lambda": 1.845
-    },
-    {
-     "termino": "只有",
+     "termino": "老百姓",
      "lambda": 1.845
     },
     {
      "termino": "才能",
+     "lambda": 1.845
+    },
+    {
+     "termino": "已经",
      "lambda": 1.845
     }
    ],
@@ -907,19 +907,19 @@
      "lambda": -2.299
     },
     {
-     "termino": "谣言",
-     "lambda": -2.181
-    },
-    {
      "termino": "基地",
      "lambda": -2.181
     },
     {
-     "termino": "这些",
+     "termino": "欧元",
      "lambda": -2.181
     },
     {
-     "termino": "欧元",
+     "termino": "谣言",
+     "lambda": -2.181
+    },
+    {
+     "termino": "这些",
      "lambda": -2.181
     },
     {
@@ -931,23 +931,7 @@
      "lambda": -2.047
     },
     {
-     "termino": "目前",
-     "lambda": -1.893
-    },
-    {
-     "termino": "审判长",
-     "lambda": -1.893
-    },
-    {
-     "termino": "案一审",
-     "lambda": -1.893
-    },
-    {
-     "termino": "自杀",
-     "lambda": -1.893
-    },
-    {
-     "termino": "平米",
+     "termino": "到底",
      "lambda": -1.893
     },
     {
@@ -955,11 +939,27 @@
      "lambda": -1.893
     },
     {
+     "termino": "审判长",
+     "lambda": -1.893
+    },
+    {
+     "termino": "平米",
+     "lambda": -1.893
+    },
+    {
      "termino": "成为",
      "lambda": -1.893
     },
     {
-     "termino": "到底",
+     "termino": "案一审",
+     "lambda": -1.893
+    },
+    {
+     "termino": "目前",
+     "lambda": -1.893
+    },
+    {
+     "termino": "自杀",
      "lambda": -1.893
     },
     {
@@ -971,7 +971,7 @@
      "lambda": -1.711
     },
     {
-     "termino": "点名",
+     "termino": "三",
      "lambda": -1.711
     }
    ]
@@ -983,7 +983,7 @@
      "lambda": 2.155
     },
     {
-     "termino": "不过",
+     "termino": "老虎",
      "lambda": 1.932
     },
     {
@@ -991,7 +991,7 @@
      "lambda": 1.932
     },
     {
-     "termino": "老虎",
+     "termino": "不过",
      "lambda": 1.932
     },
     {
@@ -1003,11 +1003,11 @@
      "lambda": 1.644
     },
     {
-     "termino": "白色",
+     "termino": "道歉信",
      "lambda": 1.462
     },
     {
-     "termino": "道歉信",
+     "termino": "白色",
      "lambda": 1.462
     },
     {
@@ -1015,19 +1015,15 @@
      "lambda": 1.462
     },
     {
-     "termino": "遭遇",
-     "lambda": 1.239
-    },
-    {
      "termino": "非常",
      "lambda": 1.239
     },
     {
-     "termino": "微博",
+     "termino": "遭遇",
      "lambda": 1.239
     },
     {
-     "termino": "根本",
+     "termino": "连",
      "lambda": 1.239
     },
     {
@@ -1035,11 +1031,11 @@
      "lambda": 1.239
     },
     {
-     "termino": "丑闻",
+     "termino": "根本",
      "lambda": 1.239
     },
     {
-     "termino": "北京市教委",
+     "termino": "微博",
      "lambda": 1.239
     },
     {
@@ -1047,7 +1043,11 @@
      "lambda": 1.239
     },
     {
-     "termino": "连",
+     "termino": "北京市教委",
+     "lambda": 1.239
+    },
+    {
+     "termino": "丑闻",
      "lambda": 1.239
     },
     {
@@ -1077,20 +1077,12 @@
      "lambda": -1.853
     },
     {
-     "termino": "朝阳区教委",
-     "lambda": -1.757
-    },
-    {
      "termino": "政府",
      "lambda": -1.757
     },
     {
-     "termino": "检查",
-     "lambda": -1.652
-    },
-    {
-     "termino": "来",
-     "lambda": -1.652
+     "termino": "朝阳区教委",
+     "lambda": -1.757
     },
     {
      "termino": "事件调查",
@@ -1105,7 +1097,11 @@
      "lambda": -1.652
     },
     {
-     "termino": "针对",
+     "termino": "来",
+     "lambda": -1.652
+    },
+    {
+     "termino": "检查",
      "lambda": -1.652
     },
     {
@@ -1113,23 +1109,19 @@
      "lambda": -1.652
     },
     {
-     "termino": "发现",
+     "termino": "针对",
      "lambda": -1.652
     },
     {
-     "termino": "类似",
-     "lambda": -1.534
+     "termino": "发现",
+     "lambda": -1.652
     },
     {
      "termino": "停职",
      "lambda": -1.534
     },
     {
-     "termino": "这件",
-     "lambda": -1.534
-    },
-    {
-     "termino": "该",
+     "termino": "刘",
      "lambda": -1.534
     },
     {
@@ -1137,7 +1129,15 @@
      "lambda": -1.534
     },
     {
-     "termino": "刘",
+     "termino": "类似",
+     "lambda": -1.534
+    },
+    {
+     "termino": "该",
+     "lambda": -1.534
+    },
+    {
+     "termino": "这件",
      "lambda": -1.534
     }
    ]
@@ -1161,11 +1161,11 @@
      "lambda": 2.632
     },
     {
-     "termino": "习",
+     "termino": "宪政",
      "lambda": 2.552
     },
     {
-     "termino": "宪政",
+     "termino": "习",
      "lambda": 2.552
     },
     {
@@ -1193,7 +1193,7 @@
      "lambda": 2.37
     },
     {
-     "termino": "共产党",
+     "termino": "改革",
      "lambda": 2.37
     },
     {
@@ -1205,23 +1205,23 @@
      "lambda": 2.37
     },
     {
-     "termino": "改革",
+     "termino": "共产党",
      "lambda": 2.37
-    },
-    {
-     "termino": "天朝",
-     "lambda": 2.265
     },
     {
      "termino": "现场",
      "lambda": 2.265
     },
     {
-     "termino": "苏联",
+     "termino": "天朝",
+     "lambda": 2.265
+    },
+    {
+     "termino": "邀请",
      "lambda": 2.147
     },
     {
-     "termino": "特警",
+     "termino": "这帮",
      "lambda": 2.147
     }
    ],
@@ -1243,11 +1243,11 @@
      "lambda": -2.382
     },
     {
-     "termino": "热门",
+     "termino": "整天",
      "lambda": -2.33
     },
     {
-     "termino": "整天",
+     "termino": "热门",
      "lambda": -2.33
     },
     {
@@ -1275,15 +1275,19 @@
      "lambda": -2.073
     },
     {
+     "termino": "从来不",
+     "lambda": -2.012
+    },
+    {
+     "termino": "全民",
+     "lambda": -2.012
+    },
+    {
      "termino": "我家",
      "lambda": -2.012
     },
     {
      "termino": "手机",
-     "lambda": -2.012
-    },
-    {
-     "termino": "全民",
      "lambda": -2.012
     },
     {
@@ -1295,15 +1299,11 @@
      "lambda": -2.012
     },
     {
-     "termino": "从来不",
-     "lambda": -2.012
-    },
-    {
      "termino": "搜",
      "lambda": -1.961
     },
     {
-     "termino": "那种",
+     "termino": "出去",
      "lambda": -1.878
     }
    ]
@@ -1327,15 +1327,15 @@
      "lambda": 2.67
     },
     {
+     "termino": "钓鱼岛",
+     "lambda": 2.67
+    },
+    {
      "termino": "西方",
      "lambda": 2.67
     },
     {
      "termino": "公民",
-     "lambda": 2.67
-    },
-    {
-     "termino": "钓鱼岛",
      "lambda": 2.67
     },
     {
@@ -1355,10 +1355,6 @@
      "lambda": 2.446
     },
     {
-     "termino": "中南海",
-     "lambda": 2.446
-    },
-    {
      "termino": "支持",
      "lambda": 2.446
     },
@@ -1367,16 +1363,12 @@
      "lambda": 2.446
     },
     {
+     "termino": "中南海",
+     "lambda": 2.446
+    },
+    {
      "termino": "忍",
      "lambda": 2.404
-    },
-    {
-     "termino": "哪怕",
-     "lambda": 2.264
-    },
-    {
-     "termino": "十年",
-     "lambda": 2.264
     },
     {
      "termino": "本事",
@@ -1387,7 +1379,15 @@
      "lambda": 2.264
     },
     {
+     "termino": "哪怕",
+     "lambda": 2.264
+    },
+    {
      "termino": "命",
+     "lambda": 2.264
+    },
+    {
+     "termino": "十年",
      "lambda": 2.264
     }
    ],
@@ -1397,15 +1397,15 @@
      "lambda": -2.603
     },
     {
-     "termino": "油条",
-     "lambda": -2.436
-    },
-    {
      "termino": "改",
      "lambda": -2.436
     },
     {
      "termino": "晚安",
+     "lambda": -2.436
+    },
+    {
+     "termino": "油条",
      "lambda": -2.436
     },
     {
@@ -1429,15 +1429,11 @@
      "lambda": -2.118
     },
     {
-     "termino": "空气质量",
+     "termino": "不错",
      "lambda": -1.984
     },
     {
-     "termino": "雨",
-     "lambda": -1.984
-    },
-    {
-     "termino": "掉",
+     "termino": "加",
      "lambda": -1.984
     },
     {
@@ -1445,7 +1441,7 @@
      "lambda": -1.984
     },
     {
-     "termino": "舒服",
+     "termino": "可惜",
      "lambda": -1.984
     },
     {
@@ -1453,23 +1449,27 @@
      "lambda": -1.984
     },
     {
-     "termino": "犯法",
-     "lambda": -1.984
-    },
-    {
-     "termino": "不错",
-     "lambda": -1.984
-    },
-    {
-     "termino": "可惜",
-     "lambda": -1.984
-    },
-    {
-     "termino": "难过",
+     "termino": "掉",
      "lambda": -1.984
     },
     {
      "termino": "火锅",
+     "lambda": -1.984
+    },
+    {
+     "termino": "犯法",
+     "lambda": -1.984
+    },
+    {
+     "termino": "空气质量",
+     "lambda": -1.984
+    },
+    {
+     "termino": "舒服",
+     "lambda": -1.984
+    },
+    {
+     "termino": "难过",
      "lambda": -1.984
     }
    ]
@@ -1492,7 +1492,7 @@
    "k": 100,
    "jaccard_observado": 0.028,
    "azar_media": 0.013,
-   "azar_p95": 0.018
+   "azar_p95": 0.017
   }
  ],
  "sistema": [

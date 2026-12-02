@@ -112,13 +112,15 @@ def main():
     for c, v in esp['robustez']['controles'].items():
         comparar(f'Control: {c}', ctl[c]['f1_media'] if c in ctl else None, v)
 
-    # Dejar un tema fuera: el reporte da el rango 0.44–0.62 para los cuatro temas que menciona
+    # Dejar un tema fuera: el reporte da el rango 0.44–0.62 para los cuatro temas que
+    # menciona (Bo Xilai, guarderías, fifty-cent y smog) y 0.64–0.75 para los otros cuatro
     cuatro = ['boxilai', 'kindergarten', 'fifty-cent', 'smog']
     vals4 = [f['fuera'][m]['f1'] for f in tem['filas'] if f['tema'] in cuatro for m in tem['modelos']]
-    todos = [f['fuera'][m]['f1'] for f in tem['filas'] for m in tem['modelos']]
+    otros = [f['fuera'][m]['f1'] for f in tem['filas'] if f['tema'] not in cuatro for m in tem['modelos']]
     comparar('Tema fuera: mínimo (4 temas citados)', min(vals4), esp['tema_fuera_rango'][0], 2)
     comparar('Tema fuera: máximo (4 temas citados)', max(vals4), esp['tema_fuera_rango'][1], 2)
-    comparar('Tema fuera: máximo (los 8 temas)', max(todos), esp['tema_fuera_rango'][1], 2)
+    comparar('Tema fuera: mínimo (otros 4 temas)', min(otros), esp['tema_fuera_rango_otros'][0], 2)
+    comparar('Tema fuera: máximo (otros 4 temas)', max(otros), esp['tema_fuera_rango_otros'][1], 2)
 
     # Errores
     for k, v in esp['errores'].items():
