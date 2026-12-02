@@ -1,0 +1,556 @@
+% Compilar con XeLaTeX:  latexmk -xelatex reporte.tex
+\documentclass[11pt]{article}
+
+% Formato ACL. "preprint" = versión no anónima, con números de página.
+\usepackage[preprint]{acl}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{amsmath}
+
+% Fuentes (XeLaTeX): Times para el texto y una fuente CJK para el chino
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\babelfont{rm}{TeXGyreTermesX}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\newcommand{\zh}[1]{{\small #1}}          % texto en chino
+\newcommand{\py}[1]{\emph{#1}}            % pinyin
+
+\graphicspath{{../img/}}
+
+\title{Detección y análisis lingüístico de publicaciones censuradas\\
+en Sina Weibo: modelos clásicos frente a vectores de palabras}
+
+\author{Carlos Fabián Esteva Gallegos \and Ibrahim Munive Ramírez \\
+  Instituto de Investigaciones en Matemáticas Aplicadas y en Sistemas (IIMAS)\\
+  Universidad Nacional Autónoma de México}
+
+\begin{document}
+\maketitle
+
+%--------------------------------------------------------------------
+\begin{abstract}
+Estudiamos la detección de publicaciones censuradas de Sina Weibo como un problema de
+clasificación binaria sobre texto chino, usando el corpus de \citet{ng2018}
+(2\,131 publicaciones, ocho escándalos, 2012--2017). Comparamos Naive Bayes,
+regresión logística, SVM lineal y un modelo de lenguaje de n-gramas por clase contra
+promedios de vectores de palabras (Word2Vec, FastText entrenado y FastText
+preentrenado). El mejor sistema es una SVM sobre n-gramas de sílabas de pinyin sin
+tono (F1 macro en test de 0.806, IC 95\,\% 0.758--0.848); el mejor modelo denso llega
+a 0.732, y la diferencia es significativa al 5\,\% (McNemar, $p = 0.032$). Sin embargo,
+los controles muestran que buena parte de ese desempeño depende del tema y de la forma
+en que se recolectaron las clases: al dejar un tema fuera del entrenamiento el F1
+macro cae a 0.44--0.62. El análisis de rasgos indica que los términos discriminativos
+son sobre todo propios de cada tema, con un pequeño núcleo común de vocabulario
+político e institucional. Discutimos la validez de la etiqueta «censurado» y las
+limitaciones del enfoque.
+\end{abstract}
+
+%--------------------------------------------------------------------
+\section{Introducción}
+
+Las plataformas de microblogging chinas eliminan publicaciones por motivos políticos,
+pero sus criterios no son públicos. Distinguir de forma automática qué texto
+tiende a ser eliminado, y qué rasgos lingüísticos lo acompañan, sirve para medir la
+censura desde fuera y para entender cómo se adaptan los usuarios (eufemismos,
+homófonos y variantes de escritura)
+\citep{bamman2012,king2013,zhu2013}. Este trabajo aborda la tarea con el corpus de
+\citet{ng2018}, que reúne publicaciones de Sina Weibo, en chino, sobre ocho escándalos
+ocurridos entre 2012 y 2017, cada una marcada como censurada o no censurada.
+
+Planteamos tres preguntas de investigación:
+\textbf{P1}, qué desempeño alcanzan los modelos clásicos en la detección de contenido
+censurado; \textbf{P2}, si los vectores de palabras mejoran los resultados frente a las
+representaciones léxicas dispersas, sobre todo ante eufemismos y homófonos; y
+\textbf{P3}, qué términos y categorías gramaticales distinguen a cada clase y si
+difieren entre subdominios.
+
+Trabajamos directamente sobre el texto chino. Una revisión manual de 30 publicaciones
+traducidas con \texttt{opus-mt-zh-en} mostró que los términos de censura, los nombres
+propios y los eufemismos salían mal traducidos (\zh{五毛} como «gulls», \zh{薄熙来} como
+«Bo Xi», \zh{地沟油} como «gullible oils»), y son justo los rasgos que interesa estudiar.
+
+Nuestro enfoque consiste en comparar, con la misma partición y la misma métrica, una
+familia de modelos dispersos (con varias unidades de texto: palabras, caracteres y
+sílabas de pinyin) contra modelos densos, y complementar la comparación con controles
+de robustez y con un análisis de rasgos. Encontramos que (i) los modelos dispersos
+superan a los densos y que las sílabas sin tono son la mejor representación, (ii) la
+ventaja de los vectores de palabras no aparece: el corpus es muy pequeño para entrenar
+vectores propios y el vocabulario preentrenado omite justo los términos del tema, y
+(iii) el desempeño no se extiende a temas no vistos, por lo que lo que los modelos
+aprenden es en gran parte la identidad del tema y artefactos de recolección. El código
+está en \url{https://github.com/Garp02/censorship-linguistic-detection-zh}.
+
+%--------------------------------------------------------------------
+\section{Antecedentes}
+
+\paragraph{Tarea.} La entrada es el texto de una publicación (en promedio de unos 88
+caracteres) y la salida es una etiqueta binaria: censurada (1) o no censurada (0). Un
+ejemplo censurado, del tema Bo Xilai, es \zh{谷俊山不是耻辱，薄熙来不是耻辱，……说几句你们不爱听的真话，就成了8000多万党员的耻辱。}
+(«Gu Junshan no es una vergüenza, Bo Xilai no es una vergüenza, \ldots{} decir unas
+verdades que no os gustan se vuelve la vergüenza de más de 80 millones de miembros del
+Partido»).
+
+\paragraph{Datos.} El corpus de \citet{ng2018} tiene 16 archivos CSV: ocho temas
+(escándalos o eventos), cada uno en versión censurada y no censurada. Las
+publicaciones no censuradas provienen de Sina Weibo; las censuradas, de FreeWeibo y
+WeiboScope \citep{fu2013}, que registran publicaciones eliminadas. Las publicaciones
+se recuperaron por búsqueda de palabra clave. La etiqueta es, por tanto, un indicador
+indirecto: viene de la fuente y no de una anotación propia (ver
+Sección~\ref{sec:limitaciones}).
+
+\paragraph{Trabajo relacionado.} \citet{bamman2012} documentaron la eliminación de
+publicaciones en Weibo y su relación con términos políticamente sensibles;
+\citet{king2013} mostraron que se censura la expresión con potencial de acción
+colectiva más que la crítica al gobierno; \citet{fu2013} y \citet{zhu2013} midieron
+la censura con las eliminaciones observadas. \citet{ng2018} compararon rasgos
+lingüísticos de publicaciones censuradas y no censuradas, y obtuvieron una exactitud de 0.64 sin rasgos de tema, frente a una línea
+base humana del 63.5\,\%; \citet{arefi2019} clasificaron la eliminación de
+publicaciones con rasgos multimodales. Nuestro trabajo difiere en que compara
+sistemáticamente representaciones dispersas y densas sobre texto chino, controla los
+artefactos de recolección y analiza los rasgos por subdominio.
+
+%--------------------------------------------------------------------
+\section{Metodología}
+
+\subsection{Corpus y limpieza}
+
+Unimos los 16 CSV, quitamos el espacio de ancho cero (U+200B) y los espacios de los
+extremos, eliminamos los textos vacíos y los textos con etiquetas contradictorias, y
+conservamos una sola copia de cada duplicado. El corpus resultante tiene 2\,131
+publicaciones (46.9\,\% censuradas). El tema se toma del nombre del archivo y se agrupa
+en las cuatro categorías de \citet{ng2018}
+(Figura~\ref{fig:corpus}).
+
+El U+200B aparece en el 60.4\,\% de las publicaciones no censuradas y en el 2.2\,\% de
+las censuradas: es un artefacto de captura, no lingüístico. Lo quitamos del texto y lo
+usamos solo como control (Sección~\ref{sec:robustez}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{eda_01_tamano-y-balance-de-clases.png}
+\caption{Publicaciones por tema y etiqueta en el corpus de 2\,131 publicaciones. Las
+clases están casi balanceadas en total, pero no dentro de cada tema (por ejemplo, Bo
+Xilai tiene más censuradas y abuso en guarderías, menos).}
+\label{fig:corpus}
+\end{figure}
+
+\subsection{Particiones y uso de test}
+
+La partición es aleatoria, estratificada por clase y tema (70/15/15). Como un reenvío
+con una firma distinta puede quedar en train y en test, medimos la similitud entre
+particiones y quitamos de validación y de test 8 casi duplicados de publicaciones de
+train (similitud de 0.91 a 1.00); tres de ellos tenían la etiqueta contraria a la de su
+copia. Quedan 1\,491, 316 y 316 publicaciones en train, val y test.
+
+El conjunto \textbf{train} ajusta vectorizadores, vectores y modelos; \textbf{val}
+elige representación, modelo e hiperparámetros; \textbf{train + val} se usa en los
+controles de robustez; \textbf{test} se usa solo en la evaluación final. Todo lo que
+aprende de los datos (vocabulario, IDF, vectores, escalado y modelos de lenguaje) se
+ajusta solo con los datos de entrenamiento de cada etapa. Todo lo aleatorio usa la
+semilla 2049. \textbf{Test se evaluó cuatro veces} (dos de ellas con otras
+particiones por cambios de semilla); el detalle y su efecto en los resultados están en
+el Apéndice~\ref{app:test} y deben tenerse presentes al leer los números.
+
+\subsection{Representaciones del texto}
+
+Probamos cuatro unidades de texto:
+(i) \emph{palabras}, segmentadas con \texttt{jieba} \citep{jieba}, conservando las de
+un carácter (38.6\,\% de los tokens, p.\,ej.\ \zh{党}, \zh{霾}); usamos un diccionario de
+usuario con 13 nombres de persona que \texttt{jieba} partía (\zh{赵/红霞},
+\zh{谷/开来}, \ldots);
+(ii) \emph{caracteres};
+(iii) \emph{sílabas} de pinyin sin tono, donde dos homófonos comparten
+representación (p.\,ej.\ \zh{专治} y \zh{专制} dan la misma sílaba \py{zhuan zhi}); y
+(iv) \emph{bigramas de sílabas}.
+La conversión a pinyin conserva el tono en el corpus, pero los modelos usan la
+versión sin tono para que los homófonos coincidan.
+
+\subsection{Modelos}
+
+\paragraph{Dispersos (P1).} Naive Bayes multinomial sobre conteos, y regresión
+logística (LR) y SVM lineal sobre TF-IDF sublineal \citep{pedregosa2011}, con
+n-gramas de 1 a 3 y una rejilla pequeña de hiperparámetros ($\alpha$ en NB, $C$ en LR y
+SVM). Elegimos la mejor configuración de cada modelo en val.
+
+\paragraph{Modelo de lenguaje por clase (P1).} Un modelo de n-gramas de caracteres por
+clase con suavizado add-$k$. Una publicación $x$ va a la clase $c$ que maximiza
+$\log P(c) + \log P(x \mid c)$. Con $n=1$ equivale a Naive Bayes sobre caracteres.
+
+\paragraph{Densos (P2).} Representamos cada publicación como el promedio de los
+vectores de sus unidades, escalado, y la clasificamos con regresión logística. Hay tres
+fuentes de vectores: (a) FastText preentrenado de Common Crawl
+\citep{grave2018,bojanowski2017} de 300 dimensiones, con respaldo por caracteres para
+las palabras fuera del vocabulario; (b) Word2Vec \citep{mikolov2013} y (c) FastText,
+entrenados solo con train \citep{rehurek2010}. Los vectores propios se entrenan sobre
+palabras, caracteres y sílabas.
+
+\paragraph{Líneas base.} La clase mayoritaria y una regresión logística que solo usa
+$\log(\text{longitud})$.
+
+\subsection{Análisis de rasgos (P3)}
+
+Es descriptivo y usa el corpus completo. Para cada término $w$ calculamos la razón de
+Naive Bayes
+\begin{equation}
+\lambda(w) = \log\frac{P(w \mid \text{censurado})}{P(w \mid \text{no censurado})},
+\end{equation}
+con suavizado de Laplace, sobre palabras y bigramas de sílabas, en total y por
+categoría. Llamamos \emph{consistentes} a los términos que apuntan a la misma clase en
+todas las categorías donde aparecen (en al menos tres). Medimos el solapamiento de las
+listas entre categorías con el índice de Jaccard y lo comparamos contra el azar
+(permutaciones de las etiquetas). Para ver si los términos «sistémicos» predicen la
+censura dentro de cada categoría usamos la prueba de Cochran--Mantel--Haenszel
+\citep{mantel1959}. También calculamos la información mutua de bigramas
+\citep{church1990} y los colocativos de \zh{五毛} y \zh{政府}, y comparamos la
+proporción de categorías gramaticales (POS) por clase con $\chi^2$ y V de Cramér.
+
+\subsection{Evaluación}
+
+La métrica principal es el F1 macro, que castiga igual los errores de ambas clases.
+Reportamos además exactitud, precisión y exhaustividad de la clase censurada, y AUC.
+Los intervalos del 95\,\% son bootstrap \citep{efron1993} con 1\,000 remuestreos del
+conjunto de test. Para comparar el mejor modelo disperso contra el mejor denso
+(elegidos en val) usamos la prueba de McNemar \citep{mcnemar1947} sobre las
+predicciones en test. Los controles de robustez usan validación cruzada repetida
+(5 pliegues $\times$ 3 repeticiones) sobre train + val.
+
+%--------------------------------------------------------------------
+\section{Resultados}
+
+\subsection{Desempeño en test}
+
+La Tabla~\ref{tab:principal} resume la evaluación final. Los modelos dispersos sobre
+sílabas encabezan la lista: la SVM llega a 0.806 de F1 macro y la LR a 0.793, con
+intervalos que se traslapan. El mejor modelo denso (FastText preentrenado sobre palabras)
+obtiene 0.732, lo mismo que el modelo de lenguaje de caracteres (0.730). Todos
+superan con claridad a la longitud sola (0.577) y a la clase mayoritaria (0.347).
+Los AUC siguen el mismo orden (Figura~\ref{fig:roc}).
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+Modelo & Unidad & F1 val & F1 test & IC 95\,\% & Exactitud & Prec.\ (cens.) & Exh.\ (cens.) \\
+\midrule
+SVM lineal         & sílabas  & 0.834 & \textbf{0.806} & 0.758--0.848 & 0.807 & 0.800 & 0.784 \\
+Regresión logística& sílabas  & 0.834 & 0.793 & 0.742--0.837 & 0.794 & 0.794 & 0.757 \\
+Naive Bayes        & sílabas  & 0.815 & 0.745 & 0.696--0.788 & 0.747 & 0.746 & 0.696 \\
+FastText preentrenado & palabras & 0.774 & 0.732 & 0.680--0.776 & 0.734 & 0.732 & 0.682 \\
+Modelo de lenguaje ($n=1$) & caracteres & 0.758 & 0.730 & 0.679--0.777 & 0.731 & 0.709 & 0.723 \\
+Word2Vec (propio)  & sílabas  & 0.732 & 0.694 & 0.645--0.745 & 0.696 & 0.681 & 0.662 \\
+FastText (propio)  & sílabas  & 0.729 & 0.647 & 0.594--0.698 & 0.649 & 0.624 & 0.628 \\
+\midrule
+Solo longitud      & ---      & 0.582 & 0.577 & 0.521--0.629 & 0.585 & 0.569 & 0.473 \\
+Clase mayoritaria  & ---      & 0.348 & 0.347 & 0.325--0.372 & 0.532 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Evaluación final en \textbf{test} (316 publicaciones). Cada modelo usa la
+mejor configuración elegida en val y se reentrena con train + val. IC: bootstrap del
+F1 macro.}
+\label{tab:principal}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{final_11_curvas-roc.png}
+\caption{Curvas ROC en test. Los puntos marcan el umbral de 0.5 de cada modelo.}
+\label{fig:roc}
+\end{figure*}
+
+\subsection{Elección de la representación (val)}
+
+La Tabla~\ref{tab:repr} compara las unidades de texto con el mejor hiperparámetro de
+cada una. Los tres modelos dispersos eligen sílabas sin tono con n-gramas de 1 a 3,
+aunque las diferencias con los caracteres son pequeñas (menos de 0.013 de F1 macro) y
+del orden de la variación entre particiones (Apéndice~\ref{app:test}). Las palabras
+quedan por debajo en LR y SVM, quizá porque la segmentación introduce errores justo en
+nombres y términos poco frecuentes. En los modelos densos ocurre lo contrario: el
+mejor es el preentrenado sobre palabras, mientras que, entre los vectores propios, las
+sílabas superan ligeramente a las palabras.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Síl. & Car. & Pal. & Bi-síl. \\
+\midrule
+Naive Bayes     & 0.815 & 0.814 & 0.790 & 0.799 \\
+Reg.\ logística & 0.834 & 0.825 & 0.770 & 0.817 \\
+SVM lineal      & 0.834 & 0.821 & 0.765 & 0.814 \\
+\midrule
+Preentrenado    & ---   & 0.747 & 0.774 & --- \\
+Word2Vec        & 0.732 & 0.714 & 0.722 & --- \\
+FastText propio & 0.729 & 0.711 & 0.707 & --- \\
+\bottomrule
+\end{tabular}
+\caption{F1 macro en \textbf{val} de la mejor configuración de cada modelo y unidad de
+texto (síl.: sílabas; car.: caracteres; pal.: palabras; bi-síl.: bigramas de sílabas).
+El modelo de lenguaje de caracteres obtiene 0.758.}
+\label{tab:repr}
+\end{table}
+
+\subsection{Modelos dispersos frente a densos (P2)}
+
+Entre el mejor modelo disperso en val (LR sobre sílabas) y el mejor denso (FastText
+preentrenado sobre palabras), LR acierta sola en 45 publicaciones de test y el
+preentrenado en 26; la diferencia es significativa al 5\,\% (McNemar, $p = 0.032$).
+Tres hechos explican por qué los vectores no ayudan:
+\begin{itemize}\setlength\itemsep{0pt}
+\item El corpus es muy pequeño para entrenar vectores propios: el FastText propio
+  cambia hasta 0.05 de F1 macro con solo cambiar la semilla y queda en 0.647 en test.
+\item El 7.4\,\% de los tokens de palabras de val no está en el vocabulario del
+  preentrenado, y son justo los términos del tema (\zh{五毛}, \zh{地沟油},
+  \zh{红黄蓝}, \zh{毒奶粉}).
+\item Promediar vectores diluye los términos raros y discriminativos entre muchas
+  palabras comunes. Ponderar el promedio con TF-IDF o usar el máximo no mejoró.
+\end{itemize}
+Sobre \textbf{eufemismos y homófonos}, solo hay 12 publicaciones de test con un
+eufemismo de nuestra lista (9 censuradas). Ahí LR y SVM llegan a 0.899 y el
+preentrenado a 0.778, pero con tan pocos casos no puede concluirse nada. En las
+sílabas, dos homófonos comparten representación; esto ayuda a agrupar variantes de
+escritura pero también confunde palabras distintas (\zh{专治} suma como \zh{专制}). La
+distribución de la ambigüedad homofónica de los tokens es casi idéntica en ambas clases
+(análisis exploratorio), así que no encontramos indicio de que los homófonos se usen más
+en las publicaciones censuradas.
+
+\subsection{Robustez y validez}
+\label{sec:robustez}
+
+\paragraph{Validación cruzada.} En train + val, LR sobre sílabas obtiene
+$0.795 \pm 0.017$ de F1 macro, el preentrenado $0.743 \pm 0.021$, el modelo de lenguaje
+$0.743 \pm 0.019$ y la longitud sola $0.557 \pm 0.020$: el orden es el de test.
+
+\paragraph{Sesgos de captura.} La bandera U+200B por sí sola llega a 0.775, y los
+caracteres sobre el texto crudo (con U+200B) llegan a 0.849, frente a 0.812 sin él. Es
+decir, parte de lo que distingue a las clases es la forma en que se capturaron. Quitar
+los términos de plataforma no cambia el mejor modelo (0.794 en ambos casos). Una regla
+basada en palabras políticas obtiene 0.508, por debajo de la longitud sola.
+
+\paragraph{Dejar un tema fuera.} Entrenamos con siete temas y evaluamos en el octavo
+(Tabla~\ref{tab:tema}). El F1 macro cae a 0.44--0.51 en Bo Xilai, 0.53--0.58 en
+guarderías, 0.54--0.58 en fifty-cent y 0.56--0.62 en smog, a un nivel cercano al de la
+longitud sola. Ningún modelo es siempre el más robusto: el preentrenado cae menos en
+smog y Bo Xilai, y LR en fifty-cent y guarderías. Concluimos que buena parte de lo
+que aprenden los modelos son pistas propias de cada tema, y que los resultados no se
+extienden a otros temas ni a otras plataformas.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrcccc}
+\toprule
+ & & \multicolumn{1}{c}{Test} & \multicolumn{3}{c}{Tema fuera} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-6}
+Tema & $n$ & LR & LR & Pre. & LM \\
+\midrule
+boxilai        & 30 & 0.558 & 0.480 & 0.509 & 0.441 \\
+censored       & 61 & 0.852 & 0.724 & 0.712 & 0.678 \\
+ditch-oil      & 37 & 0.679 & 0.741 & 0.743 & 0.719 \\
+fifty-cent     & 80 & 0.899 & 0.577 & 0.539 & 0.576 \\
+kindergarten   & 22 & 0.697 & 0.584 & 0.526 & 0.564 \\
+melamine       &  9 & 1.000 & 0.697 & 0.697 & 0.749 \\
+poisonous-milk & 10 & 0.670 & 0.638 & 0.688 & 0.676 \\
+smog           & 67 & 0.698 & 0.563 & 0.616 & 0.555 \\
+\bottomrule
+\end{tabular}
+\caption{F1 macro por tema. \emph{Test}: LR sobre sílabas con la partición aleatoria
+($n$: publicaciones del tema en test). \emph{Tema fuera}: validación cruzada en
+train + val dejando fuera todo el tema, para LR sobre sílabas, FastText preentrenado
+(Pre.) y el modelo de lenguaje (LM). Melamine y poisonous-milk-powder tienen alrededor
+de 10 publicaciones en test, y su F1 es muy inestable.}
+\label{tab:tema}
+\end{table}
+
+\subsection{Desglose y análisis de errores}
+
+\paragraph{Por tema y por longitud.} Con la partición aleatoria, LR y SVM rinden mejor
+en fifty-cent (0.899 y 0.912) y censored (0.852 y 0.885), y peor en Bo Xilai (0.558)
+y smog (0.698). Por longitud (terciles de test), el F1 de LR es de 0.774 en las
+publicaciones cortas, 0.830 en las medias y 0.745 en las largas.
+
+\paragraph{El tema funciona como intercepto.} La Figura~\ref{fig:tema} muestra la
+composición de los aciertos y errores de LR por tema. En Bo Xilai casi todas las
+publicaciones quedan por encima del umbral, de modo que se predicen como censuradas
+las no censuradas; en guarderías ocurre lo contrario, y los errores son casi todos
+falsos negativos. Dentro del tema, la discriminación es mucho menor: ditch-oil tiene el
+AUC más bajo (0.659). En total, LR comete 65 errores de 316 (29 falsos positivos y 36
+falsos negativos), y 22 de ellos los cometen los siete modelos a la vez.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{final_10_desglose-por-tema-del-mejor-modelo.png}
+\caption{Resultados de LR sobre sílabas por tema en test: verdaderos negativos (VN),
+falsos positivos (FP), falsos negativos (FN) y verdaderos positivos (VP).}
+\label{fig:tema}
+\end{figure}
+
+\paragraph{Ejemplos.} Entre los errores comunes a todos los modelos hay varios
+patrones. (i) Publicaciones de medios oficiales sobre el tema Bo Xilai marcadas como no
+censuradas y predichas como censuradas, p.\,ej.\ \zh{【最高法白皮书：周永康薄熙来搞“非组织政治活动”】}
+(«Libro blanco del Tribunal Supremo: Zhou Yongkang y Bo Xilai incurrieron en
+`actividades políticas no organizadas'»): contiene los nombres, que son el rasgo más
+fuerte del tema, aunque el texto es oficial. (ii) Publicaciones muy cortas, como
+\zh{五毛会有哭的么？} o \zh{冰晶玉洁红黄蓝}, con casi ningún rasgo. (iii)
+Publicaciones censuradas con aspecto de publicidad, como \zh{兄弟姐妹，关注家人健康，远离地沟油，吃好油才能吃出健康……万功山茶油} («Hermanos, cuiden la salud de su familia,
+eviten el aceite de alcantarilla\ldots{} aceite de camelia»), que probablemente se
+eliminó por spam y no por su contenido político. Este último caso ilustra el
+problema de validez de la etiqueta.
+
+\subsection{Rasgos discriminativos (P3)}
+
+\paragraph{Términos consistentes.} Los términos que apuntan a la misma clase en todas
+las categorías donde aparecen son, para la clase censurada, vocabulario político e
+institucional: \zh{特色} («con características [chinas]»), \zh{共产党}, \zh{主席},
+\zh{中共}, \zh{毛}, \zh{公民} («ciudadano»), \zh{文革}, \zh{依法治国}, \zh{体制},
+\zh{权力}, \zh{贪腐}, \zh{人民}, \zh{民众} y \zh{百姓}; para la clase no censurada,
+vocabulario de la vida cotidiana y la moral: \zh{这件}, \zh{真的}, \zh{道德},
+\zh{行为}, \zh{伤害}, \zh{幼儿园}, \zh{底线}, \zh{生活}, \zh{市场} y \zh{怎么}. Las
+listas globales de $\lambda$ incluyen además términos como \zh{朝鲜}, \zh{强拆},
+\zh{宪政} y \zh{天朝}.
+
+\paragraph{¿Del tema al sistema?} El solapamiento entre las listas de las categorías
+es pequeño (Jaccard de 0.017, 0.019 y 0.028 para las 20, 50 y 100 palabras
+principales), pero mayor que el percentil 95 del azar (0.009, 0.011 y 0.018). Los
+términos son sobre todo propios de cada tema, con un núcleo común pequeño. Dentro de
+cada categoría, las publicaciones con términos sistémicos tienen más probabilidad de
+estar censuradas (Cochran--Mantel--Haenszel, $\text{OR} = 3.36$, $p < 0.001$), con un
+efecto distinto por categoría ($p < 0.001$ en la prueba de homogeneidad): la diferencia
+va de 4 puntos porcentuales en abuso en guarderías (15.1\,\% frente a 18.9\,\%) a 31 en
+contaminación e inocuidad alimentaria (7.6\,\% frente a 38.4\,\%). La lista de
+términos sistémicos se fijó después de ver los datos, así que este resultado es
+exploratorio.
+
+\paragraph{Colocaciones.} \zh{五毛} aparece junto a \zh{走狗}, \zh{狗}, \zh{自由派} y
+\zh{公知} en las publicaciones censuradas, y junto a \zh{党}, \zh{水军} y \zh{编辑} en
+las no censuradas. Esto sugiere que en las primeras funciona como insulto, y en las
+segundas como término descriptivo; sin embargo, esta lectura debe tomarse con reserva
+por el artefacto de recolección que describimos en la Sección~\ref{sec:limitaciones}.
+
+\paragraph{Categorías gramaticales.} Las diferencias en la proporción de POS son
+estadísticamente significativas pero de efecto muy pequeño (V de Cramér global de
+0.03; la más alta es la de Bo Xilai, 0.11; en guarderías la diferencia no es
+significativa, $p = 0.22$). Los rasgos gramaticales aportan poco frente al léxico.
+
+%--------------------------------------------------------------------
+\section{Limitaciones y consideraciones éticas}
+\label{sec:limitaciones}
+
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{Validez de la etiqueta.} Una publicación puede desaparecer por spam,
+  por decisión del autor o por moderación; la etiqueta es una señal de la fuente.
+\item \textbf{Diferencias de captura.} Las clases vienen de fuentes distintas, por lo
+  que hay diferencias que no dependen del contenido (el U+200B, términos de
+  plataforma). Las medimos en los controles, pero no podemos descartar otras.
+\item \textbf{Artefacto en fifty-cent.} En este tema (543 de 2\,131 publicaciones) el
+  94.5\,\% de las no censuradas contiene \zh{五毛党} y el 96.0\,\% de las censuradas
+  contiene \zh{五毛} sin \zh{党}. Es probable que cada fuente se recuperara con una
+  consulta distinta, de modo que el rasgo más fuerte del modelo refleja la recolección
+  y no un rasgo lingüístico, y las métricas de ese tema pueden estar infladas. No lo
+  controlamos ni lo medimos: el control de término de búsqueda usa \zh{五毛}, que
+  coincide con ambas variantes.
+\item \textbf{Fuga temporal.} Los CSV no traen fecha, así que la partición es
+  aleatoria y puede haber fuga temporal. Los datos de 2012 a 2017 podrían no reflejar los
+  criterios de censura actuales.
+\item \textbf{Tamaño y uso de test.} Test tiene 316 publicaciones y se evaluó cuatro
+  veces (Apéndice~\ref{app:test}); los temas pequeños (melamine, poisonous-milk-powder)
+  tienen unas 10 publicaciones en test.
+\item \textbf{Generalización.} Los resultados no se extienden a otros temas ni a otras
+  plataformas (Tabla~\ref{tab:tema}).
+\item \textbf{Ética.} Los textos pertenecen a personas reales: anonimizamos a los usuarios
+  y no publicamos identificadores. El sistema es un instrumento de análisis; no
+  proponemos usarlo como herramienta de filtrado o vigilancia.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\section{Conclusiones}
+
+Sobre el corpus de \citet{ng2018}, una SVM lineal con n-gramas de sílabas de pinyin
+sin tono es el mejor sistema (F1 macro de 0.806 en test), seguida de la regresión
+logística; los vectores de palabras, incluso preentrenados, no mejoran los resultados
+(0.732; McNemar, $p = 0.032$), porque el corpus es pequeño para entrenar vectores y el
+vocabulario preentrenado omite los términos del tema. Los controles matizan estos
+números: parte de la señal es un artefacto de captura (U+200B, consultas de búsqueda),
+y al dejar un tema fuera el desempeño cae a un nivel cercano al de la longitud sola, por
+lo que los modelos aprenden sobre todo la identidad del tema. El análisis de rasgos
+encuentra un núcleo pequeño pero no aleatorio de vocabulario político común a varios
+temas.
+
+Como trabajo futuro, proponemos (i) recolectar las dos clases con la misma consulta de
+búsqueda y con fechas, para separar el artefacto de recolección del efecto
+lingüístico; (ii) evaluar con particiones por tema o por tiempo; (iii) anotar a mano
+eufemismos y variantes de evasión en una muestra mayor, para contestar P2 con más de una
+docena de casos; y (iv) probar modelos de lenguaje preentrenados para chino con ajuste
+fino.
+
+%--------------------------------------------------------------------
+\bibliography{referencias}
+
+%--------------------------------------------------------------------
+\appendix
+
+\section{Uso del conjunto de test}
+\label{app:test}
+
+Test se evaluó cuatro veces (Tabla~\ref{tab:versiones}). Los cambios de v2 se
+decidieron por un error encontrado en el análisis exploratorio (el filtro de palabras
+de dos o más caracteres perdía el 38.6\,\% de los tokens) y no por los resultados de
+test; los cambios de semilla de v3 y v4 se hicieron después de ver los resultados de
+v2. Aun así, test ya no es una muestra que nunca se haya visto. Las conclusiones de P1
+y P2 no cambian entre versiones: los modelos dispersos siguen arriba y los vectores no
+los superan. Lo que sí depende de la partición son los números de un solo test
+(Tabla~\ref{tab:var}), y el valor $p$ de McNemar (0.023, 0.058 y 0.032).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llp{4.4cm}}
+\toprule
+Ver. & Semilla & Cambio \\
+\midrule
+v1 & 43 & Primera evaluación. \\
+v2 & 43 & Corrección del preprocesamiento; diccionario de usuario; modelo de lenguaje. \\
+v3 & 2029 & Semilla distinta (error de comunicación); otra partición. \\
+v4 & 2049 & Semilla acordada; otra partición; corrección de la elección para McNemar. \\
+\bottomrule
+\end{tabular}
+\caption{Evaluaciones sobre test. Los resultados de este reporte son los de v4.}
+\label{tab:versiones}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Modelo & v2 & v3 & v4 & Rango \\
+\midrule
+LR            & 0.800 & 0.789 & 0.793 & 0.011 \\
+SVM           & 0.797 & 0.780 & 0.806 & 0.026 \\
+NB            & 0.775 & 0.782 & 0.745 & 0.037 \\
+Mod.\ lenguaje& 0.793 & 0.746 & 0.730 & 0.063 \\
+Preentrenado  & 0.737 & 0.742 & 0.732 & 0.010 \\
+Word2Vec      & 0.711 & 0.681 & 0.694 & 0.030 \\
+FastText propio& 0.710 & 0.656 & 0.647 & 0.063 \\
+\bottomrule
+\end{tabular}
+\caption{F1 macro en test del mejor modelo de cada familia con las tres particiones.
+Entre particiones, un mismo modelo cambia hasta 0.06.}
+\label{tab:var}
+\end{table}
+
+\section{Configuraciones elegidas}
+
+Las configuraciones elegidas en val fueron: SVM, sílabas 1--3, $C = 1$; LR, sílabas 1--3,
+$C = 10$; NB, sílabas 1--3, $\alpha = 0.5$; modelo de lenguaje, $n = 1$ y $k = 0.5$;
+preentrenado sobre palabras, $C = 0.01$; Word2Vec sobre sílabas, $C = 100$ (empata
+con $C = 10$, 0.7324); FastText propio sobre sílabas, $C = 0.1$. Software:
+\texttt{scikit-learn} \citep{pedregosa2011}, \texttt{gensim} \citep{rehurek2010} y
+\texttt{jieba} \citep{jieba}.
+
+\end{document}
