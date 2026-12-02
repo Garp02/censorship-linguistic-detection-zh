@@ -19,6 +19,14 @@
 \newcommand{\zh}[1]{{\small #1}}          % texto en chino
 \newcommand{\py}[1]{\emph{#1}}            % pinyin
 
+% acl.sty escribe «References» a mano; babel no lo traduce
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\thebibliography}{References}{Referencias}{}{\typeout{AVISO: no se pudo traducir References}}
+\patchcmd{\thebibliography}{References}{Referencias}{}{\typeout{AVISO: no se pudo traducir References}}
+\patchcmd{\thebibliography}{References}{Referencias}{}{\typeout{AVISO: no se pudo traducir References}}
+\makeatother
+
 \graphicspath{{../img/}{./}}
 \setlength\titlebox{6.6cm}   % espacio extra para los logotipos
 
@@ -46,14 +54,12 @@ preentrenado). El mejor sistema es una SVM sobre n-gramas de sílabas de pinyin 
 tono (F1 macro en test de 0.806, IC 95\,\% 0.758--0.848); el mejor modelo denso llega
 a 0.732. La diferencia entre el mejor modelo disperso elegido en validación (regresión
 logística sobre sílabas, 0.793 en test) y el mejor denso es significativa al 5\,\%
-(McNemar, $p = 0.032$), aunque con otras particiones $p$ va de 0.023 a 0.058. Sin embargo,
-los controles muestran que buena parte del desempeño depende del tema y de la forma
-en que se recolectaron las clases: al dejar un tema fuera del entrenamiento, el F1
-macro cae a 0.44--0.62 en cuatro de los ocho temas (Bo Xilai, guarderías, fifty-cent y
-smog). El análisis de rasgos indica que los términos discriminativos
-son sobre todo propios de cada tema, con un pequeño núcleo común de vocabulario
-político e institucional. Discutimos la validez de la etiqueta «censurado» y las
-limitaciones del enfoque.
+(McNemar, $p = 0.032$), aunque con otras particiones $p$ va de 0.023 a 0.058. Los
+controles muestran que buena parte del desempeño depende del tema y de cómo se
+recolectaron las clases: al dejar un tema fuera del entrenamiento, el F1 macro cae a
+0.44--0.62 en cuatro de los ocho temas (Bo Xilai, guarderías, fifty-cent y smog). Los
+términos discriminativos son sobre todo propios de cada tema, con un núcleo común
+pequeño de vocabulario político e institucional.
 \end{abstract}
 
 %--------------------------------------------------------------------
@@ -78,18 +84,18 @@ difieren entre subdominios.
 Trabajamos directamente sobre el texto chino. Una revisión manual de 30 publicaciones
 traducidas con \texttt{opus-mt-zh-en} mostró que los términos de censura, los nombres
 propios y los eufemismos salían mal traducidos (\zh{五毛} como «gulls», \zh{薄熙来} como
-«Bo Xi», \zh{地沟油} como «gullible oils»), y son justo los rasgos que interesa estudiar.
+«Bo Xi», \zh{地沟油} como «gullible oils»), y esos son los rasgos que queremos estudiar.
 
-Nuestro enfoque consiste en comparar, con la misma partición y la misma métrica, una
-familia de modelos dispersos (con varias unidades de texto: palabras, caracteres y
-sílabas de pinyin) contra modelos densos, y complementar la comparación con controles
-de robustez y con un análisis de rasgos. Encontramos que (i) los modelos dispersos
-superan a los densos y que las sílabas sin tono son la mejor representación, (ii) la
-ventaja de los vectores de palabras no aparece: el corpus es muy pequeño para entrenar
-vectores propios y el vocabulario preentrenado omite justo los términos del tema, y
-(iii) el desempeño no se extiende a temas no vistos, por lo que lo que los modelos
-aprenden es en gran parte la identidad del tema y artefactos de recolección. El código
-está en \url{https://github.com/Garp02/censorship-linguistic-detection-zh}.
+Comparamos, con la misma partición y la misma métrica, modelos dispersos sobre
+palabras, caracteres y sílabas de pinyin contra modelos densos, y añadimos controles
+de robustez y un análisis de rasgos. Encontramos que (i) los modelos dispersos superan
+a los densos; las sílabas sin tono dan el mejor resultado en val, aunque por poco
+frente a los caracteres; (ii) los vectores de palabras no mejoran los resultados: el
+corpus es pequeño para entrenar vectores propios y al vocabulario preentrenado le
+faltan los términos del tema; y (iii) el desempeño no se extiende a temas no vistos,
+así que los modelos aprenden en gran parte la identidad del tema y artefactos de
+recolección. El código está en
+\url{https://github.com/Garp02/censorship-linguistic-detection-zh}.
 
 %--------------------------------------------------------------------
 \section{Antecedentes}
@@ -98,7 +104,7 @@ está en \url{https://github.com/Garp02/censorship-linguistic-detection-zh}.
 caracteres) y la salida es una etiqueta binaria: censurada (1) o no censurada (0). Un
 ejemplo censurado, del tema Bo Xilai, es \zh{谷俊山不是耻辱，薄熙来不是耻辱，……说几句你们不爱听的真话，就成了8000多万党员的耻辱。}
 («Gu Junshan no es una vergüenza, Bo Xilai no es una vergüenza, \ldots{} decir unas
-verdades que no os gustan se vuelve la vergüenza de más de 80 millones de miembros del
+verdades que no les gustan se vuelve la vergüenza de más de 80 millones de miembros del
 Partido»).
 
 \paragraph{Datos.} El corpus de \citet{ng2018} tiene 16 archivos CSV: ocho temas
@@ -113,12 +119,14 @@ Sección~\ref{sec:limitaciones}).
 publicaciones en Weibo y su relación con términos políticamente sensibles;
 \citet{king2013} mostraron que se censura la expresión con potencial de acción
 colectiva más que la crítica al gobierno; \citet{fu2013} y \citet{zhu2013} midieron
-la censura con las eliminaciones observadas. \citet{ng2018} compararon rasgos
-lingüísticos de publicaciones censuradas y no censuradas, y obtuvieron una exactitud de 0.64 sin rasgos de tema, frente a una línea
-base humana del 63.5\,\%; \citet{arefi2019} clasificaron la eliminación de
-publicaciones con rasgos multimodales. Nuestro trabajo difiere en que compara
-sistemáticamente representaciones dispersas y densas sobre texto chino, controla los
-artefactos de recolección y analiza los rasgos por subdominio.
+la censura con las eliminaciones observadas. \citet{ng2018} clasificaron
+publicaciones censuradas y no censuradas con rasgos lingüísticos, sin rasgos de tema, y
+obtuvieron exactitudes de hasta 0.72 por subcorpus (validación cruzada); su línea base
+humana, medida solo en el subcorpus de Bo Xilai, fue del 63.5\,\%, cerca de la clase
+mayoritaria (0.63). \citet{arefi2019} clasificaron la eliminación de publicaciones con
+rasgos multimodales. A diferencia de estos trabajos, comparamos representaciones
+dispersas y densas sobre texto chino, medimos los artefactos de recolección y
+analizamos los rasgos por subdominio.
 
 %--------------------------------------------------------------------
 \section{Metodología}
@@ -234,8 +242,9 @@ predicciones en test. Los controles de robustez usan validación cruzada repetid
 La Tabla~\ref{tab:principal} resume la evaluación final. Los modelos dispersos sobre
 sílabas encabezan la lista: la SVM llega a 0.806 de F1 macro y la LR a 0.793, con
 intervalos que se traslapan. El mejor modelo denso (FastText preentrenado sobre palabras)
-obtiene 0.732, lo mismo que el modelo de lenguaje de caracteres (0.730). Todos
-superan con claridad a la longitud sola (0.577) y a la clase mayoritaria (0.347).
+obtiene 0.732, casi lo mismo que el modelo de lenguaje de caracteres (0.730). Todos
+superan a la longitud sola (0.577) y a la clase mayoritaria (0.347), aunque el
+intervalo del FastText propio (0.594--0.698) se traslapa con el de la longitud sola.
 Los AUC ordenan a los modelos casi igual que el F1 (Figura~\ref{fig:roc}): la única
 inversión es entre Naive Bayes (F1 0.745, AUC 0.818) y el FastText preentrenado (F1 0.732,
 AUC 0.821).
@@ -261,8 +270,7 @@ Clase mayoritaria  & ---      & 0.348 & 0.347 & 0.325--0.372 & 0.532 & 0.000 & 0
 \end{tabular}
 \caption{Evaluación final en \textbf{test} (316 publicaciones). Cada modelo usa la
 mejor configuración elegida en val y se reentrena con train + val. IC: bootstrap del
-F1 macro. F1 val con 3 decimales, como en \texttt{test\_metricas.csv} (el modelo de
-lenguaje obtiene 0.7585).}
+F1 macro. F1 val redondeado a 3 decimales (el del modelo de lenguaje es 0.7585).}
 \label{tab:principal}
 \end{table*}
 
@@ -281,8 +289,8 @@ La Tabla~\ref{tab:repr} compara las unidades de texto con el mejor hiperparámet
 cada una. Los tres modelos dispersos eligen sílabas sin tono con n-gramas de 1 a 3,
 aunque las diferencias con los caracteres son pequeñas (menos de 0.013 de F1 macro) y
 del orden de la variación entre particiones (Apéndice~\ref{app:test}). Las palabras
-quedan por debajo en LR y SVM, quizá porque la segmentación introduce errores justo en
-nombres y términos poco frecuentes. En los modelos densos ocurre lo contrario: el
+quedan por debajo en LR y SVM, quizá porque la segmentación se equivoca en nombres y
+términos poco frecuentes. En los modelos densos ocurre lo contrario: el
 mejor es el preentrenado sobre palabras, mientras que, entre los vectores propios, las
 sílabas superan ligeramente a las palabras.
 
@@ -313,12 +321,12 @@ El modelo de lenguaje de caracteres obtiene 0.7585.}
 Entre el mejor modelo disperso en val (LR sobre sílabas) y el mejor denso (FastText
 preentrenado sobre palabras), LR acierta sola en 45 publicaciones de test y el
 preentrenado en 26; la diferencia es significativa al 5\,\% (McNemar, $p = 0.032$).
-Tres hechos explican por qué los vectores no ayudan:
+Vemos tres causas probables de que los vectores no ayuden:
 \begin{itemize}\setlength\itemsep{0pt}
 \item El corpus es muy pequeño para entrenar vectores propios: el FastText propio
   cambia hasta 0.05 de F1 macro con solo cambiar la semilla y queda en 0.647 en test.
 \item El 7.4\,\% de los tokens de palabras de val no está en el vocabulario del
-  preentrenado, y son justo los términos del tema (\zh{五毛}, \zh{地沟油},
+  preentrenado, y entre ellos están los términos del tema (\zh{五毛}, \zh{地沟油},
   \zh{红黄蓝}, \zh{毒奶粉}).
 \item Promediar vectores diluye los términos raros y discriminativos entre muchas
   palabras comunes. Ponderar el promedio con TF-IDF o usar el máximo no mejoró.
@@ -347,8 +355,9 @@ basada en palabras políticas obtiene 0.508, por debajo de la longitud sola.
 
 \paragraph{Dejar un tema fuera.} Entrenamos con siete temas y evaluamos en el octavo
 (Tabla~\ref{tab:tema}). El F1 macro cae a 0.44--0.51 en Bo Xilai, 0.53--0.58 en
-guarderías, 0.54--0.58 en fifty-cent y 0.56--0.62 en smog, a un nivel cercano al de la
-longitud sola. Ningún modelo es siempre el más robusto: el preentrenado cae menos en
+guarderías, 0.54--0.58 en fifty-cent y 0.56--0.62 en smog, cerca del 0.557 de la
+longitud sola en validación cruzada (la longitud no se evaluó dejando un tema fuera,
+así que la comparación es aproximada). Ningún modelo es siempre el más robusto: el preentrenado cae menos en
 smog y Bo Xilai, y LR en fifty-cent y guarderías. Concluimos que buena parte de lo
 que aprenden los modelos son pistas propias de cada tema, y que los resultados no se
 extienden a otros temas ni a otras plataformas.
@@ -444,9 +453,9 @@ exploratorio.
 
 \paragraph{Colocaciones.} \zh{五毛} aparece junto a \zh{走狗}, \zh{狗}, \zh{自由派} y
 \zh{公知} en las publicaciones censuradas, y junto a \zh{党}, \zh{水军} y \zh{编辑} en
-las no censuradas. Esto sugiere que en las primeras funciona como insulto, y en las
-segundas como término descriptivo; sin embargo, esta lectura debe tomarse con reserva
-por el artefacto de recolección que describimos en la Sección~\ref{sec:limitaciones}.
+las no censuradas: en las primeras parece funcionar como insulto y en las segundas
+como término descriptivo. Esta lectura es dudosa por el artefacto de recolección de
+la Sección~\ref{sec:limitaciones}.
 
 \paragraph{Categorías gramaticales.} Las diferencias en la proporción de POS son
 estadísticamente significativas pero de efecto muy pequeño (V de Cramér global de
@@ -492,11 +501,11 @@ sin tono es el mejor sistema (F1 macro de 0.806 en test), seguida de la regresi�
 logística (0.793); los vectores de palabras, incluso preentrenados, no mejoran los
 resultados (0.732; McNemar entre la regresión logística, el mejor disperso en
 validación, y el preentrenado: $p = 0.032$, entre 0.023 y 0.058 según la partición), porque el corpus es pequeño para entrenar vectores y el
-vocabulario preentrenado omite los términos del tema. Los controles matizan estos
+vocabulario preentrenado no tiene los términos del tema. Los controles matizan estos
 números: parte de la señal es un artefacto de captura (U+200B, consultas de búsqueda),
-y al dejar fuera Bo Xilai, guarderías, fifty-cent o smog el desempeño cae a un nivel
-cercano al de la longitud sola (0.44--0.62; en los otros cuatro temas queda entre 0.64 y
-0.75), por lo que los modelos aprenden en buena parte la identidad del tema. El análisis de rasgos
+y al dejar fuera Bo Xilai, guarderías, fifty-cent o smog el F1 macro cae a 0.44--0.62,
+cerca de lo que da la longitud sola (en los otros cuatro temas queda entre 0.64 y
+0.75). Los modelos aprenden en buena parte la identidad del tema. El análisis de rasgos
 encuentra un núcleo pequeño pero no aleatorio de vocabulario político común a varios
 temas.
 
@@ -534,7 +543,7 @@ Ver. & Semilla & Cambio \\
 \midrule
 v1 & 43 & Primera evaluación. \\
 v2 & 43 & Corrección del preprocesamiento; diccionario de usuario; modelo de lenguaje. \\
-v3 & 2029 & Semilla distinta (error de comunicación); otra partición. \\
+v3 & 2029 & Semilla distinta por error; otra partición. \\
 v4 & 2049 & Semilla acordada; otra partición; corrección de la elección para McNemar. \\
 \bottomrule
 \end{tabular}

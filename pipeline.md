@@ -236,7 +236,7 @@ python evaluacion.py --bootstrap 1000
 - **Validez:**
   - El control del U+200B y de los términos de plataforma.
   - Los casi duplicados con etiqueta contraria.
-  - La comparación con Ng et al.: 0.64 de exactitud sin rasgos de tema, línea base humana de 63.5 %.
+  - La comparación con Ng et al. (2018): exactitudes de hasta 0.72 por subcorpus con rasgos lingüísticos y sin rasgos de tema (validación cruzada); línea base humana de 63.5 %, medida solo en Bo Xilai, donde la clase mayoritaria da 0.63.
 - **Matrices y curvas (`analisis_final.ipynb`, parte 1):** una matriz de confusión por modelo, curvas ROC y de precisión-exhaustividad de todos los modelos y la tabla de F1 macro, AUC y AP. SVM de sílabas tiene AUC de 0.875 y LR de 0.873; el mejor denso, 0.821.
 - **Análisis de errores (`analisis_final.ipynb`, parte 2):** del mejor modelo en val (LR de sílabas), no del mejor en test. 65 errores de 316 (29 FP y 36 FN). El término de cada tema funciona como intercepto: boxilai queda casi todo arriba del umbral y kindergarten casi todo abajo. Ditch-oil tiene el AUC más bajo dentro del tema (0.659), y 22 de los 65 errores los cometen los 7 modelos. Las sílabas confunden homófonos (专治 suma como 专制).
 - **README:** actualizado (30/11/2026): origen 2012-2017, temas y categorías de Ng et al., partición con semilla `blade_runner` (2049) y `fuga.py --excluir`, traducción descartada y uso de test.
