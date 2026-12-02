@@ -63,7 +63,7 @@ def lambdas(docs, y, min_docs: int = 3) -> pd.Series:
 
 def jaccard_medio(lam_cat: pd.DataFrame, k: int) -> float:
     """Jaccard medio entre categorías de las k palabras con mayor lambda."""
-    tops = {c: set(lam_cat[c].dropna().sort_values().tail(k).index) for c in lam_cat}
+    tops = {c: set(lam_cat[c].dropna().sort_index().sort_values(kind = 'stable').tail(k).index) for c in lam_cat}
 
     return np.mean([len(tops[a] & tops[b]) / len(tops[a] | tops[b]) for a, b in combinations(tops, 2)])
 
@@ -133,7 +133,8 @@ if __name__ == '__main__':
 
         for g, (d, yy, minimo) in grupos.items():
 
-            lam = lambdas(d, yy, minimo).sort_values()
+            # Desempate alfabético: sin él, el orden de los empatados cambia entre ejecuciones
+            lam = lambdas(d, yy, minimo).sort_index().sort_values(kind = 'stable')
 
             if rep == 'palabras' and g != 'todas': lam_cat[g] = lam
 
@@ -158,7 +159,7 @@ if __name__ == '__main__':
     consistentes['categorias'] = presentes.reindex(consistentes.index).values
     consistentes = consistentes.rename_axis('termino').reset_index()
     consistentes['orden'] = consistentes['lambda_media'].abs()
-    consistentes = consistentes.sort_values(['clase', 'orden'], ascending = [True, False]).drop(columns = 'orden')
+    consistentes = consistentes.sort_values(['clase', 'orden', 'termino'], ascending = [True, False, True]).drop(columns = 'orden')
     consistentes['lambda_media'] = consistentes['lambda_media'].round(3)
 
     print('\n== Términos consistentes ==')
@@ -215,12 +216,12 @@ if __name__ == '__main__':
     for c, nombre in [(1, 'censurado'), (0, 'no censurado')]:
 
         d = docs_p[y == c].tolist()
-        mi = informacion_mutua(d).sort_values(ascending = False).head(args.top)
+        mi = informacion_mutua(d).sort_index().sort_values(ascending = False, kind = 'stable').head(args.top)
         coloc += [{'tipo': 'bigrama', 'nodo': '', 'clase': nombre, 'termino': t, 'mi': v} for t, v in mi.items()]
 
         for nodo in NODOS:
 
-            cn = colocativos(nodo, d).sort_values(ascending = False).head(10)
+            cn = colocativos(nodo, d).sort_index().sort_values(ascending = False, kind = 'stable').head(10)
             coloc += [{'tipo': 'colocativo', 'nodo': nodo, 'clase': nombre, 'termino': t, 'mi': v} for t, v in cn.items()]
 
     coloc = pd.DataFrame(coloc)

@@ -71,6 +71,8 @@ reporte/              reporte en formato ACL (reporte.tex, referencias.bib y rep
 presentacion/         presentación interactiva (reveal.js); dibuja sus gráficas desde presentacion/data/, no usa img/
 ```
 
+Las dependencias, con las versiones usadas en la evaluación v4 (Python 3.10), se instalan con `pip install -r requirements.txt`.
+
 El orden de ejecución, las decisiones de cada etapa y los resultados están en `pipeline.md`. El vector preentrenado `cc.zh.300.vec` (FastText de Common Crawl) se descarga aparte y no está en el repositorio.
 
 ## Limitaciones y consideraciones éticas

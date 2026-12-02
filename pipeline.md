@@ -151,7 +151,7 @@ Es descriptivo y usa el corpus completo (las tres particiones, 2123 publicacione
 - **Términos consistentes:** los que apuntan a la misma clase en todas las categorías donde aparecen (al menos 3).
   - Censurado: 特色, 共产党, 主席, 中共, 毛, 公民, 文革, 依法治国, 体制, 权力, 贪腐, 人民, 民众, 百姓.
   - No censurado: 这件, 真的, 道德, 行为, 伤害, 幼儿园, 底线, 生活, 市场, 怎么.
-- **Jaccard contra azar:** el solapamiento de las listas entre categorías es pequeño (0.017 a 0.028), pero mayor que el percentil 95 del azar (0.009 a 0.018). Los términos son sobre todo propios de cada tema, con un núcleo común pequeño.
+- **Jaccard contra azar:** el solapamiento de las listas entre categorías es pequeño (0.017 a 0.028), pero mayor que el percentil 95 del azar (0.009 a 0.017). Los términos son sobre todo propios de cada tema, con un núcleo común pequeño.
 - **Del tema al sistema:** las publicaciones con términos sistémicos tienen más probabilidad de estar censuradas dentro de cada categoría (CMH, OR = 3.36, p < 0.001), con un efecto distinto por categoría (p de homogeneidad < 0.001). La lista se fijó después de ver los datos; es exploratorio.
 - **Colocaciones:** información mutua de bigramas (mínimo 10 apariciones) y colocativos de 五毛 y 政府. 五毛 aparece junto a 走狗, 狗, 自由派 y 公知 en las censuradas, y junto a 党, 水军 y 编辑 en las no censuradas.
 - **POS:** proporción por clase, chi cuadrado y V de Cramér. La V global es de 0.03 (efecto muy pequeño); la más alta es la de Bo Xilai (0.11).
