@@ -2,21 +2,21 @@
  "cv": [
   {
    "modelo": "dispersa:lr:silabas",
-   "nombre": "LR · sílabas",
+   "nombre": "LR (sílabas)",
    "f1_media": 0.795,
    "f1_desv": 0.017,
    "pliegues": 15
   },
   {
    "modelo": "densa:preentrenado:palabras",
-   "nombre": "FastText preentrenado · palabras",
+   "nombre": "FastText preentrenado (palabras)",
    "f1_media": 0.743,
    "f1_desv": 0.021,
    "pliegues": 15
   },
   {
    "modelo": "lenguaje:lm:caracteres",
-   "nombre": "Modelo de lenguaje · caracteres",
+   "nombre": "Modelo de lenguaje (caracteres)",
    "f1_media": 0.743,
    "f1_desv": 0.019,
    "pliegues": 15

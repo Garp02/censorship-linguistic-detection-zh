@@ -49,7 +49,6 @@ def main():
     met = {r['modelo']: r for r in cargar('metricas')['filas']}
     rep = cargar('representacion')['valores']
     mcn = cargar('mcnemar')
-    est = {r['tipo']: r for r in cargar('estabilidad')['filas']}
     rob = cargar('robustez')
     tem = cargar('temas')
     err = cargar('errores')
@@ -82,7 +81,7 @@ def main():
     for m, cols in esp['representacion_val'].items():
         for c, v in cols.items():
             celda = rep[m][c]
-            comparar(f'F1 val {m} · {c}', celda['f1'] if celda else None, v)
+            comparar(f'F1 val {m}, {c}', celda['f1'] if celda else None, v)
 
     # AUC (curvas recalculadas)
     for m, v in esp['auc'].items():
@@ -95,13 +94,7 @@ def main():
     comparar('McNemar v4: solo LR acierta', mcn['v4']['solo_a_acierta'], esp['mcnemar']['v4']['solo_a_acierta'], 0)
     comparar('McNemar v4: solo preentrenado acierta', mcn['v4']['solo_b_acierta'],
              esp['mcnemar']['v4']['solo_b_acierta'], 0)
-    for v in ['v2', 'v3', 'v4']:
-        comparar(f'McNemar {v}: p', mcn[v]['p_valor'], esp['mcnemar'][v]['p_valor'])
-
-    # Tabla 5
-    for t, vs in esp['estabilidad'].items():
-        for v, x in vs.items():
-            comparar(f'Estabilidad {t} {v}', est[t]['versiones'][v]['f1'], x)
+    comparar('McNemar v4: p', mcn['v4']['p_valor'], esp['mcnemar']['v4']['p_valor'])
 
     # Robustez
     cv = {r['modelo']: r for r in rob['cv']}

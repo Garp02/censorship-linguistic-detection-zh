@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 
-const ARCHIVOS = ['modelos', 'corpus', 'metricas', 'representacion', 'mcnemar', 'estabilidad', 'robustez', 'temas',
+const ARCHIVOS = ['modelos', 'corpus', 'metricas', 'representacion', 'mcnemar', 'robustez', 'temas',
                   'errores', 'ejemplos', 'rasgos', 'colocaciones', 'eufemismos', 'roc', 'esperado_reporte'];
 const { GRAFICAS, COMPONENTES } = window.PRESENTACION;
 const IMPRESION = /print-pdf/gi.test(window.location.search);

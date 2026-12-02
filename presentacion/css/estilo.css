@@ -1,7 +1,7 @@
 /* =====================================================================
-   Tinta y sello — tema de la presentación
-   Paleta: 宣纸 papel #F4EFE4 · 墨 tinta #1B1A17 / #14130F
-           朱红 bermellón #C23B22 · 黛 índigo #2F4B5C · 赭 ocre #B58B3A
+   Tinta y sello: tema de la presentación
+   Paleta: 宣纸 papel #F4EFE4, 墨 tinta #1B1A17 / #14130F,
+           朱红 bermellón #C23B22, 黛 índigo #2F4B5C, 赭 ocre #B58B3A
    ===================================================================== */
 
 @font-face {
@@ -260,7 +260,7 @@ html.oscuro .tinta-lavada { opacity: .12; }
 .traducciones .zh { font-size: 38px; line-height: 1.1; }
 .traducciones .mal { font-family: var(--serif); font-style: italic; color: var(--bermellon); }
 .tarea { display: flex; align-items: center; gap: 22px; font-size: 27px; flex-wrap: wrap; }
-.tarea .flecha { font-size: 34px; color: var(--tenue); }
+.tarea .flecha { font-size: 24px; color: var(--tenue); }
 
 /* ---------- Pipeline ---------- */
 .pipeline { position: relative; }

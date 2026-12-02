@@ -117,7 +117,7 @@ python lenguaje.py
 - **Qué hace:** un modelo de n-gramas de caracteres por clase, con suavizado add-k. Cada publicación va a la clase con mayor log P(c) + log P(texto | c). Con unigramas equivale a Naive Bayes sobre caracteres.
 - **Rejilla:** n de 1 a 3; k de 0.01 a 5.
 - **Salida:** `resultados/lenguaje_val.csv`.
-- **Resultado (val):** el mejor es n = 1, k = 0.5 (0.759), que equivale a Naive Bayes sobre caracteres. Los bigramas llegan a 0.737 y los trigramas van de 0.679 a 0.737: con 1491 publicaciones hay demasiados contextos sin observar y add-k no alcanza. Con las semillas 43 y 2029 ganaban los bigramas.
+- **Resultado (val):** el mejor es n = 1, k = 0.5 (0.7585), que equivale a Naive Bayes sobre caracteres. Los bigramas llegan a 0.737 y los trigramas van de 0.679 a 0.737: con 1491 publicaciones hay demasiados contextos sin observar y add-k no alcanza. Con las semillas 43 y 2029 ganaban los bigramas.
 
 ### 6. Vectores de palabras (P2)
 

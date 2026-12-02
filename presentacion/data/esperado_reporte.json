@@ -35,18 +35,7 @@
   "densa:word2vec:silabas": 0.741, "densa:fasttext:silabas": 0.729, "base:lr:longitud": 0.602
  },
  "mcnemar": {
-  "v4": {"solo_a_acierta": 45, "solo_b_acierta": 26, "p_valor": 0.032},
-  "v2": {"p_valor": 0.023},
-  "v3": {"p_valor": 0.058}
- },
- "estabilidad": {
-  "lr":           {"v2": 0.800, "v3": 0.789, "v4": 0.793},
-  "svm":          {"v2": 0.797, "v3": 0.780, "v4": 0.806},
-  "nb":           {"v2": 0.775, "v3": 0.782, "v4": 0.745},
-  "lm":           {"v2": 0.793, "v3": 0.746, "v4": 0.730},
-  "preentrenado": {"v2": 0.737, "v3": 0.742, "v4": 0.732},
-  "word2vec":     {"v2": 0.711, "v3": 0.681, "v4": 0.694},
-  "fasttext":     {"v2": 0.710, "v3": 0.656, "v4": 0.647}
+  "v4": {"solo_a_acierta": 45, "solo_b_acierta": 26, "p_valor": 0.032}
  },
  "robustez": {
   "cv": {

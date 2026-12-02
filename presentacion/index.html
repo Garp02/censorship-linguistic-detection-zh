@@ -52,8 +52,8 @@
         <small>«Cuanto más se <em>bloquea</em>, más curiosidad tiene la gente». Publicación censurada del corpus (traducción propia).</small></p>
     </div>
     <div class="autores">
-      <strong>Carlos Fabián Esteva Gallegos</strong> · <strong>Ibrahim Munive Ramírez</strong><br>
-      <span>Instituto de Investigaciones en Matemáticas Aplicadas y en Sistemas (IIMAS) · Universidad Nacional Autónoma de México</span>
+      <strong>Carlos Fabián Esteva Gallegos</strong> y <strong>Ibrahim Munive Ramírez</strong><br>
+      <span>Instituto de Investigaciones en Matemáticas Aplicadas y en Sistemas (IIMAS), Universidad Nacional Autónoma de México</span>
     </div>
   </div>
 </section>
@@ -79,8 +79,8 @@
     <div class="rejilla-2 crece" style="grid-template-columns: 1.05fr 1fr; gap: 48px">
       <div>
         <div class="tarea" style="margin-bottom:26px">
-          <span>Publicación de Sina Weibo <small>(texto chino)</small></span><span class="flecha">→</span>
-          <span class="chip cens">1 · censurada</span><span class="chip nocens">0 · no censurada</span>
+          <span>Publicación de Sina Weibo <small>(texto chino)</small></span><span class="flecha">se clasifica como</span>
+          <span class="chip cens">1 = censurada</span><span class="chip nocens">0 = no censurada</span>
         </div>
         <div class="pregunta"><span class="sello chico">P1</span><p><b>¿Qué tan bien detectan los modelos clásicos</b> el contenido censurado? <small>(Naive Bayes, regresión logística, SVM lineal, modelo de lenguaje de n-gramas)</small></p></div>
         <div class="pregunta"><span class="sello chico">P2</span><p><b>¿Los vectores de palabras mejoran</b> frente a las representaciones dispersas, sobre todo con eufemismos y homófonos?</p></div>
@@ -113,14 +113,14 @@
     </div>
     <div class="fila" style="margin-top:22px; gap:40px; align-items:flex-start">
       <div style="flex: 1 1 60%">
-        <h3 style="font-size:25px; margin-bottom:8px">Cuatro unidades de texto <small>· ejemplo real del corpus</small></h3>
+        <h3 style="font-size:25px; margin-bottom:8px">Cuatro unidades de texto <small>(ejemplo real del corpus)</small></h3>
         <dl class="unidades" data-componente="unidades"></dl>
       </div>
       <div style="flex: 1 1 40%">
         <h3 style="font-size:25px; margin-bottom:8px">Reglas de evaluación</h3>
         <div class="reglas">
-          <span>Partición <b>70/15/15</b> estratificada por clase y tema, semilla <b>2049</b></span>
-          <span><b>train</b> ajusta · <b>val</b> elige · <b>test</b> solo al final</span>
+          <span>Partición <b>70/15/15</b> estratificada por clase y tema</span>
+          <span><b>train</b> ajusta, <b>val</b> elige y <b>test</b> solo se usa al final</span>
           <span>Métrica: <b>F1 macro</b></span>
           <span>IC 95 %: bootstrap con <b>1 000</b> remuestreos</span>
           <span>Disperso vs denso: prueba de <b>McNemar</b></span>
@@ -206,7 +206,7 @@
       <div class="tarjeta greca" style="flex: 1 1 34%; align-self:center; font-size:24px">
         <h3>Sílabas sin tono</h3>
         <p>Dos homófonos comparten la misma sílaba:</p>
-        <p style="font-size:34px; margin:6px 0" lang="zh-Hans">专治 · 专制 → <span class="mono" style="font-size:28px">zhuan zhi</span></p>
+        <p style="font-size:34px; margin:6px 0" lang="zh-Hans">专治 y 专制: <span class="mono" style="font-size:28px">zhuan zhi</span></p>
         <p>Esto agrupa variantes de escritura, pero también confunde palabras distintas («tratar» y «autocracia»).</p>
         <p class="nota">La diferencia entre las mejores unidades es del orden de la variación entre particiones.</p>
       </div>
@@ -231,22 +231,21 @@
 <!-- ============================ 10. ¿ES FIRME LA VENTAJA? ============================ -->
 <section id="mcnemar">
   <div class="contenido">
-    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados · P2</span><h2>¿Es firme la ventaja de los dispersos?</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
+    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados (P2)</span><h2>¿Es firme la ventaja de los dispersos?</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
     <div class="fila crece" style="gap:56px">
-      <figure class="marco" data-grafica="mcnemar" style="flex: 1 1 42%">
+      <figure class="marco" data-grafica="mcnemar" style="flex: 1 1 62%">
         <figcaption><h3>McNemar: publicaciones que solo un modelo acierta</h3>
           <p class="conclusion" data-componente="mcnemar-conclusion"></p></figcaption>
         <div class="lienzo"></div>
         <div class="pie"><span class="nota" data-componente="mcnemar-nota"></span><button class="boton ver-tabla" type="button">ver tabla</button></div>
         <div class="tabla-datos" hidden></div>
       </figure>
-      <figure class="marco" data-grafica="estabilidad" style="flex: 1 1 58%">
-        <figcaption><h3>El mismo modelo con tres particiones distintas</h3>
-          <p class="conclusion">El orden se mantiene (dispersos arriba), pero <b>un mismo modelo cambia hasta 0.063</b> de F1 en test según la partición.</p></figcaption>
-        <div class="lienzo"></div>
-        <div class="pie"><span class="nota">F1 macro en test del mejor modelo de cada tipo en v2 (semilla 43), v3 (2029) y v4 (2049). La representación elegida puede cambiar entre versiones (ver tooltip).</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
-        <div class="tabla-datos" hidden></div>
-      </figure>
+      <div class="tarjeta greca" style="flex: 1 1 38%; align-self:center; font-size:24px">
+        <h3>Qué compara la prueba</h3>
+        <p>Las mismas 316 publicaciones de test, clasificadas por los dos modelos.</p>
+        <p>Solo cuentan las publicaciones en las que <b>un modelo acierta y el otro falla</b>; si los dos fueran igual de buenos, esos casos se repartirían a la mitad.</p>
+        <p class="nota">Se compara el mejor disperso y el mejor denso <b>elegidos en validación</b>: la regresión logística, no la SVM.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -272,7 +271,7 @@
       <figcaption><p class="conclusion" style="font-size:26px">Sin ver el tema, el F1 cae <b>a 0.441–0.616 en boxilai, kindergarten, fifty-cent y smog</b>, cerca de la longitud sola: los modelos aprenden sobre todo pistas propias de cada tema. En los otros cuatro temas queda entre 0.638 y 0.749.</p></figcaption>
       <div class="controles"></div>
       <div class="lienzo"></div>
-      <div class="pie"><span class="nota">○ F1 en test con la partición aleatoria · ● F1 con el tema excluido (validación cruzada en train + val). Atenuados: temas con unas 10 publicaciones en test (F1 inestable). Eje recortado: empieza en 0.30.</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
+      <div class="pie"><span class="nota">○ F1 en test con la partición aleatoria; ● F1 con el tema excluido (validación cruzada en train + val). Atenuados: temas con unas 10 publicaciones en test (F1 inestable). Eje recortado: empieza en 0.30.</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
       <div class="tabla-datos" hidden></div>
     </figure>
   </div>
@@ -281,12 +280,12 @@
 <!-- ============================ 13. ERRORES POR TEMA ============================ -->
 <section id="errores-tema">
   <div class="contenido">
-    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados · análisis de errores</span><h2>El tema funciona como intercepto</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
+    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados (análisis de errores)</span><h2>El tema funciona como intercepto</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
     <div class="kpis" data-componente="kpis-errores" style="margin-bottom:8px"></div>
     <figure class="marco crece" data-grafica="errores-tema">
       <figcaption><p class="conclusion" data-componente="errores-conclusion" style="font-size:25px"></p></figcaption>
       <div class="lienzo"></div>
-      <div class="pie"><span class="nota">LR · sílabas en test. Color de clase = acierto; tinta = error. Sólido = la publicación es censurada; rayado = no censurada.</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
+      <div class="pie"><span class="nota">LR sobre sílabas, en test. Color de clase = acierto; tinta = error. Sólido = la publicación es censurada; rayado = no censurada.</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
       <div class="tabla-datos" hidden></div>
     </figure>
   </div>
@@ -295,7 +294,7 @@
 <!-- ============================ 14. ERRORES TÍPICOS ============================ -->
 <section id="errores-tipicos">
   <div class="contenido">
-    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados · análisis de errores</span><h2>Tres errores que cometen los siete modelos</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
+    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados (análisis de errores)</span><h2>Tres errores que cometen los siete modelos</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
     <div class="rejilla-3 crece" data-componente="errores-tipicos"></div>
     <p class="nota" style="margin-top:14px">Avanza para retirar la banda de cada publicación. Publicaciones reales del conjunto de test, sin identificadores; traducción propia.</p>
   </div>
@@ -304,7 +303,7 @@
 <!-- ============================ 15. RASGOS P3 ============================ -->
 <section id="rasgos">
   <div class="contenido">
-    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados · P3</span><h2>Términos que distinguen a cada clase</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
+    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados (P3)</span><h2>Términos que distinguen a cada clase</h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
     <div class="fila crece" style="gap:44px">
       <figure class="marco" data-grafica="rasgos" style="flex: 1 1 64%">
         <figcaption><p class="conclusion" data-componente="rasgos-conclusion"></p></figcaption>
@@ -321,7 +320,7 @@
 <!-- ============================ 16. COLOCACIONES ============================ -->
 <section id="colocaciones">
   <div class="contenido">
-    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados · P3</span><h2>Con quién aparece <span lang="zh-Hans">五毛</span></h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
+    <div class="encabezado"><span class="sello">4</span><div><span class="seccion-nombre">Resultados (P3)</span><h2>Con quién aparece <span lang="zh-Hans">五毛</span></h2></div><span class="zh-acento" lang="zh-Hans">结果</span></div>
     <figure class="marco crece" data-grafica="colocaciones">
       <figcaption><p class="conclusion" style="font-size:26px">En las censuradas, <span lang="zh-Hans">五毛</span> va junto a insultos y etiquetas políticas (<span lang="zh-Hans">走狗, 狗, 自由派, 公知</span>); en las no censuradas, junto a términos descriptivos (<span lang="zh-Hans">党, 水军, 编辑</span>). <b>Lectura con reserva:</b> cada clase se recolectó con una variante distinta del término (diapositiva de atajos).</p></figcaption>
       <div class="controles"></div>
@@ -339,12 +338,12 @@
     <div class="rejilla-3" data-componente="conclusiones"></div>
     <div class="tarjeta" style="margin-top:26px; font-size:23px">
       <h3 style="font-size:26px">Trabajo futuro</h3>
-      <div class="rejilla-2" style="gap:6px 40px">
-        <span>· Recolectar ambas clases con la misma consulta y con fechas.</span>
-        <span>· Evaluar con particiones por tema o por tiempo.</span>
-        <span>· Anotar a mano eufemismos y variantes de evasión en una muestra mayor.</span>
-        <span>· Probar modelos de lenguaje preentrenados para chino con ajuste fino.</span>
-      </div>
+      <ul class="rejilla-2" style="gap:4px 40px; margin:0">
+        <li>Recolectar ambas clases con la misma consulta y con fechas.</li>
+        <li>Evaluar con particiones por tema o por tiempo.</li>
+        <li>Anotar a mano eufemismos y variantes de evasión en una muestra mayor.</li>
+        <li>Probar modelos de lenguaje preentrenados para chino con ajuste fino.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -359,7 +358,7 @@
       <div><h3>Diferencias de captura</h3><p>Las clases vienen de fuentes distintas: U+200B y términos de plataforma. Medimos algunas, pero no podemos descartar otras.</p></div>
       <div><h3>Artefacto en fifty-cent</h3><p data-componente="limite-fifty"></p></div>
       <div><h3>Fuga temporal</h3><p>Los CSV no traen fecha: partición aleatoria. Los datos de 2012–2017 pueden no reflejar los criterios actuales.</p></div>
-      <div><h3>Uso de test</h3><p>Test (316 publicaciones) se evaluó cuatro veces, dos de ellas con otras particiones. Los temas pequeños tienen unas 10 publicaciones en test.</p></div>
+      <div><h3>Uso de test</h3><p>Test (316 publicaciones) se evaluó cuatro veces. Los temas pequeños tienen unas 10 publicaciones en test.</p></div>
       <div><h3>Generalización</h3><p>Los resultados no se extienden a otros temas ni a otras plataformas.</p></div>
     </div>
     <div class="aviso-etico">

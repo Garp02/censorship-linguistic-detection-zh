@@ -26,13 +26,13 @@ SALIDA = Path(__file__).resolve().parent / 'data'
 # El mismo orden y los mismos colores se usan en todas las diapositivas.
 MODELOS = [
     # clave en los CSV,             nombre corto,          familia
-    ('dispersa:svm:silabas',        'SVM · sílabas',        'disperso'),
-    ('dispersa:lr:silabas',         'LR · sílabas',         'disperso'),
-    ('dispersa:nb:silabas',         'NB · sílabas',         'disperso'),
-    ('densa:preentrenado:palabras', 'FastText preentrenado · palabras', 'denso'),
-    ('lenguaje:lm:caracteres',      'Modelo de lenguaje · caracteres', 'lenguaje'),
-    ('densa:word2vec:silabas',      'Word2Vec propio · sílabas', 'denso'),
-    ('densa:fasttext:silabas',      'FastText propio · sílabas', 'denso'),
+    ('dispersa:svm:silabas',        'SVM (sílabas)',        'disperso'),
+    ('dispersa:lr:silabas',         'LR (sílabas)',         'disperso'),
+    ('dispersa:nb:silabas',         'NB (sílabas)',         'disperso'),
+    ('densa:preentrenado:palabras', 'FastText preentrenado (palabras)', 'denso'),
+    ('lenguaje:lm:caracteres',      'Modelo de lenguaje (caracteres)', 'lenguaje'),
+    ('densa:word2vec:silabas',      'Word2Vec propio (sílabas)', 'denso'),
+    ('densa:fasttext:silabas',      'FastText propio (sílabas)', 'denso'),
     ('base:lr:longitud',            'Solo longitud',        'base'),
     ('base:mayoritaria:-',          'Clase mayoritaria',    'base'),
 ]
@@ -164,33 +164,11 @@ def representacion() -> dict:
 
 
 def mcnemar() -> dict:
-    """Pruebas de McNemar de v2, v3 y v4 (mejor disperso vs mejor denso elegidos en val)."""
-    salida = {}
-    for v, ruta in [('v2', RES / 'v2'), ('v3', RES / 'v3'), ('v4', RES)]:
-        r = leer(ruta / 'test_mcnemar.csv')[0]
-        salida[v] = {'modelo_a': r['modelo_a'], 'modelo_b': r['modelo_b'],
-                     'solo_a_acierta': num(r['solo_a_acierta']), 'solo_b_acierta': num(r['solo_b_acierta']),
-                     'p_valor': num(r['p_valor'])}
-    return salida
-
-
-def estabilidad() -> dict:
-    """Tabla 5: F1 macro en test del mejor modelo de cada tipo con las particiones de v2, v3 y v4."""
-    semillas = {'v2': 43, 'v3': 2029, 'v4': 2049}
-    por_tipo = defaultdict(dict)
-    for v, ruta in [('v2', RES / 'v2'), ('v3', RES / 'v3'), ('v4', RES)]:
-        for r in leer(ruta / 'test_metricas.csv'):
-            fam, tipo, rep = r['modelo'].split(':')
-            if fam == 'base':
-                continue
-            por_tipo[tipo][v] = {'f1': num(r['f1_macro_test']), 'representacion': REP[rep]}
-    orden = ['svm', 'lr', 'nb', 'preentrenado', 'lm', 'word2vec', 'fasttext']
-    filas = []
-    for t in orden:
-        vals = [por_tipo[t][v]['f1'] for v in ['v2', 'v3', 'v4']]
-        filas.append({'tipo': t, 'nombre': TIPO[t], 'versiones': por_tipo[t],
-                      'rango': max(vals) - min(vals)})
-    return {'semillas': semillas, 'filas': filas}
+    """Prueba de McNemar de la evaluación final (mejor disperso vs mejor denso elegidos en val)."""
+    r = leer(RES / 'test_mcnemar.csv')[0]
+    return {'v4': {'modelo_a': r['modelo_a'], 'modelo_b': r['modelo_b'],
+                   'solo_a_acierta': num(r['solo_a_acierta']), 'solo_b_acierta': num(r['solo_b_acierta']),
+                   'p_valor': num(r['p_valor'])}}
 
 
 def robustez() -> dict:
@@ -220,7 +198,7 @@ def temas() -> dict:
 
 
 def errores() -> dict:
-    """Composición VN/FP/FN/VP por tema (LR · sílabas) y errores comunes a los 7 modelos."""
+    """Composición VN/FP/FN/VP por tema (LR sobre sílabas) y errores comunes a los 7 modelos."""
     pred = leer(RES / 'test_predicciones.csv')
     mejor = 'dispersa:lr:silabas'
     siete = [k for k, _, f in MODELOS if f != 'base']
@@ -253,7 +231,7 @@ EJEMPLOS_CORPUS = [
      '¿De verdad Sina me bloqueó? Todo lo que publico parece hundirse en el mar, sin ninguna respuesta.'),
 ]
 
-# Errores típicos (test, LR · sílabas): se buscan por el inicio del texto.
+# Errores típicos (test, LR sobre sílabas): se buscan por el inicio del texto.
 EJEMPLOS_ERRORES = [
     ('oficial', '【最高法白皮书：周永康薄熙来搞“非组织政治活动”】',
      'Libro blanco del Tribunal Supremo: Zhou Yongkang y Bo Xilai incurrieron en «actividades políticas no organizadas».'),
@@ -332,7 +310,6 @@ def main() -> None:
     guardar('metricas', metricas())
     guardar('representacion', representacion())
     guardar('mcnemar', mcnemar())
-    guardar('estabilidad', estabilidad())
     guardar('robustez', robustez())
     guardar('temas', temas())
     guardar('errores', errores())

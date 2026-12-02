@@ -12,31 +12,31 @@
  ],
  "modelos": {
   "dispersa:svm:silabas": {
-   "nombre": "SVM · sílabas",
+   "nombre": "SVM (sílabas)",
    "familia": "disperso"
   },
   "dispersa:lr:silabas": {
-   "nombre": "LR · sílabas",
+   "nombre": "LR (sílabas)",
    "familia": "disperso"
   },
   "dispersa:nb:silabas": {
-   "nombre": "NB · sílabas",
+   "nombre": "NB (sílabas)",
    "familia": "disperso"
   },
   "densa:preentrenado:palabras": {
-   "nombre": "FastText preentrenado · palabras",
+   "nombre": "FastText preentrenado (palabras)",
    "familia": "denso"
   },
   "lenguaje:lm:caracteres": {
-   "nombre": "Modelo de lenguaje · caracteres",
+   "nombre": "Modelo de lenguaje (caracteres)",
    "familia": "lenguaje"
   },
   "densa:word2vec:silabas": {
-   "nombre": "Word2Vec propio · sílabas",
+   "nombre": "Word2Vec propio (sílabas)",
    "familia": "denso"
   },
   "densa:fasttext:silabas": {
-   "nombre": "FastText propio · sílabas",
+   "nombre": "FastText propio (sílabas)",
    "familia": "denso"
   },
   "base:lr:longitud": {

@@ -24,9 +24,6 @@ function paleta() {
 const ORDEN = ['dispersa:svm:silabas', 'dispersa:lr:silabas', 'dispersa:nb:silabas', 'lenguaje:lm:caracteres',
                'densa:preentrenado:palabras', 'densa:word2vec:silabas', 'densa:fasttext:silabas',
                'base:lr:longitud', 'base:mayoritaria:-'];
-const TIPO_A_MODELO = { svm: 'dispersa:svm:silabas', lr: 'dispersa:lr:silabas', nb: 'dispersa:nb:silabas',
-  lm: 'lenguaje:lm:caracteres', preentrenado: 'densa:preentrenado:palabras', word2vec: 'densa:word2vec:silabas',
-  fasttext: 'densa:fasttext:silabas' };
 const FAMILIA = { disperso: 'Dispersos', lenguaje: 'Modelo de lenguaje', denso: 'Densos', base: 'Líneas base' };
 
 // Tonos de tinta (dispersos y modelo de lenguaje), ocre (densos), gris discontinuo (líneas base)
@@ -172,7 +169,7 @@ G['corpus-temas'] = function (marco, D) {
     const x = ts.map(t => t.tema.replace('poisonous-milk-powder', 'poisonous-<br>milk-powder'));
     const hov = (t, c) => {
       const n = c ? t.censuradas : t.no_censuradas; const tot = t.censuradas + t.no_censuradas;
-      return `<b>${t.tema}</b> · ${t.categoria}<br>${c ? 'Censuradas' : 'No censuradas'}: ${n} de ${tot} (${pct1(100 * n / tot)})`;
+      return `<b>${t.tema}</b> (${t.categoria})<br>${c ? 'Censuradas' : 'No censuradas'}: ${n} de ${tot} (${pct1(100 * n / tot)})`;
     };
     const trazas = [
       { type: 'bar', name: 'Censuradas', x, y: ts.map(t => t.censuradas), marker: barraClase(p, true),
@@ -252,11 +249,11 @@ G['fifty'] = function (marco, D) {
 
 // 4. F1 en test con IC --------------------------------------------------------
 const METRICAS = [
-  { id: 'f1_macro_test', etiqueta: 'F1 macro · test', ic: true },
-  { id: 'f1_macro_val', etiqueta: 'F1 macro · val' },
-  { id: 'exactitud', etiqueta: 'Exactitud · test' },
-  { id: 'precision_censurado', etiqueta: 'Precisión (censurada) · test' },
-  { id: 'exhaustividad_censurado', etiqueta: 'Exhaustividad (censurada) · test' },
+  { id: 'f1_macro_test', etiqueta: 'F1 macro en test', ic: true },
+  { id: 'f1_macro_val', etiqueta: 'F1 macro en val' },
+  { id: 'exactitud', etiqueta: 'Exactitud en test' },
+  { id: 'precision_censurado', etiqueta: 'Precisión de la clase censurada' },
+  { id: 'exhaustividad_censurado', etiqueta: 'Exhaustividad de la clase censurada' },
 ];
 G['f1'] = function (marco, D) {
   const p = paleta();
@@ -269,7 +266,7 @@ G['f1'] = function (marco, D) {
 
   function pintar() {
     const met = METRICAS.find(m => m.id === estado.m);
-    const x = modelos.map(m => nombreModelo(D, m).replace(' · ', '<br>'));
+    const x = modelos.map(m => nombreModelo(D, m).replace(' (', '<br>('));
     const trazas = modelos.map((m, i) => {
       const r = filas[m]; const e = estiloModelo(m); const y = r[met.id];
       const t = { type: 'scatter', mode: 'markers+text', x: [x[i]], y: [y],
@@ -339,8 +336,8 @@ G['representacion'] = function (marco, D) {
   const escala = p.oscuro ? [[0, '#2A2721'], [1, '#EDE6D6']] : [[0, '#EFE8D9'], [1, '#1B1A17']];
   const hover = filas.map((f, i) => cols.map((c, j) => {
     const v = R.valores[f][c];
-    return v ? `<b>${y[i]}</b> · ${x[j]}<br>F1 macro val: ${f4(v.f1)}<br>Configuración: ${fmtConfig(v.config)}`
-             : `<b>${y[i]}</b> · ${x[j]}<br>No evaluada`;
+    return v ? `<b>${y[i]}</b>, ${x[j]}<br>F1 macro val: ${f4(v.f1)}<br>Configuración: ${fmtConfig(v.config)}`
+             : `<b>${y[i]}</b>, ${x[j]}<br>No evaluada`;
   }));
   const trazas = [
     { type: 'heatmap', x, y, z: vacias, colorscale: [[0, p.linea], [1, p.linea]], showscale: false,
@@ -358,7 +355,7 @@ G['representacion'] = function (marco, D) {
       const t = v ? (v.f1 - zmin) / (zmax - zmin) : 0;
       const claroSobreOscuro = p.oscuro ? t < 0.55 : t > 0.5;
       annotations.push({ x: x[j], y: y[i], xref: 'x', yref: 'y', showarrow: false,
-        text: v ? (v.f1 === mejor ? `<b>${f4(v.f1)}</b>` : f4(v.f1)) : '—',
+        text: v ? (v.f1 === mejor ? `<b>${f4(v.f1)}</b>` : f4(v.f1)) : '',
         font: { size: 22, color: v ? (claroSobreOscuro ? (p.oscuro ? '#EDE6D6' : '#F4EFE4') : (p.oscuro ? '#14130F' : '#1B1A17')) : p.tenue } });
     });
   });
@@ -367,7 +364,7 @@ G['representacion'] = function (marco, D) {
     xaxis: { side: 'bottom', showline: false, ticks: '', tickfont: { size: 20, color: p.tinta } },
     yaxis: { autorange: 'reversed', showline: false, ticks: '', tickfont: { size: 20, color: p.tinta } },
   }));
-  tabla(marco, ['Modelo', ...x], filas.map((f, i) => [y[i], ...cols.map(c => (R.valores[f][c] ? f4(R.valores[f][c].f1) : '—'))]),
+  tabla(marco, ['Modelo', ...x], filas.map((f, i) => [y[i], ...cols.map(c => (R.valores[f][c] ? f4(R.valores[f][c].f1) : 'no evaluada'))]),
     'resultados/clasicos_val.csv, vectores_val.csv y lenguaje_val.csv (máximo por modelo y unidad)');
 };
 
@@ -382,18 +379,18 @@ G['roc'] = function (marco, D) {
 
   function pintar() {
     const lado = Math.min(el.clientHeight, el.clientWidth);
-    const trazas = [{ type: 'scatter', mode: 'lines', x: [0, 1], y: [0, 1], name: 'Azar (AUC = 0.5)',
+    const trazas = [{ type: 'scatter', mode: 'lines', x: [0, 1], y: [0, 1], name: 'Azar: AUC 0.5',
       line: { color: p.tenue, width: 1.5, dash: 'dot' }, hoverinfo: 'skip' }];
     for (const m of disponibles) {
       const r = roc.modelos[m]; const e = estiloModelo(m);
       const op = estado.foco && estado.foco !== m ? 0.12 : 1;
-      trazas.push({ type: 'scatter', mode: 'lines', x: r.fpr, y: r.tpr, name: `${nombreModelo(D, m)} (AUC = ${f3(r.auc)})`,
+      trazas.push({ type: 'scatter', mode: 'lines', x: r.fpr, y: r.tpr, name: `${nombreModelo(D, m)}: AUC ${f3(r.auc)}`,
         line: { color: e.color, width: estado.foco === m ? 5 : 3, dash: e.guion, shape: 'hv' }, opacity: op,
-        hovertemplate: `<b>${nombreModelo(D, m)}</b><br>FPR %{x:.3f} · TPR %{y:.3f}<br>AUC ${f4(r.auc)}<extra></extra>` });
+        hovertemplate: `<b>${nombreModelo(D, m)}</b><br>FPR %{x:.3f}, TPR %{y:.3f}<br>AUC ${f4(r.auc)}<extra></extra>` });
       trazas.push({ type: 'scatter', mode: 'markers', x: [r.punto_umbral.fpr], y: [r.punto_umbral.tpr], showlegend: false,
         marker: { color: e.color, size: 15, symbol: e.simbolo === 'line-ew' ? 'circle' : e.simbolo, line: { color: p.papel, width: 2 } },
         opacity: op,
-        hovertemplate: `<b>${nombreModelo(D, m)}</b> · umbral ${r.umbral}<br>FPR %{x:.3f} · TPR %{y:.3f}<extra></extra>` });
+        hovertemplate: `<b>${nombreModelo(D, m)}</b>, umbral ${r.umbral}<br>FPR %{x:.3f}, TPR %{y:.3f}<extra></extra>` });
     }
     dibujar(el, trazas, layoutBase(p, el, {
       width: el.clientWidth, height: el.clientHeight,
@@ -410,7 +407,7 @@ G['roc'] = function (marco, D) {
     `Punto: umbral de cada modelo. Clic en un modelo para resaltarlo.` +
     (pendientes.length ? ` <span class="pendiente">PENDIENTE</span> ${pendientes.map(m => `${nombreModelo(D, m)} (${esc(roc.pendientes[m])})`).join('; ')}.` : '');
   const ops = [{ id: null, etiqueta: 'Todos' }, ...disponibles.map(m => ({ id: m, etiqueta: nombreModelo(D, m) })),
-    ...pendientes.map(m => ({ id: 'p:' + m, etiqueta: 'Preentrenado · PENDIENTE', desactivado: true,
+    ...pendientes.map(m => ({ id: 'p:' + m, etiqueta: 'Preentrenado (PENDIENTE)', desactivado: true,
                               titulo: roc.pendientes[m] }))];
   botones(marco.querySelector('.controles'), ops, estado.foco, id => { estado.foco = id; pintar(); });
   pintar();
@@ -439,7 +436,7 @@ function nombreClave(D, clave) {
   const n = { svm: 'SVM', lr: 'LR', nb: 'NB', lm: 'Modelo de lenguaje', preentrenado: 'FastText preentrenado',
     word2vec: 'Word2Vec propio', fasttext: 'FastText propio' }[tipo] || tipo;
   const r = { silabas: 'sílabas', caracteres: 'caracteres', palabras: 'palabras' }[rep] || rep;
-  return `${n} · ${r}`;
+  return `${n} (${r})`;
 }
 G['mcnemar'] = function (marco, D) {
   const p = paleta();
@@ -447,10 +444,9 @@ G['mcnemar'] = function (marco, D) {
   const v4 = D.mcnemar.v4;
   document.querySelector('[data-componente="mcnemar-conclusion"]').innerHTML =
     `${nombreClave(D, v4.modelo_a)} acierta sola en <b>${v4.solo_a_acierta}</b> publicaciones y ${nombreClave(D, v4.modelo_b)} en <b>${v4.solo_b_acierta}</b>: diferencia significativa al 5 % (p = ${v4.p_valor}).`;
-  const v2 = D.mcnemar.v2, v3 = D.mcnemar.v3;
   document.querySelector('[data-componente="mcnemar-nota"]').innerHTML =
-    `Mejor disperso contra mejor denso, ambos elegidos en val (v4). Con otras particiones: p = ${v2.p_valor} (v2) y p = ${v3.p_valor} (v3): <b>en el límite del 5 %</b>.`;
-  const y = [`Solo ${nombreClave(D, v4.modelo_a).replace(' · ', '<br>')}`, `Solo ${nombreClave(D, v4.modelo_b).replace(' · ', '<br>')}`];
+    'Prueba de McNemar sobre las predicciones de test (evaluación final).';
+  const y = [`Solo ${nombreClave(D, v4.modelo_a).replace(' (', '<br>(')}`, `Solo ${nombreClave(D, v4.modelo_b).replace(' (', '<br>(')}`];
   const xs = [v4.solo_a_acierta, v4.solo_b_acierta];
   const claves = [v4.modelo_a, v4.modelo_b];
   const trazas = [{ type: 'bar', orientation: 'h', y, x: xs, width: 0.55,
@@ -463,48 +459,11 @@ G['mcnemar'] = function (marco, D) {
     xaxis: { title: { text: 'publicaciones de test que solo ese modelo acierta' }, rangemode: 'tozero' },
     yaxis: { autorange: 'reversed', tickfont: { size: 20, color: p.tinta } },
     annotations: [{ x: 1, xref: 'paper', xanchor: 'right', y: 1.02, yref: 'paper', yanchor: 'bottom', showarrow: false,
-      text: `McNemar · p = ${v4.p_valor}`, font: { size: 30, color: p.tinta, family: "'Noto Serif SC', serif" } }],
+      text: `McNemar: p = ${v4.p_valor}`, font: { size: 30, color: p.tinta, family: "'Noto Serif SC', serif" } }],
   }));
-  tabla(marco, ['Versión', 'Modelo A', 'Modelo B', 'Solo A acierta', 'Solo B acierta', 'p'],
-    ['v2', 'v3', 'v4'].map(v => { const r = D.mcnemar[v];
-      return [v, nombreClave(D, r.modelo_a), nombreClave(D, r.modelo_b), r.solo_a_acierta, r.solo_b_acierta, r.p_valor]; }),
-    'resultados/test_mcnemar.csv, resultados/v2/ y resultados/v3/');
-};
-
-// 8. Estabilidad entre particiones -------------------------------------------
-G['estabilidad'] = function (marco, D) {
-  const p = paleta();
-  const el = marco.querySelector('.lienzo');
-  const E = D.estabilidad;
-  const filas = ['svm', 'lr', 'nb', 'lm', 'preentrenado', 'word2vec', 'fasttext'].map(t => E.filas.find(f => f.tipo === t));
-  const y = filas.map(f => f.nombre);
-  const trazas = [];
-  const versiones = [['v2', 'circle-open'], ['v3', 'square-open'], ['v4', 'circle']];
-  filas.forEach((f, i) => {
-    const e = estiloModelo(TIPO_A_MODELO[f.tipo]);
-    const vals = versiones.map(([v]) => f.versiones[v].f1);
-    trazas.push({ type: 'scatter', mode: 'lines', x: [Math.min(...vals), Math.max(...vals)], y: [y[i], y[i]],
-      line: { color: e.color, width: 4 }, opacity: 0.45, hoverinfo: 'skip', showlegend: false });
-  });
-  versiones.forEach(([v, s]) => {
-    trazas.push({ type: 'scatter', mode: 'markers', name: `${v} (semilla ${E.semillas[v]})`, x: filas.map(f => f.versiones[v].f1), y,
-      marker: { symbol: s, size: v === 'v4' ? 20 : 17, color: filas.map(f => estiloModelo(TIPO_A_MODELO[f.tipo]).color),
-                line: { width: 3, color: filas.map(f => estiloModelo(TIPO_A_MODELO[f.tipo]).color) } },
-      hovertext: filas.map(f => `<b>${f.nombre}</b> · ${v} (semilla ${E.semillas[v]})<br>F1 test: ${f3(f.versiones[v].f1)}<br>Representación: ${f.versiones[v].representacion}`),
-      hoverinfo: 'text', showlegend: true });
-  });
-  const xmax = Math.max(...filas.flatMap(f => Object.values(f.versiones).map(v => v.f1)));
-  const annotations = filas.map((f, i) => ({ x: xmax + 0.012, y: y[i], xref: 'x', yref: 'y', xanchor: 'left', showarrow: false,
-    text: `rango ${f3(f.rango)}`, font: { size: 18, color: p.tenue } }));
-  dibujar(el, trazas, layoutBase(p, el, {
-    showlegend: true, legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom', font: { size: 18 }, itemclick: false, itemdoubleclick: false },
-    margin: { l: 230, r: 20, t: 50, b: 70 }, annotations,
-    xaxis: { title: { text: 'F1 macro en test (eje recortado)' }, range: [0.62, xmax + 0.07], dtick: 0.05 },
-    yaxis: { autorange: 'reversed', tickfont: { size: 19, color: p.tinta } },
-  }));
-  tabla(marco, ['Modelo', 'v2 (43)', 'v3 (2029)', 'v4 (2049)', 'Rango'],
-    filas.map(f => [f.nombre, ...['v2', 'v3', 'v4'].map(v => `${f3(f.versiones[v].f1)} <small>${f.versiones[v].representacion}</small>`), f3(f.rango)]),
-    'resultados/v2/, resultados/v3/ y resultados/test_metricas.csv');
+  tabla(marco, ['Modelo A', 'Modelo B', 'Solo A acierta', 'Solo B acierta', 'p'],
+    [[nombreClave(D, v4.modelo_a), nombreClave(D, v4.modelo_b), v4.solo_a_acierta, v4.solo_b_acierta, v4.p_valor]],
+    'resultados/test_mcnemar.csv');
 };
 
 // 9. Robustez y atajos de captura -------------------------------------------
@@ -516,12 +475,12 @@ G['robustez'] = function (marco, D) {
   const filas = [
     { n: 'Caracteres sobre el texto crudo (con U+200B)', r: ctl['caracteres sobre texto_original (con U+200B)'], tipo: 'control' },
     { n: 'Caracteres sobre el texto limpio (sin U+200B)', r: ctl['caracteres sobre texto_zh (sin U+200B)'], tipo: 'control' },
-    { n: 'LR · sílabas', r: cv['dispersa:lr:silabas'], tipo: 'modelo', m: 'dispersa:lr:silabas' },
+    { n: 'LR (sílabas)', r: cv['dispersa:lr:silabas'], tipo: 'modelo', m: 'dispersa:lr:silabas' },
     { n: 'Mejor disperso (control)', r: ctl['mejor disperso'], tipo: 'control' },
     { n: 'Mejor disperso sin términos de plataforma', r: ctl['mejor disperso sin términos de plataforma'], tipo: 'control' },
     { n: 'Solo la bandera U+200B', r: ctl['solo bandera U+200B'], tipo: 'atajo' },
-    { n: 'FastText preentrenado · palabras', r: cv['densa:preentrenado:palabras'], tipo: 'modelo', m: 'densa:preentrenado:palabras' },
-    { n: 'Modelo de lenguaje · caracteres', r: cv['lenguaje:lm:caracteres'], tipo: 'modelo', m: 'lenguaje:lm:caracteres' },
+    { n: 'FastText preentrenado (palabras)', r: cv['densa:preentrenado:palabras'], tipo: 'modelo', m: 'densa:preentrenado:palabras' },
+    { n: 'Modelo de lenguaje (caracteres)', r: cv['lenguaje:lm:caracteres'], tipo: 'modelo', m: 'lenguaje:lm:caracteres' },
     { n: 'Regla de palabras políticas', r: ctl['regla de palabras políticas'], tipo: 'regla' },
   ];
   const y = filas.map(f => (f.tipo === 'atajo' ? `<b>${f.n}</b>` : f.n));
@@ -570,12 +529,12 @@ G['tema-fuera'] = function (marco, D) {
     });
     trazas.push({ type: 'scatter', mode: 'markers', name: 'Test (partición aleatoria)', x: T.filas.map(f => f.test[m]), y,
       marker: { symbol: 'circle-open', size: 20, color: e.color, line: { width: 3, color: e.color }, opacity: opac },
-      hovertext: T.filas.map(f => `<b>${f.tema}</b> · ${nombreModelo(D, m)}<br>F1 en test (partición aleatoria): ${f3(f.test[m])}<br>${f.n_test} publicaciones de test (${f.censurados_test} censuradas)`),
+      hovertext: T.filas.map(f => `<b>${f.tema}</b>, ${nombreModelo(D, m)}<br>F1 en test (partición aleatoria): ${f3(f.test[m])}<br>${f.n_test} publicaciones de test (${f.censurados_test} censuradas)`),
       hoverinfo: 'text' });
     trazas.push({ type: 'scatter', mode: 'markers+text', name: 'Tema fuera del entrenamiento', x: T.filas.map(f => f.fuera[m].f1), y,
       marker: { symbol: 'circle', size: 20, color: e.color, opacity: opac },
       text: T.filas.map(f => f3(f.fuera[m].f1)), textposition: 'bottom center', textfont: { size: 16, color: p.tenue },
-      hovertext: T.filas.map(f => `<b>${f.tema}</b> · ${nombreModelo(D, m)}<br>F1 con el tema fuera: ${f3(f.fuera[m].f1)}<br>${f.fuera[m].publicaciones} publicaciones del tema evaluadas`),
+      hovertext: T.filas.map(f => `<b>${f.tema}</b>, ${nombreModelo(D, m)}<br>F1 con el tema fuera: ${f3(f.fuera[m].f1)}<br>${f.fuera[m].publicaciones} publicaciones del tema evaluadas`),
       hoverinfo: 'text' });
     const ref = T.referencia_longitud_cv;
     dibujar(el, trazas, layoutBase(p, el, {
@@ -592,7 +551,7 @@ G['tema-fuera'] = function (marco, D) {
   botones(marco.querySelector('.controles'), T.modelos.map(m => ({ id: m, etiqueta: nombreModelo(D, m) })), estado.m,
     m => { estado.m = m; pintar(); });
   pintar();
-  tabla(marco, ['Tema', 'n test', ...T.modelos.flatMap(m => [`${nombreModelo(D, m)} · test`, `${nombreModelo(D, m)} · fuera`])],
+  tabla(marco, ['Tema', 'n test', ...T.modelos.flatMap(m => [`${nombreModelo(D, m)}, test`, `${nombreModelo(D, m)}, tema fuera`])],
     T.filas.map(f => [f.tema, f.n_test, ...T.modelos.flatMap(m => [f3(f.test[m]), f3(f.fuera[m].f1)])]),
     'resultados/test_por_tema.csv y resultados/robustez_temas.csv; línea de referencia: robustez_cv.csv');
 };
@@ -604,11 +563,11 @@ G['errores-tema'] = function (marco, D) {
   const E = D.errores;
   const y = E.por_tema.map(t => t.tema);
   const celdas = [
-    { k: 'VN', n: 'VN · no censurada, acierto', marker: barraClase(p, false) },
-    { k: 'FP', n: 'FP · no censurada predicha censurada', marker: { color: p.banda, line: { color: p.banda, width: 1.5 },
+    { k: 'VN', n: 'VN: no censurada, acierto', marker: barraClase(p, false) },
+    { k: 'FP', n: 'FP: no censurada predicha censurada', marker: { color: p.banda, line: { color: p.banda, width: 1.5 },
         pattern: { shape: '/', fgcolor: p.banda, bgcolor: p.papel, size: 10, solidity: 0.45, fillmode: 'replace' } } },
-    { k: 'FN', n: 'FN · censurada predicha no censurada', marker: { color: p.banda, line: { color: p.banda, width: 1.5 } } },
-    { k: 'VP', n: 'VP · censurada, acierto', marker: barraClase(p, true) },
+    { k: 'FN', n: 'FN: censurada predicha no censurada', marker: { color: p.banda, line: { color: p.banda, width: 1.5 } } },
+    { k: 'VP', n: 'VP: censurada, acierto', marker: barraClase(p, true) },
   ];
   const trazas = celdas.map(c => ({ type: 'bar', orientation: 'h', name: c.n, y, x: E.por_tema.map(t => 100 * t[c.k] / t.n),
     marker: c.marker,
@@ -622,7 +581,7 @@ G['errores-tema'] = function (marco, D) {
     yaxis: { autorange: 'reversed', tickfont: { size: 20, color: p.tinta } },
   }));
   tabla(marco, ['Tema', 'n', 'VN', 'FP', 'FN', 'VP'], E.por_tema.map(t => [t.tema, t.n, t.VN, t.FP, t.FN, t.VP]),
-    'resultados/test_predicciones.csv (LR · sílabas)');
+    'resultados/test_predicciones.csv (LR sobre sílabas)');
 };
 
 // 12. Rasgos P3 -----------------------------------------------------------------
@@ -659,7 +618,7 @@ G['rasgos'] = function (marco, D) {
     marco.querySelector('[data-componente="rasgos-conclusion"]').innerHTML = `<b>${L.titulo}.</b> Pasa el cursor para ver la glosa.`;
     const orden = arr => [...arr].sort((a, b) => Math.abs(b.lambda) - Math.abs(a.lambda));
     const c = orden(L.c), n = orden(L.n);
-    const hov = (r, clase) => `<b>${esc(r.termino)}</b>${GLOSA[r.termino] ? ' · ' + GLOSA[r.termino] : ''}<br>λ = ${r.lambda}${r.extra ? '<br>' + r.extra : ''}<br>apunta a: ${clase}`;
+    const hov = (r, clase) => `<b>${esc(r.termino)}</b>${GLOSA[r.termino] ? ': ' + GLOSA[r.termino] : ''}<br>λ = ${r.lambda}${r.extra ? '<br>' + r.extra : ''}<br>apunta a: ${clase}`;
     const trazas = [
       { type: 'bar', orientation: 'h', x: c.map(r => r.lambda), y: c.map(r => r.termino), xaxis: 'x', yaxis: 'y',
         marker: barraClase(p, true), hovertext: c.map(r => hov(r, 'censurada')), hoverinfo: 'text' },
@@ -735,7 +694,7 @@ G['colocaciones'] = function (marco, D) {
     g.addEventListener('mousemove', ev => {
       const t = g.dataset.t;
       el.querySelectorAll('.enlace, .nodo-c').forEach(x => x.classList.toggle('atenuado', x.dataset.t !== t));
-      mostrarTooltip(ev, `<b lang="zh-Hans" style="font-size:22px">${esc(t)}</b>${GLOSA[t] ? ' · ' + GLOSA[t] : ''}<br>Información mutua con ${nodo}: ${g.dataset.mi}<br>Clase: ${g.dataset.clase}`);
+      mostrarTooltip(ev, `<b lang="zh-Hans" style="font-size:22px">${esc(t)}</b>${GLOSA[t] ? ': ' + GLOSA[t] : ''}<br>Información mutua con ${nodo}: ${g.dataset.mi}<br>Clase: ${g.dataset.clase}`);
     });
     g.addEventListener('mouseleave', () => { el.querySelectorAll('.atenuado').forEach(x => x.classList.remove('atenuado')); ocultarTooltip(); });
   });
@@ -754,7 +713,8 @@ C['kpis-corpus'] = function (el, D) {
   el.innerHTML = [
     [miles(c.total), 'publicaciones (2012–2017)'],
     [pct1(c.pct_censuradas), `censuradas (${c.censuradas})`],
-    ['8 · 4', 'temas · categorías'],
+    ['8', 'temas'],
+    ['4', 'categorías'],
     [`${miles(c.particiones.train)} / ${c.particiones.val} / ${c.particiones.test}`, `train / val / test (se quitaron ${c.casi_duplicados.n} casi duplicados)`],
   ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
 };
@@ -776,12 +736,12 @@ C['explorador'] = function (el, D) {
 };
 
 const DETALLE_PIPELINE = {
-  datos: { t: 'Corpus de Ng et al. (2018)', s: 'data_nlp4if_2018/', e: '16 CSV: 8 temas × {censurado, no censurado}', o: '—',
+  datos: { t: 'Corpus de Ng et al. (2018)', s: 'data_nlp4if_2018/', e: '16 CSV: 8 temas, cada uno censurado y no censurado', o: 'no aplica',
     d: 'Publicaciones de 2012–2017 recuperadas por palabra clave. No censuradas: Sina Weibo; censuradas: FreeWeibo y WeiboScope.' },
   consolidacion: { t: 'Consolidación', s: 'consolidacion.py', e: 'data_nlp4if_2018/*.csv', o: 'corpus_zh.csv',
     d: 'Une los 16 CSV, quita U+200B y espacios de los extremos, elimina vacíos, etiquetas contradictorias y duplicados.' },
   particion: { t: 'Partición estratificada', s: 'particion.py', e: 'corpus_zh.csv', o: 'particiones/train, val, test',
-    d: 'Aleatoria, estratificada por clase y tema (70/15/15), semilla 2049.' },
+    d: 'Aleatoria, estratificada por clase y tema (70/15/15).' },
   fuga: { t: 'Casi duplicados', s: 'fuga.py --excluir', e: 'particiones/', o: 'resultados/casi_duplicados.csv',
     d: 'Similitud ≥ 0.9 entre particiones: quita de val y test los reenvíos de publicaciones de train.' },
   clasicos: { t: 'Modelos clásicos', p: 'P1', s: 'clasicos.py', e: 'train (ajuste), val (elección)', o: 'resultados/clasicos_val.csv',
@@ -792,11 +752,11 @@ const DETALLE_PIPELINE = {
     d: 'FastText preentrenado (Common Crawl) y Word2Vec / FastText entrenados solo con train. Promedio de vectores + escalado + LR.' },
   rasgos: { t: 'Rasgos discriminativos', p: 'P3', s: 'rasgos.py', e: 'train + val + test (2 123 publicaciones)', o: 'resultados/rasgos_*.csv',
     d: 'Razón de Naive Bayes λ, términos consistentes, Jaccard contra azar, Cochran–Mantel–Haenszel, colocaciones y POS (χ², V de Cramér).' },
-  robustez: { t: 'Controles de robustez', p: 'P1 · P2', s: 'robustez.py', e: 'train + val', o: 'resultados/robustez_*.csv',
+  robustez: { t: 'Controles de robustez', p: 'P1 y P2', s: 'robustez.py', e: 'train + val', o: 'resultados/robustez_*.csv',
     d: 'Validación cruzada 5 × 3, bandera U+200B, términos de plataforma, regla de palabras políticas y dejar un tema fuera.' },
-  evaluacion: { t: 'Evaluación final en test', p: 'P1 · P2', s: 'evaluacion.py', e: 'train + val (reentrenar), test', o: 'resultados/test_*.csv',
+  evaluacion: { t: 'Evaluación final en test', p: 'P1 y P2', s: 'evaluacion.py', e: 'train + val (reentrenar), test', o: 'resultados/test_*.csv',
     d: 'Mejor configuración de cada modelo en val; F1 macro con IC bootstrap (1 000), matrices, desglose por tema y longitud, McNemar.' },
-  analisis: { t: 'Matrices, curvas y errores', p: 'P1 · P2', s: 'analisis_final.ipynb', e: 'resultados/test_*.csv', o: 'img/final_*.png',
+  analisis: { t: 'Matrices, curvas y errores', p: 'P1 y P2', s: 'analisis_final.ipynb', e: 'resultados/test_*.csv', o: 'img/final_*.png',
     d: 'Matrices de confusión, curvas ROC y precisión-exhaustividad, análisis de errores por tema.' },
 };
 C['pipeline'] = function (el) {
@@ -845,7 +805,7 @@ C['unidades'] = function (el, D) {
     (lista.length > max ? ` <small>… (${lista.length} en total)</small>` : '');
   el.innerHTML = `
     <dt>Texto</dt><dd lang="zh-Hans" style="font-size:25px">${esc(u.texto)}</dd>
-    <dt>Palabras · jieba</dt><dd>Segmentación con diccionario de usuario (13 nombres); conserva las de un carácter (38.6 % de los tokens).</dd>
+    <dt>Palabras (jieba)</dt><dd>Segmentación con diccionario de usuario (13 nombres); conserva las de un carácter (38.6 % de los tokens).</dd>
     <dt>Caracteres</dt><dd class="zh" lang="zh-Hans">${fila(u.caracteres, 14)}</dd>
     <dt>Sílabas sin tono</dt><dd>${fila(u.silabas, 12)}</dd>
     <dt>Bigramas de sílabas</dt><dd>${fila(u.bigramas_silabas, 7)}</dd>`;
@@ -854,7 +814,7 @@ C['unidades'] = function (el, D) {
 C['kpis-errores'] = function (el, D) {
   const E = D.errores;
   el.innerHTML = [
-    [`${E.errores} / ${E.n_test}`, 'errores de LR · sílabas en test'],
+    [`${E.errores} / ${E.n_test}`, 'errores de LR (sílabas) en test'],
     [E.fp, 'falsos positivos'], [E.fn, 'falsos negativos'],
     [E.comunes_siete, 'errores que cometen los siete modelos'],
   ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -880,7 +840,7 @@ C['errores-tipicos'] = function (el, D) {
       <div class="etiquetas">
         <span class="chip ${e.censurada ? 'cens' : 'nocens'}">real: ${e.censurada ? 'censurada' : 'no censurada'}</span>
         <span class="chip neutro">LR predice: ${e.pred_lr ? 'censurada' : 'no censurada'}</span>
-        <span class="chip neutro">${e.tema} · fallan ${e.fallan} de 7</span>
+        <span class="chip neutro">${e.tema}, fallan ${e.fallan} de 7</span>
       </div>
       <div class="texto" lang="zh-Hans"><span class="censura fragment" data-fragment-index="${i}">${esc(e.texto.length > 90 ? e.texto.slice(0, 90) + '…' : e.texto)}</span></div>
       <div class="trad"><span class="censura fragment" data-fragment-index="${i}">${esc(e.traduccion)}</span></div>
@@ -927,13 +887,13 @@ C['conclusiones'] = function (el, D) {
   el.innerHTML = `
     <div class="tarjeta greca conclusion-p"><span class="sello chico">P1</span>
       <p class="respuesta">Sí, pero con atajos.</p>
-      <ul><li>SVM · sílabas: <b>${f3(svm.f1_macro_test)}</b> [${f3(svm.ic95_bajo)}–${f3(svm.ic95_alto)}]; LR ${f3(lr.f1_macro_test)}; solo longitud ${f3(lon.f1_macro_test)}.</li>
+      <ul><li>SVM (sílabas): <b>${f3(svm.f1_macro_test)}</b> [${f3(svm.ic95_bajo)}–${f3(svm.ic95_alto)}]; LR ${f3(lr.f1_macro_test)}; solo longitud ${f3(lon.f1_macro_test)}.</li>
       <li>La mejor unidad: sílabas de pinyin sin tono.</li>
       <li>Pero al dejar fuera boxilai, kindergarten, fifty-cent o smog cae a ${f3(Math.min(...vals))}–${f3(Math.max(...vals))}, y la bandera U+200B sola da ${f3(ctl['solo bandera U+200B'].f1_media)}.</li></ul></div>
     <div class="tarjeta greca conclusion-p"><span class="sello chico">P2</span>
       <p class="respuesta">No mejoran.</p>
       <ul><li>Mejor denso: ${nombreModelo(D, 'densa:preentrenado:palabras')}, <b>${f3(pre.f1_macro_test)}</b>.</li>
-      <li>McNemar entre ${nombreClave(D, mc.v4.modelo_a)} (mejor disperso en val, no la SVM) y el preentrenado: p = ${mc.v4.p_valor} (v4); ${mc.v2.p_valor} y ${mc.v3.p_valor} con otras particiones.</li>
+      <li>McNemar entre ${nombreClave(D, mc.v4.modelo_a)} (mejor disperso en val, no la SVM) y el preentrenado: p = ${mc.v4.p_valor}.</li>
       <li>Corpus pequeño para vectores propios; el 7.4 % de los tokens de val no está en el vocabulario preentrenado <small>(pipeline.md)</small>.</li>
       <li>Eufemismos: solo ${euf.n} publicaciones de test (${euf.censurados} censuradas): sin conclusión.</li></ul></div>
     <div class="tarjeta greca conclusion-p"><span class="sello chico">P3</span>

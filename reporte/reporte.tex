@@ -261,7 +261,8 @@ Clase mayoritaria  & ---      & 0.348 & 0.347 & 0.325--0.372 & 0.532 & 0.000 & 0
 \end{tabular}
 \caption{Evaluación final en \textbf{test} (316 publicaciones). Cada modelo usa la
 mejor configuración elegida en val y se reentrena con train + val. IC: bootstrap del
-F1 macro.}
+F1 macro. F1 val con 3 decimales, como en \texttt{test\_metricas.csv} (el modelo de
+lenguaje obtiene 0.7585).}
 \label{tab:principal}
 \end{table*}
 
@@ -303,7 +304,7 @@ FastText propio & 0.729 & 0.711 & 0.707 & --- \\
 \end{tabular}
 \caption{F1 macro en \textbf{val} de la mejor configuración de cada modelo y unidad de
 texto (síl.: sílabas; car.: caracteres; pal.: palabras; bi-síl.: bigramas de sílabas).
-El modelo de lenguaje de caracteres obtiene 0.758.}
+El modelo de lenguaje de caracteres obtiene 0.7585.}
 \label{tab:repr}
 \end{table}
 
@@ -464,7 +465,8 @@ significativa, $p = 0.22$). Los rasgos gramaticales aportan poco frente al léxi
   plataforma). Las medimos en los controles, pero no podemos descartar otras.
 \item \textbf{Artefacto en fifty-cent.} En este tema (543 de 2\,131 publicaciones) el
   94.5\,\% de las no censuradas contiene \zh{五毛党} y el 96.0\,\% de las censuradas
-  contiene \zh{五毛} sin \zh{党}. Es probable que cada fuente se recuperara con una
+  contiene \zh{五毛} sin \zh{党} (porcentajes calculados directamente sobre
+  \texttt{corpus\_zh.csv}). Es probable que cada fuente se recuperara con una
   consulta distinta, de modo que el rasgo más fuerte del modelo refleja la recolección
   y no un rasgo lingüístico, y las métricas de ese tema pueden estar infladas. No lo
   controlamos ni lo medimos: el control de término de búsqueda usa \zh{五毛}, que
