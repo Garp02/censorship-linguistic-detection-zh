@@ -1,0 +1,148 @@
+{
+ "filas": [
+  {
+   "modelo": "dispersa:svm:silabas",
+   "nombre": "SVM · sílabas",
+   "familia": "disperso",
+   "config": {
+    "ngramas": [
+     1,
+     3
+    ],
+    "C": 1.0
+   },
+   "f1_macro_val": 0.834,
+   "f1_macro_test": 0.806,
+   "ic95_bajo": 0.758,
+   "ic95_alto": 0.848,
+   "exactitud": 0.807,
+   "precision_censurado": 0.8,
+   "exhaustividad_censurado": 0.784
+  },
+  {
+   "modelo": "dispersa:lr:silabas",
+   "nombre": "LR · sílabas",
+   "familia": "disperso",
+   "config": {
+    "ngramas": [
+     1,
+     3
+    ],
+    "C": 10.0
+   },
+   "f1_macro_val": 0.834,
+   "f1_macro_test": 0.793,
+   "ic95_bajo": 0.742,
+   "ic95_alto": 0.837,
+   "exactitud": 0.794,
+   "precision_censurado": 0.794,
+   "exhaustividad_censurado": 0.757
+  },
+  {
+   "modelo": "dispersa:nb:silabas",
+   "nombre": "NB · sílabas",
+   "familia": "disperso",
+   "config": {
+    "ngramas": [
+     1,
+     3
+    ],
+    "alpha": 0.5
+   },
+   "f1_macro_val": 0.815,
+   "f1_macro_test": 0.745,
+   "ic95_bajo": 0.696,
+   "ic95_alto": 0.788,
+   "exactitud": 0.747,
+   "precision_censurado": 0.746,
+   "exhaustividad_censurado": 0.696
+  },
+  {
+   "modelo": "densa:preentrenado:palabras",
+   "nombre": "FastText preentrenado · palabras",
+   "familia": "denso",
+   "config": {
+    "C": 0.01
+   },
+   "f1_macro_val": 0.774,
+   "f1_macro_test": 0.732,
+   "ic95_bajo": 0.68,
+   "ic95_alto": 0.776,
+   "exactitud": 0.734,
+   "precision_censurado": 0.732,
+   "exhaustividad_censurado": 0.682
+  },
+  {
+   "modelo": "lenguaje:lm:caracteres",
+   "nombre": "Modelo de lenguaje · caracteres",
+   "familia": "lenguaje",
+   "config": {
+    "n": 1,
+    "k": 0.5
+   },
+   "f1_macro_val": 0.758,
+   "f1_macro_test": 0.73,
+   "ic95_bajo": 0.679,
+   "ic95_alto": 0.777,
+   "exactitud": 0.731,
+   "precision_censurado": 0.709,
+   "exhaustividad_censurado": 0.723
+  },
+  {
+   "modelo": "densa:word2vec:silabas",
+   "nombre": "Word2Vec propio · sílabas",
+   "familia": "denso",
+   "config": {
+    "C": 100.0
+   },
+   "f1_macro_val": 0.732,
+   "f1_macro_test": 0.694,
+   "ic95_bajo": 0.645,
+   "ic95_alto": 0.745,
+   "exactitud": 0.696,
+   "precision_censurado": 0.681,
+   "exhaustividad_censurado": 0.662
+  },
+  {
+   "modelo": "densa:fasttext:silabas",
+   "nombre": "FastText propio · sílabas",
+   "familia": "denso",
+   "config": {
+    "C": 0.1
+   },
+   "f1_macro_val": 0.729,
+   "f1_macro_test": 0.647,
+   "ic95_bajo": 0.594,
+   "ic95_alto": 0.698,
+   "exactitud": 0.649,
+   "precision_censurado": 0.624,
+   "exhaustividad_censurado": 0.628
+  },
+  {
+   "modelo": "base:lr:longitud",
+   "nombre": "Solo longitud",
+   "familia": "base",
+   "config": {},
+   "f1_macro_val": 0.582,
+   "f1_macro_test": 0.577,
+   "ic95_bajo": 0.521,
+   "ic95_alto": 0.629,
+   "exactitud": 0.585,
+   "precision_censurado": 0.569,
+   "exhaustividad_censurado": 0.473
+  },
+  {
+   "modelo": "base:mayoritaria:-",
+   "nombre": "Clase mayoritaria",
+   "familia": "base",
+   "config": {},
+   "f1_macro_val": 0.348,
+   "f1_macro_test": 0.347,
+   "ic95_bajo": 0.325,
+   "ic95_alto": 0.372,
+   "exactitud": 0.532,
+   "precision_censurado": 0.0,
+   "exhaustividad_censurado": 0.0
+  }
+ ]
+}

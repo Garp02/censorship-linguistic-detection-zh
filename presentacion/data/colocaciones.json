@@ -1,0 +1,162 @@
+{
+ "五毛": {
+  "censurado": [
+   {
+    "termino": "培训",
+    "mi": 5.5
+   },
+   {
+    "termino": "自由派",
+    "mi": 5.09
+   },
+   {
+    "termino": "白",
+    "mi": 4.95
+   },
+   {
+    "termino": "粉红",
+    "mi": 4.67
+   },
+   {
+    "termino": "一批",
+    "mi": 4.35
+   },
+   {
+    "termino": "走狗",
+    "mi": 4.35
+   },
+   {
+    "termino": "狗",
+    "mi": 4.25
+   },
+   {
+    "termino": "评员",
+    "mi": 3.67
+   },
+   {
+    "termino": "左",
+    "mi": 3.5
+   },
+   {
+    "termino": "公知",
+    "mi": 3.38
+   }
+  ],
+  "no censurado": [
+   {
+    "termino": "党们",
+    "mi": 5.16
+   },
+   {
+    "termino": "党",
+    "mi": 4.95
+   },
+   {
+    "termino": "方便面",
+    "mi": 4.75
+   },
+   {
+    "termino": "著名",
+    "mi": 4.43
+   },
+   {
+    "termino": "编辑",
+    "mi": 4.16
+   },
+   {
+    "termino": "奴才",
+    "mi": 3.99
+   },
+   {
+    "termino": "水军",
+    "mi": 3.75
+   },
+   {
+    "termino": "自干",
+    "mi": 3.36
+   },
+   {
+    "termino": "粉红",
+    "mi": 3.29
+   },
+   {
+    "termino": "变成",
+    "mi": 3.29
+   }
+  ]
+ },
+ "政府": {
+  "censurado": [
+   {
+    "termino": "治理",
+    "mi": 4.64
+   },
+   {
+    "termino": "舔",
+    "mi": 4.64
+   },
+   {
+    "termino": "给",
+    "mi": 2.77
+   },
+   {
+    "termino": "霾",
+    "mi": 1.6
+   },
+   {
+    "termino": "在",
+    "mi": 0.79
+   },
+   {
+    "termino": "的",
+    "mi": 0.76
+   },
+   {
+    "termino": "是",
+    "mi": 0.51
+   }
+  ],
+  "no censurado": [
+   {
+    "termino": "乳",
+    "mi": 7.74
+   },
+   {
+    "termino": "解决不了",
+    "mi": 7.52
+   },
+   {
+    "termino": "房",
+    "mi": 7.42
+   },
+   {
+    "termino": "朝阳区",
+    "mi": 6.1
+   },
+   {
+    "termino": "更是",
+    "mi": 6.0
+   },
+   {
+    "termino": "官员",
+    "mi": 5.54
+   },
+   {
+    "termino": "为",
+    "mi": 2.8
+   },
+   {
+    "termino": "和",
+    "mi": 1.81
+   },
+   {
+    "termino": "有",
+    "mi": 1.06
+   },
+   {
+    "termino": "是",
+    "mi": 0.59
+   }
+  ]
+ }
+}

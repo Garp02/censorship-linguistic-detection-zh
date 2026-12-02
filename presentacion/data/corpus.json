@@ -1,0 +1,99 @@
+{
+ "total": 2131,
+ "censuradas": 999,
+ "pct_censuradas": 46.87939934303144,
+ "temas": [
+  {
+   "tema": "censored",
+   "categoria": "censura y propaganda en internet",
+   "censuradas": 193,
+   "no_censuradas": 215
+  },
+  {
+   "tema": "fifty-cent",
+   "categoria": "censura y propaganda en internet",
+   "censuradas": 253,
+   "no_censuradas": 290
+  },
+  {
+   "tema": "boxilai",
+   "categoria": "Bo Xilai",
+   "censuradas": 125,
+   "no_censuradas": 75
+  },
+  {
+   "tema": "kindergarten",
+   "categoria": "abuso en guarderías",
+   "censuradas": 53,
+   "no_censuradas": 93
+  },
+  {
+   "tema": "smog",
+   "categoria": "contaminación e inocuidad alimentaria",
+   "censuradas": 218,
+   "no_censuradas": 239
+  },
+  {
+   "tema": "ditch-oil",
+   "categoria": "contaminación e inocuidad alimentaria",
+   "censuradas": 119,
+   "no_censuradas": 136
+  },
+  {
+   "tema": "melamine",
+   "categoria": "contaminación e inocuidad alimentaria",
+   "censuradas": 17,
+   "no_censuradas": 37
+  },
+  {
+   "tema": "poisonous-milk-powder",
+   "categoria": "contaminación e inocuidad alimentaria",
+   "censuradas": 21,
+   "no_censuradas": 47
+  }
+ ],
+ "u200b": {
+  "0": {
+   "con": 684,
+   "total": 1132,
+   "pct": 60.42402826855124
+  },
+  "1": {
+   "con": 22,
+   "total": 999,
+   "pct": 2.2022022022022023
+  }
+ },
+ "fifty_cent": {
+  "n_tema": 543,
+  "no_censuradas": {
+   "total": 290,
+   "wumaodang": 274,
+   "wumao_sin_dang": 10,
+   "otras": 6,
+   "pct_wumaodang": 94.48275862068965,
+   "pct_wumao_sin_dang": 3.4482758620689653
+  },
+  "censuradas": {
+   "total": 253,
+   "wumaodang": 9,
+   "wumao_sin_dang": 243,
+   "otras": 1,
+   "pct_wumaodang": 3.5573122529644268,
+   "pct_wumao_sin_dang": 96.04743083003953
+  }
+ },
+ "particiones": {
+  "train": 1491,
+  "val": 316,
+  "test": 316
+ },
+ "casi_duplicados": {
+  "n": 8,
+  "por_particion": {
+   "val": 4,
+   "test": 4
+  },
+  "etiqueta_contraria": 3
+ }
+}

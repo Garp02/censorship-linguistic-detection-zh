@@ -1,0 +1,51 @@
+{
+ "orden": [
+  "dispersa:svm:silabas",
+  "dispersa:lr:silabas",
+  "dispersa:nb:silabas",
+  "densa:preentrenado:palabras",
+  "lenguaje:lm:caracteres",
+  "densa:word2vec:silabas",
+  "densa:fasttext:silabas",
+  "base:lr:longitud",
+  "base:mayoritaria:-"
+ ],
+ "modelos": {
+  "dispersa:svm:silabas": {
+   "nombre": "SVM · sílabas",
+   "familia": "disperso"
+  },
+  "dispersa:lr:silabas": {
+   "nombre": "LR · sílabas",
+   "familia": "disperso"
+  },
+  "dispersa:nb:silabas": {
+   "nombre": "NB · sílabas",
+   "familia": "disperso"
+  },
+  "densa:preentrenado:palabras": {
+   "nombre": "FastText preentrenado · palabras",
+   "familia": "denso"
+  },
+  "lenguaje:lm:caracteres": {
+   "nombre": "Modelo de lenguaje · caracteres",
+   "familia": "lenguaje"
+  },
+  "densa:word2vec:silabas": {
+   "nombre": "Word2Vec propio · sílabas",
+   "familia": "denso"
+  },
+  "densa:fasttext:silabas": {
+   "nombre": "FastText propio · sílabas",
+   "familia": "denso"
+  },
+  "base:lr:longitud": {
+   "nombre": "Solo longitud",
+   "familia": "base"
+  },
+  "base:mayoritaria:-": {
+   "nombre": "Clase mayoritaria",
+   "familia": "base"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "_nota": "Valores de referencia del reporte (evaluación final v4) dados en las instrucciones. verificar_datos.py los compara con los JSON generados desde resultados/ y el corpus. No se editan para que coincidan.",
+ "corpus": {
+  "total": 2131,
+  "pct_censuradas": 46.9,
+  "particiones": {"train": 1491, "val": 316, "test": 316},
+  "casi_duplicados": 8,
+  "u200b_pct_no_censuradas": 60.4,
+  "u200b_pct_censuradas": 2.2,
+  "fifty_pct_no_censuradas_wumaodang": 94.5,
+  "fifty_pct_censuradas_wumao_sin_dang": 96.0
+ },
+ "metricas_test": {
+  "dispersa:svm:silabas":        {"f1": 0.806, "ic": [0.758, 0.848]},
+  "dispersa:lr:silabas":         {"f1": 0.793, "ic": [0.742, 0.837]},
+  "dispersa:nb:silabas":         {"f1": 0.745, "ic": [0.696, 0.788]},
+  "densa:preentrenado:palabras": {"f1": 0.732, "ic": [0.680, 0.776]},
+  "lenguaje:lm:caracteres":      {"f1": 0.730, "ic": [0.679, 0.777]},
+  "densa:word2vec:silabas":      {"f1": 0.694, "ic": [0.645, 0.745]},
+  "densa:fasttext:silabas":      {"f1": 0.647, "ic": [0.594, 0.698]},
+  "base:lr:longitud":            {"f1": 0.577, "ic": [0.521, 0.629]},
+  "base:mayoritaria:-":          {"f1": 0.347, "ic": [0.325, 0.372]}
+ },
+ "representacion_val": {
+  "lr":           {"silabas": 0.834, "caracteres": 0.825, "palabras": 0.770, "bigramas_silabas": 0.817},
+  "svm":          {"silabas": 0.834, "caracteres": 0.821, "palabras": 0.765, "bigramas_silabas": 0.814},
+  "nb":           {"silabas": 0.815, "caracteres": 0.814, "palabras": 0.790, "bigramas_silabas": 0.799},
+  "preentrenado": {"caracteres": 0.747, "palabras": 0.774},
+  "word2vec":     {"silabas": 0.732, "caracteres": 0.714, "palabras": 0.722},
+  "fasttext":     {"silabas": 0.729, "caracteres": 0.711, "palabras": 0.707}
+ },
+ "auc": {
+  "dispersa:svm:silabas": 0.875, "dispersa:lr:silabas": 0.873, "dispersa:nb:silabas": 0.818,
+  "densa:preentrenado:palabras": 0.821, "lenguaje:lm:caracteres": 0.800,
+  "densa:word2vec:silabas": 0.741, "densa:fasttext:silabas": 0.729, "base:lr:longitud": 0.602
+ },
+ "mcnemar": {
+  "v4": {"solo_a_acierta": 45, "solo_b_acierta": 26, "p_valor": 0.032},
+  "v2": {"p_valor": 0.023},
+  "v3": {"p_valor": 0.058}
+ },
+ "estabilidad": {
+  "lr":           {"v2": 0.800, "v3": 0.789, "v4": 0.793},
+  "svm":          {"v2": 0.797, "v3": 0.780, "v4": 0.806},
+  "nb":           {"v2": 0.775, "v3": 0.782, "v4": 0.745},
+  "lm":           {"v2": 0.793, "v3": 0.746, "v4": 0.730},
+  "preentrenado": {"v2": 0.737, "v3": 0.742, "v4": 0.732},
+  "word2vec":     {"v2": 0.711, "v3": 0.681, "v4": 0.694},
+  "fasttext":     {"v2": 0.710, "v3": 0.656, "v4": 0.647}
+ },
+ "robustez": {
+  "cv": {
+   "dispersa:lr:silabas":         {"f1_media": 0.795, "f1_desv": 0.017},
+   "densa:preentrenado:palabras": {"f1_media": 0.743, "f1_desv": 0.021},
+   "lenguaje:lm:caracteres":      {"f1_media": 0.743, "f1_desv": 0.019},
+   "base:lr:longitud":            {"f1_media": 0.557, "f1_desv": 0.020}
+  },
+  "controles": {
+   "solo bandera U+200B": 0.775,
+   "caracteres sobre texto_original (con U+200B)": 0.849,
+   "caracteres sobre texto_zh (sin U+200B)": 0.812,
+   "regla de palabras políticas": 0.508,
+   "mejor disperso": 0.794,
+   "mejor disperso sin términos de plataforma": 0.794
+  }
+ },
+ "tema_fuera_rango": [0.44, 0.62],
+ "errores": {"errores": 65, "fp": 29, "fn": 36, "comunes_siete": 22},
+ "rasgos": {
+  "consistentes_censurado": ["特色", "共产党", "主席", "中共", "毛", "公民", "文革", "依法治国", "体制", "权力", "贪腐", "人民", "民众", "百姓"],
+  "consistentes_no_censurado": ["这件", "真的", "道德", "行为", "伤害", "幼儿园", "底线", "生活", "市场", "怎么"],
+  "jaccard": {"20": [0.017, 0.009], "50": [0.019, 0.011], "100": [0.028, 0.018]},
+  "or_cmh": 3.36,
+  "v_cramer_global": 0.03,
+  "v_cramer_boxilai": 0.11
+ },
+ "colocaciones_wumao": {
+  "censurado": ["走狗", "狗", "自由派", "公知"],
+  "no censurado": ["党", "水军", "编辑"]
+ }
+}

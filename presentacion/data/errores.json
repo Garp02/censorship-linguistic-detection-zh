@@ -1,0 +1,74 @@
+{
+ "modelo": "dispersa:lr:silabas",
+ "n_test": 316,
+ "errores": 65,
+ "fp": 29,
+ "fn": 36,
+ "comunes_siete": 22,
+ "por_tema": [
+  {
+   "tema": "censored",
+   "VN": 27,
+   "FP": 5,
+   "FN": 4,
+   "VP": 25,
+   "n": 61
+  },
+  {
+   "tema": "fifty-cent",
+   "VN": 40,
+   "FP": 2,
+   "FN": 6,
+   "VP": 32,
+   "n": 80
+  },
+  {
+   "tema": "boxilai",
+   "VN": 2,
+   "FP": 9,
+   "FN": 0,
+   "VP": 19,
+   "n": 30
+  },
+  {
+   "tema": "kindergarten",
+   "VN": 14,
+   "FP": 0,
+   "FN": 5,
+   "VP": 3,
+   "n": 22
+  },
+  {
+   "tema": "smog",
+   "VN": 27,
+   "FP": 9,
+   "FN": 11,
+   "VP": 20,
+   "n": 67
+  },
+  {
+   "tema": "ditch-oil",
+   "VN": 18,
+   "FP": 2,
+   "FN": 9,
+   "VP": 8,
+   "n": 37
+  },
+  {
+   "tema": "melamine",
+   "VN": 6,
+   "FP": 0,
+   "FN": 0,
+   "VP": 3,
+   "n": 9
+  },
+  {
+   "tema": "poisonous-milk-powder",
+   "VN": 5,
+   "FP": 2,
+   "FN": 1,
+   "VP": 2,
+   "n": 10
+  }
+ ]
+}

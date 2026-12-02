@@ -1,0 +1,15 @@
+{
+ "n": 12,
+ "censurados": 9,
+ "f1": {
+  "dispersa:lr:silabas": 0.899,
+  "dispersa:svm:silabas": 0.899,
+  "dispersa:nb:silabas": 0.657,
+  "densa:preentrenado:palabras": 0.778,
+  "lenguaje:lm:caracteres": 0.778,
+  "densa:word2vec:silabas": 0.58,
+  "densa:fasttext:silabas": 0.58,
+  "base:lr:longitud": 0.778,
+  "base:mayoritaria:-": 0.2
+ }
+}

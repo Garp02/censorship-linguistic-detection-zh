@@ -1,0 +1,213 @@
+{
+ "modelos": [
+  "dispersa:lr:silabas",
+  "densa:preentrenado:palabras",
+  "lenguaje:lm:caracteres"
+ ],
+ "referencia_longitud_cv": {
+  "f1_media": 0.557,
+  "f1_desv": 0.02
+ },
+ "filas": [
+  {
+   "tema": "censored",
+   "n_test": 61,
+   "censurados_test": 29,
+   "test": {
+    "dispersa:lr:silabas": 0.852,
+    "densa:preentrenado:palabras": 0.747,
+    "lenguaje:lm:caracteres": 0.783,
+    "base:lr:longitud": 0.614
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.724,
+     "publicaciones": 346
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.712,
+     "publicaciones": 346
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.678,
+     "publicaciones": 346
+    }
+   }
+  },
+  {
+   "tema": "fifty-cent",
+   "n_test": 80,
+   "censurados_test": 38,
+   "test": {
+    "dispersa:lr:silabas": 0.899,
+    "densa:preentrenado:palabras": 0.8,
+    "lenguaje:lm:caracteres": 0.75,
+    "base:lr:longitud": 0.516
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.577,
+     "publicaciones": 462
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.539,
+     "publicaciones": 462
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.576,
+     "publicaciones": 462
+    }
+   }
+  },
+  {
+   "tema": "boxilai",
+   "n_test": 30,
+   "censurados_test": 19,
+   "test": {
+    "dispersa:lr:silabas": 0.558,
+    "densa:preentrenado:palabras": 0.549,
+    "lenguaje:lm:caracteres": 0.46,
+    "base:lr:longitud": 0.4
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.48,
+     "publicaciones": 169
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.509,
+     "publicaciones": 169
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.441,
+     "publicaciones": 169
+    }
+   }
+  },
+  {
+   "tema": "kindergarten",
+   "n_test": 22,
+   "censurados_test": 8,
+   "test": {
+    "dispersa:lr:silabas": 0.697,
+    "densa:preentrenado:palabras": 0.664,
+    "lenguaje:lm:caracteres": 0.612,
+    "base:lr:longitud": 0.408
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.584,
+     "publicaciones": 124
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.526,
+     "publicaciones": 124
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.564,
+     "publicaciones": 124
+    }
+   }
+  },
+  {
+   "tema": "smog",
+   "n_test": 67,
+   "censurados_test": 31,
+   "test": {
+    "dispersa:lr:silabas": 0.698,
+    "densa:preentrenado:palabras": 0.707,
+    "lenguaje:lm:caracteres": 0.716,
+    "base:lr:longitud": 0.574
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.563,
+     "publicaciones": 387
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.616,
+     "publicaciones": 387
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.555,
+     "publicaciones": 387
+    }
+   }
+  },
+  {
+   "tema": "ditch-oil",
+   "n_test": 37,
+   "censurados_test": 17,
+   "test": {
+    "dispersa:lr:silabas": 0.679,
+    "densa:preentrenado:palabras": 0.575,
+    "lenguaje:lm:caracteres": 0.608,
+    "base:lr:longitud": 0.699
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.741,
+     "publicaciones": 217
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.743,
+     "publicaciones": 217
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.719,
+     "publicaciones": 217
+    }
+   }
+  },
+  {
+   "tema": "melamine",
+   "n_test": 9,
+   "censurados_test": 3,
+   "test": {
+    "dispersa:lr:silabas": 1.0,
+    "densa:preentrenado:palabras": 1.0,
+    "lenguaje:lm:caracteres": 1.0,
+    "base:lr:longitud": 0.649
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.697,
+     "publicaciones": 44
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.697,
+     "publicaciones": 44
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.749,
+     "publicaciones": 44
+    }
+   }
+  },
+  {
+   "tema": "poisonous-milk-powder",
+   "n_test": 10,
+   "censurados_test": 3,
+   "test": {
+    "dispersa:lr:silabas": 0.67,
+    "densa:preentrenado:palabras": 0.867,
+    "lenguaje:lm:caracteres": 0.762,
+    "base:lr:longitud": 0.792
+   },
+   "fuera": {
+    "dispersa:lr:silabas": {
+     "f1": 0.638,
+     "publicaciones": 58
+    },
+    "densa:preentrenado:palabras": {
+     "f1": 0.688,
+     "publicaciones": 58
+    },
+    "lenguaje:lm:caracteres": {
+     "f1": 0.676,
+     "publicaciones": 58
+    }
+   }
+  }
+ ]
+}

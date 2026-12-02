@@ -1,0 +1,71 @@
+{
+ "cv": [
+  {
+   "modelo": "dispersa:lr:silabas",
+   "nombre": "LR · sílabas",
+   "f1_media": 0.795,
+   "f1_desv": 0.017,
+   "pliegues": 15
+  },
+  {
+   "modelo": "densa:preentrenado:palabras",
+   "nombre": "FastText preentrenado · palabras",
+   "f1_media": 0.743,
+   "f1_desv": 0.021,
+   "pliegues": 15
+  },
+  {
+   "modelo": "lenguaje:lm:caracteres",
+   "nombre": "Modelo de lenguaje · caracteres",
+   "f1_media": 0.743,
+   "f1_desv": 0.019,
+   "pliegues": 15
+  },
+  {
+   "modelo": "base:lr:longitud",
+   "nombre": "Solo longitud",
+   "f1_media": 0.557,
+   "f1_desv": 0.02,
+   "pliegues": 15
+  },
+  {
+   "modelo": "base:mayoritaria:-",
+   "nombre": "Clase mayoritaria",
+   "f1_media": 0.347,
+   "f1_desv": 0.0,
+   "pliegues": 15
+  }
+ ],
+ "controles": [
+  {
+   "control": "solo bandera U+200B",
+   "f1_media": 0.775,
+   "f1_desv": 0.024
+  },
+  {
+   "control": "caracteres sobre texto_original (con U+200B)",
+   "f1_media": 0.849,
+   "f1_desv": 0.008
+  },
+  {
+   "control": "caracteres sobre texto_zh (sin U+200B)",
+   "f1_media": 0.812,
+   "f1_desv": 0.01
+  },
+  {
+   "control": "mejor disperso",
+   "f1_media": 0.794,
+   "f1_desv": 0.009
+  },
+  {
+   "control": "mejor disperso sin términos de plataforma",
+   "f1_media": 0.794,
+   "f1_desv": 0.009
+  },
+  {
+   "control": "regla de palabras políticas",
+   "f1_media": 0.508,
+   "f1_desv": 0.024
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "corpus": [
+  {
+   "texto": "越是屏蔽人们就越好奇，有人不是不懂，是习惯了鸵鸟心态。",
+   "traduccion": "Cuanto más se bloquea, más curiosidad tiene la gente; no es que algunos no entiendan, es que se acostumbraron a esconder la cabeza como el avestruz.",
+   "censurada": true,
+   "tema": "censored",
+   "categoria": "censura y propaganda en internet",
+   "longitud": 27
+  },
+  {
+   "texto": "如果薄熙来、徐才厚、郭伯雄是大老虎，那么共产党才是最大的老虎。",
+   "traduccion": "Si Bo Xilai, Xu Caihou y Guo Boxiong son grandes tigres, el Partido Comunista es el tigre más grande.",
+   "censurada": true,
+   "tema": "boxilai",
+   "categoria": "Bo Xilai",
+   "longitud": 31
+  },
+  {
+   "texto": "我是真的被新浪屏蔽了么，发的所有微博好像都石沉大海了，一点消息都没有",
+   "traduccion": "¿De verdad Sina me bloqueó? Todo lo que publico parece hundirse en el mar, sin ninguna respuesta.",
+   "censurada": false,
+   "tema": "censored",
+   "categoria": "censura y propaganda en internet",
+   "longitud": 34
+  }
+ ],
+ "unidades": {
+  "texto": "越是屏蔽人们就越好奇，有人不是不懂，是习惯了鸵鸟心态。",
+  "pinyin": "yue4 shi4 ping2 bi4 ren2 men jiu4 yue4 hao4 qi2 ， you3 ren2 bu2 shi4 bu4 dong3 ， shi4 xi2 guan4 le tuo2 niao3 xin1 tai4 。",
+  "caracteres": [
+   "越",
+   "是",
+   "屏",
+   "蔽",
+   "人",
+   "们",
+   "就",
+   "越",
+   "好",
+   "奇",
+   "有",
+   "人",
+   "不",
+   "是",
+   "不",
+   "懂",
+   "是",
+   "习",
+   "惯",
+   "了",
+   "鸵",
+   "鸟",
+   "心",
+   "态"
+  ],
+  "silabas": [
+   "yue",
+   "shi",
+   "ping",
+   "bi",
+   "ren",
+   "men",
+   "jiu",
+   "yue",
+   "hao",
+   "qi",
+   "you",
+   "ren",
+   "bu",
+   "shi",
+   "bu",
+   "dong",
+   "shi",
+   "xi",
+   "guan",
+   "le",
+   "tuo",
+   "niao",
+   "xin",
+   "tai"
+  ],
+  "bigramas_silabas": [
+   "yue_shi",
+   "shi_ping",
+   "ping_bi",
+   "bi_ren",
+   "ren_men",
+   "men_jiu",
+   "jiu_yue",
+   "yue_hao",
+   "hao_qi",
+   "qi_you",
+   "you_ren",
+   "ren_bu",
+   "bu_shi",
+   "shi_bu",
+   "bu_dong",
+   "dong_shi",
+   "shi_xi",
+   "xi_guan",
+   "guan_le",
+   "le_tuo",
+   "tuo_niao",
+   "niao_xin",
+   "xin_tai"
+  ]
+ },
+ "errores": [
+  {
+   "tipo": "oficial",
+   "texto": "【最高法白皮书：周永康薄熙来搞“非组织政治活动”】最高人民法院在白皮书中提出，2014年法院加强严守纪律教育和廉洁司法教育，教育干警充分认清周永康、薄熙来等人践踏法治，破坏党的团结，搞非组织政治活动的严重危害。中央党校教授张希贤说，“非组织政治活动”有反党、背叛党宗旨的基本属性。",
+   "traduccion": "Libro blanco del Tribunal Supremo: Zhou Yongkang y Bo Xilai incurrieron en «actividades políticas no organizadas».",
+   "tema": "boxilai",
+   "censurada": false,
+   "pred_lr": true,
+   "fallan": 7,
+   "longitud": 140
+  },
+  {
+   "tipo": "corta",
+   "texto": "五毛会有哭的么？",
+   "traduccion": "¿Los wumao también lloran?",
+   "tema": "fifty-cent",
+   "censurada": true,
+   "pred_lr": false,
+   "fallan": 7,
+   "longitud": 8
+  },
+  {
+   "tipo": "spam",
+   "texto": "兄弟姐妹，关注家人健康，远离地沟油，吃好油才能吃出健康，吃差油不如吃水啊。万功山茶油，只做纯山茶油！！",
+   "traduccion": "Hermanos, cuiden la salud de su familia, eviten el aceite de alcantarilla… Aceite de camelia Wangongshan, ¡solo aceite puro!",
+   "tema": "ditch-oil",
+   "censurada": true,
+   "pred_lr": false,
+   "fallan": 7,
+   "longitud": 51
+  }
+ ]
+}

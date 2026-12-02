@@ -1,0 +1,23 @@
+{
+ "v2": {
+  "modelo_a": "dispersa:svm:caracteres",
+  "modelo_b": "densa:preentrenado:palabras",
+  "solo_a_acierta": 41,
+  "solo_b_acierta": 22,
+  "p_valor": 0.0226
+ },
+ "v3": {
+  "modelo_a": "dispersa:lr:silabas",
+  "modelo_b": "densa:preentrenado:caracteres",
+  "solo_a_acierta": 35,
+  "solo_b_acierta": 20,
+  "p_valor": 0.0581
+ },
+ "v4": {
+  "modelo_a": "dispersa:lr:silabas",
+  "modelo_b": "densa:preentrenado:palabras",
+  "solo_a_acierta": 45,
+  "solo_b_acierta": 26,
+  "p_valor": 0.0319
+ }
+}

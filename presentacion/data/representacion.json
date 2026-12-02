@@ -1,0 +1,230 @@
+{
+ "filas": [
+  "lr",
+  "svm",
+  "nb",
+  "preentrenado",
+  "word2vec",
+  "fasttext",
+  "lm"
+ ],
+ "nombres_filas": {
+  "lr": "LR",
+  "svm": "SVM",
+  "nb": "NB",
+  "preentrenado": "FastText preentrenado",
+  "word2vec": "Word2Vec propio",
+  "fasttext": "FastText propio",
+  "lm": "Modelo de lenguaje"
+ },
+ "columnas": [
+  "silabas",
+  "caracteres",
+  "palabras",
+  "bigramas_silabas"
+ ],
+ "nombres_columnas": {
+  "silabas": "sílabas",
+  "caracteres": "caracteres",
+  "palabras": "palabras",
+  "bigramas_silabas": "bigramas de sílabas"
+ },
+ "valores": {
+  "lr": {
+   "silabas": {
+    "f1": 0.8343,
+    "config": {
+     "ngramas": [
+      1,
+      3
+     ],
+     "C": 10.0
+    }
+   },
+   "caracteres": {
+    "f1": 0.8245,
+    "config": {
+     "ngramas": [
+      1,
+      3
+     ],
+     "C": 100.0
+    }
+   },
+   "palabras": {
+    "f1": 0.7703,
+    "config": {
+     "ngramas": [
+      1,
+      2
+     ],
+     "C": 1000.0
+    }
+   },
+   "bigramas_silabas": {
+    "f1": 0.8174,
+    "config": {
+     "ngramas": [
+      1,
+      1
+     ],
+     "C": 100.0
+    }
+   }
+  },
+  "svm": {
+   "silabas": {
+    "f1": 0.8341,
+    "config": {
+     "ngramas": [
+      1,
+      3
+     ],
+     "C": 1.0
+    }
+   },
+   "caracteres": {
+    "f1": 0.8214,
+    "config": {
+     "ngramas": [
+      1,
+      2
+     ],
+     "C": 1.0
+    }
+   },
+   "palabras": {
+    "f1": 0.7654,
+    "config": {
+     "ngramas": [
+      1,
+      1
+     ],
+     "C": 0.1
+    }
+   },
+   "bigramas_silabas": {
+    "f1": 0.814,
+    "config": {
+     "ngramas": [
+      1,
+      1
+     ],
+     "C": 1.0
+    }
+   }
+  },
+  "nb": {
+   "silabas": {
+    "f1": 0.8152,
+    "config": {
+     "ngramas": [
+      1,
+      3
+     ],
+     "alpha": 0.5
+    }
+   },
+   "caracteres": {
+    "f1": 0.8143,
+    "config": {
+     "ngramas": [
+      1,
+      2
+     ],
+     "alpha": 1.0
+    }
+   },
+   "palabras": {
+    "f1": 0.7904,
+    "config": {
+     "ngramas": [
+      1,
+      1
+     ],
+     "alpha": 1.0
+    }
+   },
+   "bigramas_silabas": {
+    "f1": 0.7988,
+    "config": {
+     "ngramas": [
+      1,
+      1
+     ],
+     "alpha": 2.0
+    }
+   }
+  },
+  "preentrenado": {
+   "silabas": null,
+   "caracteres": {
+    "f1": 0.7469,
+    "config": {
+     "C": 0.001
+    }
+   },
+   "palabras": {
+    "f1": 0.7741,
+    "config": {
+     "C": 0.01
+    }
+   },
+   "bigramas_silabas": null
+  },
+  "word2vec": {
+   "silabas": {
+    "f1": 0.7324,
+    "config": {
+     "C": 100.0
+    }
+   },
+   "caracteres": {
+    "f1": 0.7143,
+    "config": {
+     "C": 0.1
+    }
+   },
+   "palabras": {
+    "f1": 0.722,
+    "config": {
+     "C": 0.01
+    }
+   },
+   "bigramas_silabas": null
+  },
+  "fasttext": {
+   "silabas": {
+    "f1": 0.7293,
+    "config": {
+     "C": 0.1
+    }
+   },
+   "caracteres": {
+    "f1": 0.7112,
+    "config": {
+     "C": 0.1
+    }
+   },
+   "palabras": {
+    "f1": 0.7069,
+    "config": {
+     "C": 0.01
+    }
+   },
+   "bigramas_silabas": null
+  },
+  "lm": {
+   "silabas": null,
+   "caracteres": {
+    "f1": 0.7585,
+    "config": {
+     "n": 1,
+     "k": 0.5
+    }
+   },
+   "palabras": null,
+   "bigramas_silabas": null
+  }
+ }
+}

@@ -1,0 +1,1582 @@
+{
+ "consistentes": [
+  {
+   "termino": "特色",
+   "lambda_media": 2.006,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "共产党",
+   "lambda_media": 1.803,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "主席",
+   "lambda_media": 1.728,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "中共",
+   "lambda_media": 1.694,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "毛",
+   "lambda_media": 1.663,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "公民",
+   "lambda_media": 1.646,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "文革",
+   "lambda_media": 1.481,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "支持",
+   "lambda_media": 1.395,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "依法治国",
+   "lambda_media": 1.341,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "反对",
+   "lambda_media": 1.28,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "体制",
+   "lambda_media": 1.26,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "傻",
+   "lambda_media": 1.258,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "权力",
+   "lambda_media": 1.216,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "咋",
+   "lambda_media": 1.212,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "能力",
+   "lambda_media": 1.21,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "贪腐",
+   "lambda_media": 1.206,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "民众",
+   "lambda_media": 1.149,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "人民",
+   "lambda_media": 1.146,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "反",
+   "lambda_media": 1.049,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "百姓",
+   "lambda_media": 1.002,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "社会主义",
+   "lambda_media": 0.991,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "说明",
+   "lambda_media": 0.985,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "证明",
+   "lambda_media": 0.939,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "难道",
+   "lambda_media": 0.92,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "不过",
+   "lambda_media": 0.885,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "为何",
+   "lambda_media": 0.879,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "之后",
+   "lambda_media": 0.856,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "老百姓",
+   "lambda_media": 0.846,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "呼吁",
+   "lambda_media": 0.804,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "因此",
+   "lambda_media": 0.768,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "搞",
+   "lambda_media": 0.73,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "同志",
+   "lambda_media": 0.66,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "最大",
+   "lambda_media": 0.615,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "这是",
+   "lambda_media": 0.615,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "先",
+   "lambda_media": 0.595,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "进",
+   "lambda_media": 0.574,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "若",
+   "lambda_media": 0.573,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "甚至",
+   "lambda_media": 0.557,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "官员",
+   "lambda_media": 0.551,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "过去",
+   "lambda_media": 0.547,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "非常",
+   "lambda_media": 0.544,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "言论",
+   "lambda_media": 0.538,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "它",
+   "lambda_media": 0.479,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "实现",
+   "lambda_media": 0.452,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "前",
+   "lambda_media": 0.431,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "两年",
+   "lambda_media": 0.406,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "必须",
+   "lambda_media": 0.403,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "之",
+   "lambda_media": 0.382,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "主要",
+   "lambda_media": 0.356,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "批评",
+   "lambda_media": 0.342,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "关于",
+   "lambda_media": 0.328,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "儿子",
+   "lambda_media": 0.327,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "原来",
+   "lambda_media": 0.223,
+   "clase": "censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "这样",
+   "lambda_media": 0.185,
+   "clase": "censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "这件",
+   "lambda_media": -1.246,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "真的",
+   "lambda_media": -1.12,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "道德",
+   "lambda_media": -1.062,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "文章",
+   "lambda_media": -0.912,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "伤害",
+   "lambda_media": -0.881,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "幼儿园",
+   "lambda_media": -0.874,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "成为",
+   "lambda_media": -0.862,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "今日",
+   "lambda_media": -0.833,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "行为",
+   "lambda_media": -0.833,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "精神",
+   "lambda_media": -0.813,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "底线",
+   "lambda_media": -0.778,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "怎么",
+   "lambda_media": -0.777,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "生活",
+   "lambda_media": -0.776,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "市场",
+   "lambda_media": -0.763,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "发现",
+   "lambda_media": -0.747,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "买",
+   "lambda_media": -0.722,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "态度",
+   "lambda_media": -0.688,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "处理",
+   "lambda_media": -0.658,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "跟",
+   "lambda_media": -0.647,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "重要",
+   "lambda_media": -0.621,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "依法",
+   "lambda_media": -0.619,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "问题",
+   "lambda_media": -0.598,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "总",
+   "lambda_media": -0.598,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "喜欢",
+   "lambda_media": -0.592,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "安全",
+   "lambda_media": -0.592,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "调查",
+   "lambda_media": -0.579,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "用",
+   "lambda_media": -0.563,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "数据",
+   "lambda_media": -0.541,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "同时",
+   "lambda_media": -0.532,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "么",
+   "lambda_media": -0.522,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "需要",
+   "lambda_media": -0.489,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "孩子",
+   "lambda_media": -0.442,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "虽然",
+   "lambda_media": -0.425,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "又",
+   "lambda_media": -0.425,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "下午",
+   "lambda_media": -0.419,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "一起",
+   "lambda_media": -0.414,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "特别",
+   "lambda_media": -0.406,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "不敢",
+   "lambda_media": -0.406,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "老师",
+   "lambda_media": -0.4,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "不会",
+   "lambda_media": -0.314,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "不能",
+   "lambda_media": -0.309,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "那些",
+   "lambda_media": -0.298,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "案",
+   "lambda_media": -0.294,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "什么",
+   "lambda_media": -0.294,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "吧",
+   "lambda_media": -0.288,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "自己",
+   "lambda_media": -0.283,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "其中",
+   "lambda_media": -0.267,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "以来",
+   "lambda_media": -0.255,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "这种",
+   "lambda_media": -0.242,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "比",
+   "lambda_media": -0.24,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "无",
+   "lambda_media": -0.23,
+   "clase": "no censurado",
+   "categorias": 3
+  },
+  {
+   "termino": "都",
+   "lambda_media": -0.206,
+   "clase": "no censurado",
+   "categorias": 4
+  },
+  {
+   "termino": "刚刚",
+   "lambda_media": -0.175,
+   "clase": "no censurado",
+   "categorias": 3
+  }
+ ],
+ "lambda_palabras": {
+  "todas": {
+   "censurado": [
+    {
+     "termino": "朝鲜",
+     "lambda": 3.15
+    },
+    {
+     "termino": "强拆",
+     "lambda": 3.104
+    },
+    {
+     "termino": "宪政",
+     "lambda": 3.104
+    },
+    {
+     "termino": "特色",
+     "lambda": 3.104
+    },
+    {
+     "termino": "习",
+     "lambda": 3.055
+    },
+    {
+     "termino": "天朝",
+     "lambda": 2.893
+    },
+    {
+     "termino": "主席",
+     "lambda": 2.832
+    },
+    {
+     "termino": "钓鱼岛",
+     "lambda": 2.832
+    },
+    {
+     "termino": "蛤蟆",
+     "lambda": 2.698
+    },
+    {
+     "termino": "中南海",
+     "lambda": 2.698
+    },
+    {
+     "termino": "救",
+     "lambda": 2.698
+    },
+    {
+     "termino": "颠覆",
+     "lambda": 2.698
+    },
+    {
+     "termino": "本事",
+     "lambda": 2.624
+    },
+    {
+     "termino": "总理",
+     "lambda": 2.624
+    },
+    {
+     "termino": "抗日",
+     "lambda": 2.544
+    },
+    {
+     "termino": "删帖",
+     "lambda": 2.544
+    },
+    {
+     "termino": "共同富裕",
+     "lambda": 2.544
+    },
+    {
+     "termino": "共产党",
+     "lambda": 2.544
+    },
+    {
+     "termino": "公民",
+     "lambda": 2.457
+    },
+    {
+     "termino": "十年",
+     "lambda": 2.457
+    }
+   ],
+   "no censurado": [
+    {
+     "termino": "涉事",
+     "lambda": -3.119
+    },
+    {
+     "termino": "刷",
+     "lambda": -2.713
+    },
+    {
+     "termino": "妈妈",
+     "lambda": -2.713
+    },
+    {
+     "termino": "加",
+     "lambda": -2.506
+    },
+    {
+     "termino": "没事",
+     "lambda": -2.425
+    },
+    {
+     "termino": "报案",
+     "lambda": -2.425
+    },
+    {
+     "termino": "油条",
+     "lambda": -2.338
+    },
+    {
+     "termino": "事件调查",
+     "lambda": -2.338
+    },
+    {
+     "termino": "检查",
+     "lambda": -2.338
+    },
+    {
+     "termino": "掉",
+     "lambda": -2.338
+    },
+    {
+     "termino": "外面",
+     "lambda": -2.243
+    },
+    {
+     "termino": "党们",
+     "lambda": -2.243
+    },
+    {
+     "termino": "舒服",
+     "lambda": -2.243
+    },
+    {
+     "termino": "朝阳区教委",
+     "lambda": -2.243
+    },
+    {
+     "termino": "牛肉",
+     "lambda": -2.243
+    },
+    {
+     "termino": "从来不",
+     "lambda": -2.243
+    },
+    {
+     "termino": "认识",
+     "lambda": -2.192
+    },
+    {
+     "termino": "亲子园",
+     "lambda": -2.138
+    },
+    {
+     "termino": "标价",
+     "lambda": -2.138
+    },
+    {
+     "termino": "旅游",
+     "lambda": -2.138
+    }
+   ]
+  },
+  "Bo Xilai": {
+   "censurado": [
+    {
+     "termino": "吗",
+     "lambda": 2.732
+    },
+    {
+     "termino": "毛",
+     "lambda": 2.607
+    },
+    {
+     "termino": "社会主义",
+     "lambda": 2.538
+    },
+    {
+     "termino": "可以",
+     "lambda": 2.384
+    },
+    {
+     "termino": "不是",
+     "lambda": 2.341
+    },
+    {
+     "termino": "服务",
+     "lambda": 2.297
+    },
+    {
+     "termino": "证据",
+     "lambda": 2.297
+    },
+    {
+     "termino": "共同富裕",
+     "lambda": 2.297
+    },
+    {
+     "termino": "特色",
+     "lambda": 2.096
+    },
+    {
+     "termino": "反",
+     "lambda": 2.096
+    },
+    {
+     "termino": "得",
+     "lambda": 2.096
+    },
+    {
+     "termino": "文革",
+     "lambda": 2.096
+    },
+    {
+     "termino": "打黑",
+     "lambda": 1.978
+    },
+    {
+     "termino": "错",
+     "lambda": 1.978
+    },
+    {
+     "termino": "证明",
+     "lambda": 1.978
+    },
+    {
+     "termino": "已经",
+     "lambda": 1.845
+    },
+    {
+     "termino": "冤案",
+     "lambda": 1.845
+    },
+    {
+     "termino": "唱红",
+     "lambda": 1.845
+    },
+    {
+     "termino": "只有",
+     "lambda": 1.845
+    },
+    {
+     "termino": "才能",
+     "lambda": 1.845
+    }
+   ],
+   "no censurado": [
+    {
+     "termino": "教育",
+     "lambda": -3.237
+    },
+    {
+     "termino": "纪律",
+     "lambda": -2.874
+    },
+    {
+     "termino": "标价",
+     "lambda": -2.299
+    },
+    {
+     "termino": "谣言",
+     "lambda": -2.181
+    },
+    {
+     "termino": "基地",
+     "lambda": -2.181
+    },
+    {
+     "termino": "这些",
+     "lambda": -2.181
+    },
+    {
+     "termino": "欧元",
+     "lambda": -2.181
+    },
+    {
+     "termino": "发布",
+     "lambda": -2.047
+    },
+    {
+     "termino": "戛纳",
+     "lambda": -2.047
+    },
+    {
+     "termino": "目前",
+     "lambda": -1.893
+    },
+    {
+     "termino": "审判长",
+     "lambda": -1.893
+    },
+    {
+     "termino": "案一审",
+     "lambda": -1.893
+    },
+    {
+     "termino": "自杀",
+     "lambda": -1.893
+    },
+    {
+     "termino": "平米",
+     "lambda": -1.893
+    },
+    {
+     "termino": "加强",
+     "lambda": -1.893
+    },
+    {
+     "termino": "成为",
+     "lambda": -1.893
+    },
+    {
+     "termino": "到底",
+     "lambda": -1.893
+    },
+    {
+     "termino": "规矩",
+     "lambda": -1.806
+    },
+    {
+     "termino": "权贵",
+     "lambda": -1.711
+    },
+    {
+     "termino": "点名",
+     "lambda": -1.711
+    }
+   ]
+  },
+  "abuso en guarderías": {
+   "censurado": [
+    {
+     "termino": "领导",
+     "lambda": 2.155
+    },
+    {
+     "termino": "不过",
+     "lambda": 1.932
+    },
+    {
+     "termino": "支持",
+     "lambda": 1.932
+    },
+    {
+     "termino": "老虎",
+     "lambda": 1.932
+    },
+    {
+     "termino": "体制",
+     "lambda": 1.644
+    },
+    {
+     "termino": "今天",
+     "lambda": 1.644
+    },
+    {
+     "termino": "白色",
+     "lambda": 1.462
+    },
+    {
+     "termino": "道歉信",
+     "lambda": 1.462
+    },
+    {
+     "termino": "同事",
+     "lambda": 1.462
+    },
+    {
+     "termino": "遭遇",
+     "lambda": 1.239
+    },
+    {
+     "termino": "非常",
+     "lambda": 1.239
+    },
+    {
+     "termino": "微博",
+     "lambda": 1.239
+    },
+    {
+     "termino": "根本",
+     "lambda": 1.239
+    },
+    {
+     "termino": "然后",
+     "lambda": 1.239
+    },
+    {
+     "termino": "丑闻",
+     "lambda": 1.239
+    },
+    {
+     "termino": "北京市教委",
+     "lambda": 1.239
+    },
+    {
+     "termino": "吃",
+     "lambda": 1.239
+    },
+    {
+     "termino": "连",
+     "lambda": 1.239
+    },
+    {
+     "termino": "美国",
+     "lambda": 1.056
+    },
+    {
+     "termino": "维护",
+     "lambda": 1.056
+    }
+   ],
+   "no censurado": [
+    {
+     "termino": "涉事",
+     "lambda": -2.633
+    },
+    {
+     "termino": "报案",
+     "lambda": -1.94
+    },
+    {
+     "termino": "事",
+     "lambda": -1.853
+    },
+    {
+     "termino": "妈妈",
+     "lambda": -1.853
+    },
+    {
+     "termino": "朝阳区教委",
+     "lambda": -1.757
+    },
+    {
+     "termino": "政府",
+     "lambda": -1.757
+    },
+    {
+     "termino": "检查",
+     "lambda": -1.652
+    },
+    {
+     "termino": "来",
+     "lambda": -1.652
+    },
+    {
+     "termino": "事件调查",
+     "lambda": -1.652
+    },
+    {
+     "termino": "亲子园",
+     "lambda": -1.652
+    },
+    {
+     "termino": "受到",
+     "lambda": -1.652
+    },
+    {
+     "termino": "针对",
+     "lambda": -1.652
+    },
+    {
+     "termino": "真相",
+     "lambda": -1.652
+    },
+    {
+     "termino": "发现",
+     "lambda": -1.652
+    },
+    {
+     "termino": "类似",
+     "lambda": -1.534
+    },
+    {
+     "termino": "停职",
+     "lambda": -1.534
+    },
+    {
+     "termino": "这件",
+     "lambda": -1.534
+    },
+    {
+     "termino": "该",
+     "lambda": -1.534
+    },
+    {
+     "termino": "监管",
+     "lambda": -1.534
+    },
+    {
+     "termino": "刘",
+     "lambda": -1.534
+    }
+   ]
+  },
+  "censura y propaganda en internet": {
+   "censurado": [
+    {
+     "termino": "朝鲜",
+     "lambda": 2.901
+    },
+    {
+     "termino": "毛泽东",
+     "lambda": 2.84
+    },
+    {
+     "termino": "领导",
+     "lambda": 2.632
+    },
+    {
+     "termino": "中共",
+     "lambda": 2.632
+    },
+    {
+     "termino": "习",
+     "lambda": 2.552
+    },
+    {
+     "termino": "宪政",
+     "lambda": 2.552
+    },
+    {
+     "termino": "谷歌",
+     "lambda": 2.465
+    },
+    {
+     "termino": "无法",
+     "lambda": 2.465
+    },
+    {
+     "termino": "专政",
+     "lambda": 2.465
+    },
+    {
+     "termino": "舔",
+     "lambda": 2.465
+    },
+    {
+     "termino": "蛤蟆",
+     "lambda": 2.37
+    },
+    {
+     "termino": "直到",
+     "lambda": 2.37
+    },
+    {
+     "termino": "共产党",
+     "lambda": 2.37
+    },
+    {
+     "termino": "反腐",
+     "lambda": 2.37
+    },
+    {
+     "termino": "删帖",
+     "lambda": 2.37
+    },
+    {
+     "termino": "改革",
+     "lambda": 2.37
+    },
+    {
+     "termino": "天朝",
+     "lambda": 2.265
+    },
+    {
+     "termino": "现场",
+     "lambda": 2.265
+    },
+    {
+     "termino": "苏联",
+     "lambda": 2.147
+    },
+    {
+     "termino": "特警",
+     "lambda": 2.147
+    }
+   ],
+   "no censurado": [
+    {
+     "termino": "刷",
+     "lambda": -2.705
+    },
+    {
+     "termino": "红包",
+     "lambda": -2.497
+    },
+    {
+     "termino": "她",
+     "lambda": -2.417
+    },
+    {
+     "termino": "党",
+     "lambda": -2.382
+    },
+    {
+     "termino": "热门",
+     "lambda": -2.33
+    },
+    {
+     "termino": "整天",
+     "lambda": -2.33
+    },
+    {
+     "termino": "党们",
+     "lambda": -2.235
+    },
+    {
+     "termino": "完",
+     "lambda": -2.235
+    },
+    {
+     "termino": "热",
+     "lambda": -2.201
+    },
+    {
+     "termino": "哎",
+     "lambda": -2.13
+    },
+    {
+     "termino": "没事",
+     "lambda": -2.13
+    },
+    {
+     "termino": "明星",
+     "lambda": -2.073
+    },
+    {
+     "termino": "我家",
+     "lambda": -2.012
+    },
+    {
+     "termino": "手机",
+     "lambda": -2.012
+    },
+    {
+     "termino": "全民",
+     "lambda": -2.012
+    },
+    {
+     "termino": "收钱",
+     "lambda": -2.012
+    },
+    {
+     "termino": "秒",
+     "lambda": -2.012
+    },
+    {
+     "termino": "从来不",
+     "lambda": -2.012
+    },
+    {
+     "termino": "搜",
+     "lambda": -1.961
+    },
+    {
+     "termino": "那种",
+     "lambda": -1.878
+    }
+   ]
+  },
+  "contaminación e inocuidad alimentaria": {
+   "censurado": [
+    {
+     "termino": "颠覆",
+     "lambda": 3.22
+    },
+    {
+     "termino": "靠",
+     "lambda": 3.172
+    },
+    {
+     "termino": "强拆",
+     "lambda": 2.852
+    },
+    {
+     "termino": "美国",
+     "lambda": 2.67
+    },
+    {
+     "termino": "西方",
+     "lambda": 2.67
+    },
+    {
+     "termino": "公民",
+     "lambda": 2.67
+    },
+    {
+     "termino": "钓鱼岛",
+     "lambda": 2.67
+    },
+    {
+     "termino": "百姓",
+     "lambda": 2.636
+    },
+    {
+     "termino": "组织",
+     "lambda": 2.526
+    },
+    {
+     "termino": "救",
+     "lambda": 2.446
+    },
+    {
+     "termino": "政治",
+     "lambda": 2.446
+    },
+    {
+     "termino": "中南海",
+     "lambda": 2.446
+    },
+    {
+     "termino": "支持",
+     "lambda": 2.446
+    },
+    {
+     "termino": "抗日",
+     "lambda": 2.446
+    },
+    {
+     "termino": "忍",
+     "lambda": 2.404
+    },
+    {
+     "termino": "哪怕",
+     "lambda": 2.264
+    },
+    {
+     "termino": "十年",
+     "lambda": 2.264
+    },
+    {
+     "termino": "本事",
+     "lambda": 2.264
+    },
+    {
+     "termino": "宪政",
+     "lambda": 2.264
+    },
+    {
+     "termino": "命",
+     "lambda": 2.264
+    }
+   ],
+   "no censurado": [
+    {
+     "termino": "认识",
+     "lambda": -2.603
+    },
+    {
+     "termino": "油条",
+     "lambda": -2.436
+    },
+    {
+     "termino": "改",
+     "lambda": -2.436
+    },
+    {
+     "termino": "晚安",
+     "lambda": -2.436
+    },
+    {
+     "termino": "可怕",
+     "lambda": -2.341
+    },
+    {
+     "termino": "外面",
+     "lambda": -2.341
+    },
+    {
+     "termino": "感觉",
+     "lambda": -2.29
+    },
+    {
+     "termino": "明胶",
+     "lambda": -2.236
+    },
+    {
+     "termino": "牛肉",
+     "lambda": -2.118
+    },
+    {
+     "termino": "空气质量",
+     "lambda": -1.984
+    },
+    {
+     "termino": "雨",
+     "lambda": -1.984
+    },
+    {
+     "termino": "掉",
+     "lambda": -1.984
+    },
+    {
+     "termino": "努力",
+     "lambda": -1.984
+    },
+    {
+     "termino": "舒服",
+     "lambda": -1.984
+    },
+    {
+     "termino": "我要",
+     "lambda": -1.984
+    },
+    {
+     "termino": "犯法",
+     "lambda": -1.984
+    },
+    {
+     "termino": "不错",
+     "lambda": -1.984
+    },
+    {
+     "termino": "可惜",
+     "lambda": -1.984
+    },
+    {
+     "termino": "难过",
+     "lambda": -1.984
+    },
+    {
+     "termino": "火锅",
+     "lambda": -1.984
+    }
+   ]
+  }
+ },
+ "jaccard": [
+  {
+   "k": 20,
+   "jaccard_observado": 0.017,
+   "azar_media": 0.003,
+   "azar_p95": 0.009
+  },
+  {
+   "k": 50,
+   "jaccard_observado": 0.019,
+   "azar_media": 0.007,
+   "azar_p95": 0.011
+  },
+  {
+   "k": 100,
+   "jaccard_observado": 0.028,
+   "azar_media": 0.013,
+   "azar_p95": 0.018
+  }
+ ],
+ "sistema": [
+  {
+   "categoria": "Bo Xilai",
+   "% no censurado": 47.3,
+   "% censurado": 59.2,
+   "or_comun": "",
+   "p_valor": "",
+   "p_homogeneidad": ""
+  },
+  {
+   "categoria": "abuso en guarderías",
+   "% no censurado": 15.1,
+   "% censurado": 18.9,
+   "or_comun": "",
+   "p_valor": "",
+   "p_homogeneidad": ""
+  },
+  {
+   "categoria": "censura y propaganda en internet",
+   "% no censurado": 12.7,
+   "% censurado": 27.9,
+   "or_comun": "",
+   "p_valor": "",
+   "p_homogeneidad": ""
+  },
+  {
+   "categoria": "contaminación e inocuidad alimentaria",
+   "% no censurado": 7.6,
+   "% censurado": 38.4,
+   "or_comun": "",
+   "p_valor": "",
+   "p_homogeneidad": ""
+  },
+  {
+   "categoria": "CMH",
+   "% no censurado": "",
+   "% censurado": "",
+   "or_comun": 3.355,
+   "p_valor": 0.0,
+   "p_homogeneidad": 2.8284990841731528e-06
+  }
+ ],
+ "pos_pruebas": [
+  {
+   "subdominio": "todas",
+   "chi2": 67.9,
+   "gl": 11,
+   "p_valor": 3.053912026020503e-10,
+   "v_cramer": 0.0288,
+   "palabras": 82087
+  },
+  {
+   "subdominio": "Bo Xilai",
+   "chi2": 96.87,
+   "gl": 11,
+   "p_valor": 7.440278442623249e-16,
+   "v_cramer": 0.1071,
+   "palabras": 8441
+  },
+  {
+   "subdominio": "abuso en guarderías",
+   "chi2": 14.24,
+   "gl": 11,
+   "p_valor": 0.21981508507452419,
+   "v_cramer": 0.0417,
+   "palabras": 8172
+  },
+  {
+   "subdominio": "censura y propaganda en internet",
+   "chi2": 134.37,
+   "gl": 11,
+   "p_valor": 2.2670210951438623e-23,
+   "v_cramer": 0.0625,
+   "palabras": 34363
+  },
+  {
+   "subdominio": "contaminación e inocuidad alimentaria",
+   "chi2": 97.13,
+   "gl": 11,
+   "p_valor": 6.596480006285531e-16,
+   "v_cramer": 0.0556,
+   "palabras": 31397
+  }
+ ]
+}
