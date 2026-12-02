@@ -325,6 +325,8 @@ html.oscuro .tinta-lavada { opacity: .12; }
 .aviso-etico { border-left: 4px solid var(--bermellon); padding: 14px 22px; font-size: 24px; margin-top: 22px; }
 
 .referencias { font-size: 21px; line-height: 1.4; padding-left: 0 !important; list-style: none; columns: 2; column-gap: 50px; }
+/* Noto Sans SC no tiene Ř, ů ni ř: se usa una fuente del sistema para ese apellido */
+.latin-ext { font-family: system-ui, 'Segoe UI', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif; font-size: .95em; }
 .referencias li { break-inside: avoid; margin: 0 0 12px; padding-left: 1.2em; text-indent: -1.2em; }
 
 /* ---------- Controles de reveal ---------- */

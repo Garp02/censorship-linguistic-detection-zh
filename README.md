@@ -9,7 +9,7 @@ Autor(es):
 
 Detección y análisis lingüístico de publicaciones censuradas en redes sociales chinas (Sina Weibo). Se trata de un problema de clasificación binaria (censurado / no censurado) acompañado de un análisis de los rasgos léxicos y gramaticales más discriminativos.
 
-Todo el análisis se hace directamente sobre el texto chino. Se descartó trabajar con una traducción automática: en una revisión manual de 30 publicaciones traducidas con `Helsinki-NLP/opus-mt-zh-en`, los términos de censura (五毛 se tradujo como "gulls" o "five-moys"), los nombres propios (薄熙来 como "Bo Xi") y los eufemismos (地沟油 como "gutter oil" o "gullible oils") salieron mal traducidos, y son justo los rasgos que interesa estudiar.
+Todo el análisis se hace directamente sobre el texto chino. Se descartó trabajar con una traducción automática: en una revisión manual de 30 publicaciones traducidas con `Helsinki-NLP/opus-mt-zh-en`, los términos de censura (五毛 se tradujo como "gulls" o "five-moys"), los nombres propios (薄熙来 como "Bo Xi") y los eufemismos (地沟油 como "gullible oils") salieron mal traducidos, y son justo los rasgos que interesa estudiar.
 
 ## Objetivos
 
@@ -64,9 +64,11 @@ evaluacion.py         P1 y P2, evaluación final en test
 eda.ipynb             análisis exploratorio
 analisis_final.ipynb  matrices de confusión, curvas ROC y PR, y análisis de errores en test
 figuras.py            guarda en img/ las figuras de los dos notebooks
-img/                  figuras en PNG para el reporte y la presentación
+img/                  figuras en PNG de los notebooks (el reporte usa algunas)
 particiones/          train.csv, val.csv, test.csv
 resultados/           CSV de cada etapa (v1/, v2/ y v3/: evaluaciones anteriores en test)
+reporte/              reporte en formato ACL (reporte.tex, referencias.bib y reporte.pdf)
+presentacion/         presentación interactiva (reveal.js); dibuja sus gráficas desde presentacion/data/, no usa img/
 ```
 
 El orden de ejecución, las decisiones de cada etapa y los resultados están en `pipeline.md`. El vector preentrenado `cc.zh.300.vec` (FastText de Common Crawl) se descarga aparte y no está en el repositorio.

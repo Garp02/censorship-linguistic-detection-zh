@@ -641,7 +641,7 @@ G['rasgos'] = function (marco, D) {
       const sel = (lista, clase) => cons.filter(r => r.clase === clase && lista.includes(r.termino))
         .map(r => ({ termino: r.termino, lambda: r.lambda_media, extra: `${r.categorias} categorías` }));
       return { c: sel(esperado.consistentes_censurado, 'censurado'), n: sel(esperado.consistentes_no_censurado, 'no censurado'),
-               titulo: 'Términos consistentes citados en el reporte (λ media entre categorías)' };
+               titulo: `Selección citada en el reporte de los términos consistentes (hay ${cons.filter(r => r.clase === 'censurado').length} hacia censurada y ${cons.filter(r => r.clase === 'no censurado').length} hacia no censurada; λ media entre categorías)` };
     }
     if (estado.vista === 'consistentes') {
       const sel = clase => cons.filter(r => r.clase === clase).slice(0, N)
@@ -790,7 +790,7 @@ const DETALLE_PIPELINE = {
     d: 'n-gramas de caracteres por clase con suavizado add-k (n = 1–3; k = 0.01–5). Clase = argmax log P(c) + log P(texto | c).' },
   vectores: { t: 'Vectores de palabras', p: 'P2', s: 'vectores.py', e: 'train, val (+ cc.zh.300.vec)', o: 'resultados/vectores_val.csv',
     d: 'FastText preentrenado (Common Crawl) y Word2Vec / FastText entrenados solo con train. Promedio de vectores + escalado + LR.' },
-  rasgos: { t: 'Rasgos discriminativos', p: 'P3', s: 'rasgos.py', e: 'corpus completo', o: 'resultados/rasgos_*.csv',
+  rasgos: { t: 'Rasgos discriminativos', p: 'P3', s: 'rasgos.py', e: 'train + val + test (2 123 publicaciones)', o: 'resultados/rasgos_*.csv',
     d: 'Razón de Naive Bayes λ, términos consistentes, Jaccard contra azar, Cochran–Mantel–Haenszel, colocaciones y POS (χ², V de Cramér).' },
   robustez: { t: 'Controles de robustez', p: 'P1 · P2', s: 'robustez.py', e: 'train + val', o: 'resultados/robustez_*.csv',
     d: 'Validación cruzada 5 × 3, bandera U+200B, términos de plataforma, regla de palabras políticas y dejar un tema fuera.' },
@@ -929,11 +929,11 @@ C['conclusiones'] = function (el, D) {
       <p class="respuesta">Sí, pero con atajos.</p>
       <ul><li>SVM · sílabas: <b>${f3(svm.f1_macro_test)}</b> [${f3(svm.ic95_bajo)}–${f3(svm.ic95_alto)}]; LR ${f3(lr.f1_macro_test)}; solo longitud ${f3(lon.f1_macro_test)}.</li>
       <li>La mejor unidad: sílabas de pinyin sin tono.</li>
-      <li>Pero con el tema fuera cae a ${f3(Math.min(...vals))}–${f3(Math.max(...vals))}, y la bandera U+200B sola da ${f3(ctl['solo bandera U+200B'].f1_media)}.</li></ul></div>
+      <li>Pero al dejar fuera boxilai, kindergarten, fifty-cent o smog cae a ${f3(Math.min(...vals))}–${f3(Math.max(...vals))}, y la bandera U+200B sola da ${f3(ctl['solo bandera U+200B'].f1_media)}.</li></ul></div>
     <div class="tarjeta greca conclusion-p"><span class="sello chico">P2</span>
       <p class="respuesta">No mejoran.</p>
       <ul><li>Mejor denso: ${nombreModelo(D, 'densa:preentrenado:palabras')}, <b>${f3(pre.f1_macro_test)}</b>.</li>
-      <li>McNemar p = ${mc.v4.p_valor} (v4); ${mc.v2.p_valor} y ${mc.v3.p_valor} con otras particiones.</li>
+      <li>McNemar entre ${nombreClave(D, mc.v4.modelo_a)} (mejor disperso en val, no la SVM) y el preentrenado: p = ${mc.v4.p_valor} (v4); ${mc.v2.p_valor} y ${mc.v3.p_valor} con otras particiones.</li>
       <li>Corpus pequeño para vectores propios; el 7.4 % de los tokens de val no está en el vocabulario preentrenado <small>(pipeline.md)</small>.</li>
       <li>Eufemismos: solo ${euf.n} publicaciones de test (${euf.censurados} censuradas): sin conclusión.</li></ul></div>
     <div class="tarjeta greca conclusion-p"><span class="sello chico">P3</span>

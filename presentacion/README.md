@@ -3,7 +3,7 @@
 *Detección y análisis lingüístico de publicaciones censuradas en Sina Weibo: modelos clásicos frente a vectores de palabras.*
 Carlos Fabián Esteva Gallegos e Ibrahim Munive Ramírez, IIMAS-UNAM.
 
-18 diapositivas en reveal.js, con gráficas interactivas en Plotly. Las gráficas se dibujan a partir de los JSON de `data/`, que salen de `resultados/`, del corpus y de las particiones. Funciona sin internet: reveal.js, Plotly y las fuentes están en `vendor/` y `fonts/`.
+19 diapositivas en reveal.js (17 en la secuencia principal y, al final, «Limitaciones y ética» con «Referencias» debajo), con gráficas interactivas en Plotly. Las gráficas se dibujan a partir de los JSON de `data/`, que salen de `resultados/`, del corpus y de las particiones. Funciona sin internet: reveal.js, Plotly y las fuentes están en `vendor/` y `fonts/`.
 
 ## Cómo abrirla
 

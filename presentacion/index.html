@@ -93,7 +93,7 @@
           <tr><th>Original</th><th>Qué es</th><th>Traducción automática</th></tr>
           <tr><td class="zh" lang="zh-Hans">五毛</td><td>término de censura <small>(comentaristas pagados)</small></td><td class="mal">“gulls”, “five-moys”</td></tr>
           <tr><td class="zh" lang="zh-Hans">薄熙来</td><td>nombre propio <small>(Bo Xilai)</small></td><td class="mal">“Bo Xi”</td></tr>
-          <tr><td class="zh" lang="zh-Hans">地沟油</td><td>eufemismo <small>(aceite de alcantarilla)</small></td><td class="mal">“gutter oil”, “gullible oils”</td></tr>
+          <tr><td class="zh" lang="zh-Hans">地沟油</td><td>eufemismo <small>(aceite de alcantarilla)</small></td><td class="mal">“gullible oils”</td></tr>
         </table>
         <p class="nota" style="margin-top:14px">Todo el análisis se hace sobre el texto chino. Corpus: <a href="#/referencias">Ng et al. (2018)</a>.</p>
       </div>
@@ -310,7 +310,7 @@
         <figcaption><p class="conclusion" data-componente="rasgos-conclusion"></p></figcaption>
         <div class="controles"></div>
         <div class="lienzo"></div>
-        <div class="pie"><span class="nota">λ(w) = log P(w | censurado) − log P(w | no censurado), con suavizado de Laplace, sobre palabras del corpus completo. Glosas propias en el tooltip.</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
+        <div class="pie"><span class="nota">λ(w) = log P(w | censurado) − log P(w | no censurado), con suavizado de Laplace, sobre palabras de las tres particiones juntas (2 123 publicaciones: el corpus sin los 8 casi duplicados). Glosas propias en el tooltip.</span><button class="boton ver-tabla" type="button">ver tabla</button></div>
         <div class="tabla-datos" hidden></div>
       </figure>
       <div style="flex: 1 1 36%; display:flex; flex-direction:column; gap:18px" data-componente="rasgos-notas"></div>
@@ -385,6 +385,8 @@
       <li>Bojanowski, P., Grave, E., Joulin, A. y Mikolov, T. (2017). Enriching word vectors with subword information. <i>TACL</i>, 5, 135–146.</li>
       <li>Grave, E., Bojanowski, P., Gupta, P., Joulin, A. y Mikolov, T. (2018). Learning word vectors for 157 languages. <i>LREC 2018</i>.</li>
       <li>Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. <i>JMLR</i>, 12, 2825–2830.</li>
+      <li><span class="latin-ext">Řehůřek</span>, R. y Sojka, P. (2010). Software framework for topic modelling with large corpora. <i>Proc. LREC 2010 Workshop on New Challenges for NLP Frameworks</i>, 45–50.</li>
+      <li>Sun, J. (2012). <i>jieba</i>: Chinese word segmentation module. https://github.com/fxsjy/jieba</li>
       <li>McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. <i>Psychometrika</i>, 12(2), 153–157.</li>
       <li>Efron, B. y Tibshirani, R. J. (1993). <i>An Introduction to the Bootstrap</i>. Chapman &amp; Hall.</li>
       <li>Mantel, N. y Haenszel, W. (1959). Statistical aspects of the analysis of data from retrospective studies of disease. <i>JNCI</i>, 22(4), 719–748.</li>
