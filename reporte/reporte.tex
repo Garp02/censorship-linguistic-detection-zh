@@ -19,9 +19,13 @@
 \newcommand{\zh}[1]{{\small #1}}          % texto en chino
 \newcommand{\py}[1]{\emph{#1}}            % pinyin
 
-\graphicspath{{../img/}}
+\graphicspath{{../img/}{./}}
+\setlength\titlebox{6.6cm}   % espacio extra para los logotipos
 
-\title{Detección y análisis lingüístico de publicaciones censuradas\\
+\title{%
+  \makebox[\textwidth]{\includegraphics[height=2.2cm]{UNAM_recorte.png}\hfill
+  \includegraphics[height=1.9cm]{iimas.png}}\\[1.2ex]
+  Detección y análisis lingüístico de publicaciones censuradas\\
 en Sina Weibo: modelos clásicos frente a vectores de palabras}
 
 \author{Carlos Fabián Esteva Gallegos \and Ibrahim Munive Ramírez \\
